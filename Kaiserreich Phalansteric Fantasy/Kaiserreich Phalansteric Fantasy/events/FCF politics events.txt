@@ -55,6 +55,34 @@ country_event = {
 		ai_chance = { base = 100 }
 	}
 	after = {
+		if = {
+			limit = {
+				has_country_flag = CGT_against_bill_pending
+			}
+			if = {
+				limit = {
+					NOT = {
+						OR = {
+							AND = {
+								check_variable = { bill_var = 23 }
+								has_idea = FCF_society_bill_labor_appeals
+							}
+							AND = {
+								check_variable = { bill_var = 24 }
+								has_idea = FCF_society_bill_public_mandates
+							}
+							AND = {
+								check_variable = { bill_var = 31 }
+								has_idea = FCF_society_bill_labor_cooperation
+							}
+						}
+					}
+				}
+				add_to_variable = { CGT_intimidation = 2 tooltip = CGT_intimidation_change_tt }
+			}
+			clr_country_flag = CGT_against_processing
+			clr_country_flag = CGT_against_bill_pending
+		}
 		set_variable = { bill_var = 0 }
 		clr_country_flag = voting_for_bill
 		clr_country_flag = voting_for_change_csp
@@ -64,8 +92,10 @@ country_event = {
 		clr_country_flag = bill_pass_need_434
 
 		clr_country_flag = PSF_abstain_vote
+		clr_country_flag = PPF_abstain_vote
 		clr_country_flag = POU_abstain_vote
 		clr_country_flag = PCOP_abstain_vote
+		clr_country_flag = PRS_abstain_vote
 		clr_country_flag = PAPF_abstain_vote
 
 		politics_CGF_seats_refresh = yes
@@ -101,24 +131,26 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			set_temp_variable = { seat_change_CNS = 1 }
-			set_temp_variable = { seat_change_PSF = 2 }
+			set_temp_variable = { seat_change_PSF = 1 }
+			set_temp_variable = { seat_change_PPF = 1 }
 			set_temp_variable = { seat_change_POU = -2 }
 			set_temp_variable = { seat_change_CGT = -4 }
 			set_temp_variable = { seat_change_PCOP = 2 }
 			set_temp_variable = { seat_change_UA = 1 }
-			set_temp_variable = { seat_change_URSRS = 0 }
+			set_temp_variable = { seat_change_PRS = 0 }
 			set_temp_variable = { seat_change_LND = 0 }
 			set_temp_variable = { seat_change_PAPF = 0 }
 			set_temp_variable = { seat_change_ETC = 0 }
 			politics_CGF_seat_change = yes
 
 			set_temp_variable = { agreement_change_CNS = 1 }
-			set_temp_variable = { agreement_change_PSF = 2 }
+			set_temp_variable = { agreement_change_PSF = 1 }
+			set_temp_variable = { agreement_change_PPF = 1 }
 			set_temp_variable = { agreement_change_POU = 0 }
 			set_temp_variable = { agreement_change_CGT = 0 }
 			set_temp_variable = { agreement_change_PCOP = 2 }
 			set_temp_variable = { agreement_change_UA = 1 }
-			set_temp_variable = { agreement_change_URSRS = 0 }
+			set_temp_variable = { agreement_change_PRS = 0 }
 			set_temp_variable = { agreement_change_LND = 0 }
 			set_temp_variable = { agreement_change_PAPF = 0 }
 			set_temp_variable = { agreement_change_ETC = 0 }
@@ -132,8 +164,10 @@ country_event = {
 			custom_effect_tooltip = effect_politics
 			set_temp_variable = { seat_change_CNS = 1 }
 			custom_effect_tooltip = politics_CGF_seat_change_CNS_tt
-			set_temp_variable = { seat_change_PSF = 2 }
+			set_temp_variable = { seat_change_PSF = 1 }
+			set_temp_variable = { seat_change_PPF = 1 }
 			custom_effect_tooltip = politics_CGF_seat_change_PSF_tt
+			custom_effect_tooltip = politics_CGF_seat_change_PPF_tt
 			set_temp_variable = { seat_change_POU = -2 }
 			custom_effect_tooltip = politics_CGF_seat_change_POU_tt
 			set_temp_variable = { seat_change_CGT = -4 }
@@ -146,8 +180,10 @@ country_event = {
 			custom_effect_tooltip = tooltip_white_line
 			set_temp_variable = { agreement_change_CNS = 1 }
 			custom_effect_tooltip = politics_CGF_agreement_change_CNS_tt
-			set_temp_variable = { agreement_change_PSF = 2 }
+			set_temp_variable = { agreement_change_PSF = 1 }
+			set_temp_variable = { agreement_change_PPF = 1 }
 			custom_effect_tooltip = politics_CGF_agreement_change_PSF_tt
+			custom_effect_tooltip = politics_CGF_agreement_change_PPF_tt
 			set_temp_variable = { agreement_change_PCOP = 2 }
 			custom_effect_tooltip = politics_CGF_agreement_change_PCOP_tt
 			set_temp_variable = { agreement_change_UA = 1 }
@@ -215,7 +251,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = fcf_politics_events.6.a
-		custom_effect_tooltip = election_alliance_POU_CGT_URSRS_LND
+		custom_effect_tooltip = election_alliance_POU_CGT_PRS_LND
 		ai_chance = { base = 100 }
 	}
 }
@@ -263,7 +299,8 @@ country_event = {
 		unlock_decision_tooltip = FCF_politics_election_1936_CNS_cooperate_with_POU
 		unlock_decision_tooltip = FCF_politics_election_1936_CNS_cooperate_with_LND
 		unlock_decision_tooltip = FCF_politics_election_1936_PSF_cooperate_with_CGT
-		unlock_decision_tooltip = FCF_politics_election_1936_PSF_cooperate_with_URSRS
+		unlock_decision_tooltip = FCF_politics_election_1936_PSF_cooperate_with_PRS
+		unlock_decision_tooltip = FCF_politics_election_1936_PSF_cooperate_with_LND
 		unlock_decision_tooltip = FCF_politics_election_1936_CGT_faction_struggle
 		custom_effect_tooltip = unlock_in_politics
 		ai_chance = { base = 100 }
@@ -280,12 +317,13 @@ country_event = {
 		name = fcf_politics_events.8.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -6 }
-		set_temp_variable = { seat_change_PSF = 26 }
+		set_temp_variable = { seat_change_PSF = 17 }
+		set_temp_variable = { seat_change_PPF = 9 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = -5 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = -2 }
+		set_temp_variable = { seat_change_PRS = -2 }
 		set_temp_variable = { seat_change_LND = -1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = -2 }
@@ -296,12 +334,13 @@ country_event = {
 		name = fcf_politics_events.8.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -6 }
-		set_temp_variable = { seat_change_PSF = 26 }
+		set_temp_variable = { seat_change_PSF = 17 }
+		set_temp_variable = { seat_change_PPF = 9 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = -5 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = -2 }
+		set_temp_variable = { seat_change_PRS = -2 }
 		set_temp_variable = { seat_change_LND = -1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = -2 }
@@ -328,12 +367,13 @@ country_event = {
 		name = fcf_politics_events.9.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 14 }
-		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -1 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -2 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = -2 }
@@ -352,12 +392,13 @@ country_event = {
 		name = fcf_politics_events.10.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -1 }
-		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PSF = -1 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = 17 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = -3 }
+		set_temp_variable = { seat_change_PRS = -3 }
 		set_temp_variable = { seat_change_LND = -3 }
 		set_temp_variable = { seat_change_PAPF = -2 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -369,11 +410,12 @@ country_event = {
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -1 }
 		set_temp_variable = { seat_change_PSF = 0 }
+		set_temp_variable = { seat_change_PPF = 0 }
 		set_temp_variable = { seat_change_POU = 3 }
 		set_temp_variable = { seat_change_CGT = 2 }
 		set_temp_variable = { seat_change_PCOP = -2 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 1 }
 		set_temp_variable = { seat_change_PAPF = -2 }
 		set_temp_variable = { seat_change_ETC = -1 }
@@ -385,11 +427,12 @@ country_event = {
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
 		set_temp_variable = { seat_change_PSF = 0 }
+		set_temp_variable = { seat_change_PPF = 0 }
 		set_temp_variable = { seat_change_POU = -5 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -5 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 13 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -400,12 +443,13 @@ country_event = {
 		name = fcf_politics_events.10.d
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 16 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -1 }
 		set_temp_variable = { seat_change_CGT = -2 }
 		set_temp_variable = { seat_change_PCOP = -6 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = -2 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -424,12 +468,13 @@ country_event = {
 		name = fcf_politics_events.11.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = 2 }
+		set_temp_variable = { seat_change_PSF = 1 }
+		set_temp_variable = { seat_change_PPF = 1 }
 		set_temp_variable = { seat_change_POU = -2 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = -2 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 10 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -440,12 +485,13 @@ country_event = {
 		name = fcf_politics_events.11.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PSF = -1 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = 12 }
 		set_temp_variable = { seat_change_UA = -1 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = -1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -456,12 +502,13 @@ country_event = {
 		name = fcf_politics_events.11.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 13 }
-		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -1 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = -4 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 4 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -472,12 +519,13 @@ country_event = {
 		name = fcf_politics_events.11.d
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -3 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 8 }
 		set_temp_variable = { seat_change_CGT = 4 }
 		set_temp_variable = { seat_change_PCOP = -5 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = 1 }
+		set_temp_variable = { seat_change_PRS = 1 }
 		set_temp_variable = { seat_change_LND = 1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -496,12 +544,13 @@ country_event = {
 		name = fcf_politics_events.12.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -8 }
 		set_temp_variable = { seat_change_PCOP = 19 }
 		set_temp_variable = { seat_change_UA = 8 }
-		set_temp_variable = { seat_change_URSRS = -4 }
+		set_temp_variable = { seat_change_PRS = -4 }
 		set_temp_variable = { seat_change_LND = -3 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -512,12 +561,13 @@ country_event = {
 		name = fcf_politics_events.12.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -5 }
-		set_temp_variable = { seat_change_PSF = 17 }
+		set_temp_variable = { seat_change_PSF = 11 }
+		set_temp_variable = { seat_change_PPF = 6 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -7 }
 		set_temp_variable = { seat_change_PCOP = 2 }
 		set_temp_variable = { seat_change_UA = -1 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -528,12 +578,13 @@ country_event = {
 		name = fcf_politics_events.12.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 20 }
-		set_temp_variable = { seat_change_PSF = -5 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = -2 }
 		set_temp_variable = { seat_change_CGT = -8 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = -1 }
+		set_temp_variable = { seat_change_PRS = -1 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -552,12 +603,13 @@ country_event = {
 		name = fcf_politics_events.13.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 13 }
-		set_temp_variable = { seat_change_PSF = -6 }
+		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = 3 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = -2 }
+		set_temp_variable = { seat_change_PRS = -2 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -569,18 +621,19 @@ country_event = {
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 3 }
 		set_temp_variable = { seat_change_PSF = 0 }
+		set_temp_variable = { seat_change_PPF = 0 }
 		set_temp_variable = { seat_change_POU = 3 }
 		set_temp_variable = { seat_change_CGT = -9 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = 6 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
 		politics_CGF_seat_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 4 }
+		set_temp_variable = { target_party_id = 5 }
 		set_temp_variable = { faction_1_change = -3 }
 		set_temp_variable = { faction_2_change = 3 }
 		set_temp_variable = { faction_3_change = 0 }
@@ -600,12 +653,13 @@ country_event = {
 		name = fcf_politics_events.14.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
-		set_temp_variable = { seat_change_PSF = -6 }
+		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = 16 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -616,12 +670,13 @@ country_event = {
 		name = fcf_politics_events.14.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -6 }
-		set_temp_variable = { seat_change_PSF = 15 }
+		set_temp_variable = { seat_change_PSF = 10 }
+		set_temp_variable = { seat_change_PPF = 5 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -2 }
 		set_temp_variable = { seat_change_PCOP = 2 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -640,12 +695,13 @@ country_event = {
 		name = fcf_politics_events.15.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 16 }
-		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -1 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -656,12 +712,13 @@ country_event = {
 		name = fcf_politics_events.15.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -4 }
-		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PSF = -1 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 8 }
 		set_temp_variable = { seat_change_CGT = 2 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -1 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -672,12 +729,13 @@ country_event = {
 		name = fcf_politics_events.15.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -6 }
-		set_temp_variable = { seat_change_PSF = 21 }
+		set_temp_variable = { seat_change_PSF = 14 }
+		set_temp_variable = { seat_change_PPF = 7 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -2 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = -2 }
+		set_temp_variable = { seat_change_PRS = -2 }
 		set_temp_variable = { seat_change_LND = -2 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -688,12 +746,13 @@ country_event = {
 		name = fcf_politics_events.15.d
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -4 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = 11 }
 		set_temp_variable = { seat_change_UA = 2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -712,12 +771,13 @@ country_event = {
 		name = fcf_politics_events.16.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 6 }
 		set_temp_variable = { seat_change_CGT = 4 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -4 }
-		set_temp_variable = { seat_change_URSRS = 3 }
+		set_temp_variable = { seat_change_PRS = 3 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -728,12 +788,13 @@ country_event = {
 		name = fcf_politics_events.16.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -4 }
-		set_temp_variable = { seat_change_PSF = 17 }
+		set_temp_variable = { seat_change_PSF = 11 }
+		set_temp_variable = { seat_change_PPF = 6 }
 		set_temp_variable = { seat_change_POU = -4 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = -4 }
-		set_temp_variable = { seat_change_URSRS = 2 }
+		set_temp_variable = { seat_change_PRS = 2 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -744,12 +805,13 @@ country_event = {
 		name = fcf_politics_events.16.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -3 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = 8 }
 		set_temp_variable = { seat_change_UA = 3 }
-		set_temp_variable = { seat_change_URSRS = 2 }
+		set_temp_variable = { seat_change_PRS = 2 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -768,12 +830,13 @@ country_event = {
 		name = fcf_politics_events.17.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PSF = -1 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 6 }
 		set_temp_variable = { seat_change_CGT = 3 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -784,12 +847,13 @@ country_event = {
 		name = fcf_politics_events.17.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -1 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = 10 }
 		set_temp_variable = { seat_change_UA = 2 }
-		set_temp_variable = { seat_change_URSRS = -1 }
+		set_temp_variable = { seat_change_PRS = -1 }
 		set_temp_variable = { seat_change_LND = -1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -800,12 +864,13 @@ country_event = {
 		name = fcf_politics_events.17.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -5 }
-		set_temp_variable = { seat_change_PSF = 18 }
+		set_temp_variable = { seat_change_PSF = 12 }
+		set_temp_variable = { seat_change_PPF = 6 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 2 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -824,12 +889,13 @@ country_event = {
 		name = fcf_politics_events.18.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -3 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 6 }
 		set_temp_variable = { seat_change_CGT = 6 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = -4 }
-		set_temp_variable = { seat_change_URSRS = 2 }
+		set_temp_variable = { seat_change_PRS = 2 }
 		set_temp_variable = { seat_change_LND = 2 }
 		set_temp_variable = { seat_change_PAPF = -2 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -840,12 +906,13 @@ country_event = {
 		name = fcf_politics_events.18.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -3 }
-		set_temp_variable = { seat_change_PSF = -5 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = -7 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = 17 }
 		set_temp_variable = { seat_change_UA = 5 }
-		set_temp_variable = { seat_change_URSRS = -2 }
+		set_temp_variable = { seat_change_PRS = -2 }
 		set_temp_variable = { seat_change_LND = -1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -856,12 +923,13 @@ country_event = {
 		name = fcf_politics_events.18.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -6 }
-		set_temp_variable = { seat_change_PSF = 28 }
+		set_temp_variable = { seat_change_PSF = 19 }
+		set_temp_variable = { seat_change_PPF = 9 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -5 }
 		set_temp_variable = { seat_change_UA = -4 }
-		set_temp_variable = { seat_change_URSRS = -2 }
+		set_temp_variable = { seat_change_PRS = -2 }
 		set_temp_variable = { seat_change_LND = -2 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -872,12 +940,13 @@ country_event = {
 		name = fcf_politics_events.18.d
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 24 }
-		set_temp_variable = { seat_change_PSF = -6 }
+		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = -2 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = -6 }
 		set_temp_variable = { seat_change_UA = -4 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = -2 }
@@ -896,12 +965,13 @@ country_event = {
 		name = fcf_politics_events.19.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
-		set_temp_variable = { seat_change_PSF = 2 }
+		set_temp_variable = { seat_change_PSF = 1 }
+		set_temp_variable = { seat_change_PPF = 1 }
 		set_temp_variable = { seat_change_POU = -7 }
 		set_temp_variable = { seat_change_CGT = -5 }
 		set_temp_variable = { seat_change_PCOP = 15 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = -3 }
+		set_temp_variable = { seat_change_PRS = -3 }
 		set_temp_variable = { seat_change_LND = -2 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -912,12 +982,13 @@ country_event = {
 		name = fcf_politics_events.19.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -4 }
-		set_temp_variable = { seat_change_PSF = 14 }
+		set_temp_variable = { seat_change_PSF = 9 }
+		set_temp_variable = { seat_change_PPF = 5 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -5 }
 		set_temp_variable = { seat_change_PCOP = 1 }
 		set_temp_variable = { seat_change_UA = -1 }
-		set_temp_variable = { seat_change_URSRS = 1 }
+		set_temp_variable = { seat_change_PRS = 1 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -936,12 +1007,13 @@ country_event = {
 		name = fcf_politics_events.20.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -3 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 6 }
 		set_temp_variable = { seat_change_CGT = 6 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -952,12 +1024,13 @@ country_event = {
 		name = fcf_politics_events.20.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -4 }
-		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -4 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = 12 }
 		set_temp_variable = { seat_change_UA = 4 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -968,12 +1041,13 @@ country_event = {
 		name = fcf_politics_events.20.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -3 }
-		set_temp_variable = { seat_change_PSF = 16 }
+		set_temp_variable = { seat_change_PSF = 11 }
+		set_temp_variable = { seat_change_PPF = 5 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -2 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = -1 }
+		set_temp_variable = { seat_change_PRS = -1 }
 		set_temp_variable = { seat_change_LND = -1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -984,12 +1058,13 @@ country_event = {
 		name = fcf_politics_events.20.d
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 15 }
-		set_temp_variable = { seat_change_PSF = -5 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = -1 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -1008,12 +1083,13 @@ country_event = {
 		name = fcf_politics_events.21.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PSF = -1 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 6 }
 		set_temp_variable = { seat_change_CGT = 6 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = -4 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -1024,12 +1100,13 @@ country_event = {
 		name = fcf_politics_events.21.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -3 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = 13 }
 		set_temp_variable = { seat_change_UA = 3 }
-		set_temp_variable = { seat_change_URSRS = -2 }
+		set_temp_variable = { seat_change_PRS = -2 }
 		set_temp_variable = { seat_change_LND = -1 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -1040,12 +1117,13 @@ country_event = {
 		name = fcf_politics_events.21.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 6 }
-		set_temp_variable = { seat_change_PSF = 12 }
+		set_temp_variable = { seat_change_PSF = 8 }
+		set_temp_variable = { seat_change_PPF = 4 }
 		set_temp_variable = { seat_change_POU = -7 }
 		set_temp_variable = { seat_change_CGT = -5 }
 		set_temp_variable = { seat_change_PCOP = -2 }
 		set_temp_variable = { seat_change_UA = 2 }
-		set_temp_variable = { seat_change_URSRS = -3 }
+		set_temp_variable = { seat_change_PRS = -3 }
 		set_temp_variable = { seat_change_LND = -3 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -1064,19 +1142,20 @@ country_event = {
 		name = fcf_politics_events.22.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PSF = -2 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = 6 }
 		set_temp_variable = { seat_change_CGT = 4 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
 		politics_CGF_seat_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 4 }
+		set_temp_variable = { target_party_id = 5 }
 		set_temp_variable = { faction_1_change = -6 }
 		set_temp_variable = { faction_2_change = 6 }
 		set_temp_variable = { faction_3_change = 0 }
@@ -1088,12 +1167,13 @@ country_event = {
 		name = fcf_politics_events.22.b
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -2 }
-		set_temp_variable = { seat_change_PSF = -4 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -1 }
 		set_temp_variable = { seat_change_POU = -3 }
 		set_temp_variable = { seat_change_CGT = -4 }
 		set_temp_variable = { seat_change_PCOP = 6 }
 		set_temp_variable = { seat_change_UA = 7 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -1104,12 +1184,13 @@ country_event = {
 		name = fcf_politics_events.22.c
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = -4 }
-		set_temp_variable = { seat_change_PSF = 18 }
+		set_temp_variable = { seat_change_PSF = 12 }
+		set_temp_variable = { seat_change_PPF = 6 }
 		set_temp_variable = { seat_change_POU = -6 }
 		set_temp_variable = { seat_change_CGT = -3 }
 		set_temp_variable = { seat_change_PCOP = -3 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -1120,12 +1201,13 @@ country_event = {
 		name = fcf_politics_events.22.d
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 14 }
-		set_temp_variable = { seat_change_PSF = -5 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = -1 }
 		set_temp_variable = { seat_change_CGT = -2 }
 		set_temp_variable = { seat_change_PCOP = -4 }
 		set_temp_variable = { seat_change_UA = -2 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
@@ -1142,35 +1224,49 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = fcf_politics_events.23.a
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_people_front }
-			FCF_politics_election_1936_people_front_effect = yes
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_worker_peasant_alliance }
-			FCF_politics_election_1936_worker_peasant_alliance_effect = yes
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_french_revolution }
-			FCF_politics_election_1936_french_revolution_effect = yes
-		}
-		ai_chance = { base = 0 }
+		FCF_1936_form_elected_government_effect = yes
+		ai_chance = { base = 50 }
 	}
 	option = {
 		name = fcf_politics_events.23.b
 		trigger = {
-			has_country_flag = FCF_politics_election_1936_french_revolution
 			OR = {
-				has_country_flag = PSF_cooperate_with_CGT
-				has_country_flag = PSF_cooperate_with_URSRS
+				AND = {
+					has_country_flag = FCF_politics_election_1936_PSF_PPF
+					OR = {
+						has_country_flag = FCF_politics_election_1936_PSF_with_CGT
+						has_country_flag = FCF_politics_election_1936_PSF_with_PRS
+						has_country_flag = FCF_politics_election_1936_PSF_with_LND
+					}
+				}
+				AND = {
+					has_country_flag = FCF_politics_election_1936_CNS
+					OR = {
+						has_country_flag = FCF_politics_election_1936_CNS_with_POU
+						has_country_flag = FCF_politics_election_1936_CNS_with_LND
+					}
+				}
 			}
 		}
-		clr_country_flag = FCF_politics_election_1936_french_revolution
-		set_country_flag = FCF_politics_election_1936_french_revolution_big_win
-		FCF_politics_election_1936_french_revolution_big_win_effect = yes
-		ai_chance = { base = 100 }
+		if = {
+			limit = { has_country_flag = FCF_politics_election_1936_PSF_PPF }
+			FCF_1936_clear_election_result_effect = yes
+			set_country_flag = FCF_politics_election_1936_PSF_PPF_big_win
+			FCF_politics_election_1936_PSF_PPF_big_win_effect = yes
+		}
+		else = {
+			FCF_1936_clear_election_result_effect = yes
+			set_country_flag = FCF_politics_election_1936_CNS_coalition
+			FCF_politics_election_1936_CNS_coalition_effect = yes
+		}
+		ai_chance = { base = 50 }
 	}
-	after = { hidden_effect = { country_event = { id = fcf_politics_events.26 days = 2 } } }
+	after = {
+		hidden_effect = {
+			FCF_1936_clear_negotiations_effect = yes
+			country_event = { id = fcf_politics_events.26 days = 2 }
+		}
+	}
 }
 
 country_event = {
@@ -1181,68 +1277,46 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = fcf_politics_events.24.a
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_people_front_not_325 }
-			FCF_politics_election_1936_people_front_not_325_effect = yes
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_worker_peasant_alliance_not_325 }
-			FCF_politics_election_1936_worker_peasant_alliance_not_325_effect = yes
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_french_revolution_not_325 }
-			if = {
-				limit = { has_country_flag = FCF_politics_election_1936_french_revolution_compromise }
-				clr_country_flag = FCF_politics_election_1936_french_revolution_compromise
-			}
-			FCF_politics_election_1936_french_revolution_not_325_effect = yes
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_pure_syndicalism_not_325 }
-			if = {
-				limit = { has_country_flag = FCF_politics_election_1936_pure_syndicalism }
-				clr_country_flag = FCF_politics_election_1936_pure_syndicalism
-			}
-			FCF_politics_election_1936_pure_syndicalism_not_325_effect = yes
-		}
-		ai_chance = { base = 0 }
+		FCF_1936_form_elected_government_effect = yes
+		ai_chance = { base = 50 }
 	}
 	option = {
 		name = fcf_politics_events.24.b
+		trigger = { has_country_flag = FCF_politics_election_1936_PSF_alternative }
+		FCF_1936_clear_election_result_effect = yes
+		set_country_flag = FCF_politics_election_1936_PSF_PPF_compromise
+		FCF_politics_election_1936_PSF_PPF_compromise_effect = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = fcf_politics_events.24.c
+		trigger = { has_country_flag = FCF_politics_election_1936_CNS_alternative }
+		FCF_1936_clear_election_result_effect = yes
+		set_country_flag = FCF_politics_election_1936_CNS_coalition
+		FCF_politics_election_1936_CNS_coalition_effect = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = fcf_politics_events.23.b
 		trigger = {
+			has_country_flag = FCF_politics_election_1936_PSF_PPF
 			OR = {
-				has_country_flag = FCF_politics_election_1936_french_revolution_compromise
-				has_country_flag = FCF_politics_election_1936_pure_syndicalism
+				has_country_flag = FCF_politics_election_1936_PSF_with_CGT
+				has_country_flag = FCF_politics_election_1936_PSF_with_PRS
+				has_country_flag = FCF_politics_election_1936_PSF_with_LND
 			}
 		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_french_revolution_not_325 }
-			clr_country_flag = FCF_politics_election_1936_french_revolution_not_325
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_people_front_not_325 }
-			clr_country_flag = FCF_politics_election_1936_people_front_not_325
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_french_revolution_not_325 }
-			clr_country_flag = FCF_politics_election_1936_french_revolution_not_325
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_pure_syndicalism_not_325 }
-			clr_country_flag = FCF_politics_election_1936_pure_syndicalism_not_325
-		}
-
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_french_revolution_compromise }
-			FCF_politics_election_1936_french_revolution_compromise_effect = yes
-		}
-		if = {
-			limit = { has_country_flag = FCF_politics_election_1936_pure_syndicalism }
-			FCF_politics_election_1936_pure_syndicalism_effect = yes
-		}
-		ai_chance = { base = 100 }
+		FCF_1936_clear_election_result_effect = yes
+		set_country_flag = FCF_politics_election_1936_PSF_PPF_big_win
+		FCF_politics_election_1936_PSF_PPF_big_win_effect = yes
+		ai_chance = { base = 50 }
 	}
-	after = { hidden_effect = { country_event = { id = fcf_politics_events.26 days = 2 } } }
+	after = {
+		hidden_effect = {
+			FCF_1936_clear_negotiations_effect = yes
+			country_event = { id = fcf_politics_events.26 days = 2 }
+		}
+	}
 }
 
 country_event = {
@@ -1271,18 +1345,19 @@ country_event = {
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
 		set_temp_variable = { seat_change_PSF = 0 }
+		set_temp_variable = { seat_change_PPF = 0 }
 		set_temp_variable = { seat_change_POU = POU_seat_gain }
 		set_temp_variable = { seat_change_CGT = CGT_seat_loss }
 		set_temp_variable = { seat_change_PCOP = 0 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
 		politics_CGF_seat_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 3 }
+		set_temp_variable = { target_party_id = 4 }
 		set_temp_variable = { faction_1_change = POU_faction_1_change }
 		set_temp_variable = { faction_2_change = POU_faction_2_change }
 		set_temp_variable = { faction_3_change = POU_faction_3_change }
@@ -1290,7 +1365,7 @@ country_event = {
 		politics_party_faction_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 4 }
+		set_temp_variable = { target_party_id = 5 }
 		set_temp_variable = { CGT_faction_transfer = CGT_faction^2 }
 		set_temp_variable = { faction_1_change = CGT_faction_transfer }
 		multiply_temp_variable = { CGT_faction_transfer = -1 }
@@ -1311,10 +1386,7 @@ country_event = {
 	option = {
 		name = fcf_politics_events.26.a
 		trigger = {
-			OR = {
-				has_country_flag = FCF_politics_election_1936_people_front
-				has_country_flag = FCF_politics_election_1936_people_front_not_325
-			}
+			has_country_flag = FCF_politics_election_1936_POU_CGT
 			check_variable = { POU_faction^1 > 50 }
 		}
 		CSP_appoint_1_effect = yes
@@ -1323,11 +1395,8 @@ country_event = {
 	option = {
 		name = fcf_politics_events.26.b
 		trigger = {
-			OR = {
-				has_country_flag = FCF_politics_election_1936_people_front
-				has_country_flag = FCF_politics_election_1936_people_front_not_325
-			}
-			check_variable = { POU_faction^1 < 50 }
+			has_country_flag = FCF_politics_election_1936_POU_CGT
+			NOT = { check_variable = { POU_faction^1 > 50 } }
 			check_variable = { CGT_faction^2 > 50 }
 		}
 		CSP_appoint_2_effect = yes
@@ -1337,12 +1406,9 @@ country_event = {
 	option = {
 		name = fcf_politics_events.26.c
 		trigger = {
-			OR = {
-				has_country_flag = FCF_politics_election_1936_people_front
-				has_country_flag = FCF_politics_election_1936_people_front_not_325
-			}
-			check_variable = { POU_faction^1 < 50 }
-			check_variable = { CGT_faction^2 < 50 }
+			has_country_flag = FCF_politics_election_1936_POU_CGT
+			NOT = { check_variable = { POU_faction^1 > 50 } }
+			NOT = { check_variable = { CGT_faction^2 > 50 } }
 		}
 		CSP_appoint_7_effect = yes
 		hidden_effect = { country_event = { id = fcf_politics_events.32 days = 14 } }
@@ -1351,10 +1417,7 @@ country_event = {
 	option = {
 		name = fcf_politics_events.26.d
 		trigger = {
-			OR = {
-				has_country_flag = FCF_politics_election_1936_worker_peasant_alliance
-				has_country_flag = FCF_politics_election_1936_worker_peasant_alliance_not_325
-			}
+			has_country_flag = FCF_politics_election_1936_PCOP_UA
 		}
 		CSP_appoint_10_effect = yes
 		ai_chance = { base = 30 }
@@ -1363,9 +1426,9 @@ country_event = {
 		name = fcf_politics_events.26.e
 		trigger = {
 			OR = {
-				has_country_flag = FCF_politics_election_1936_french_revolution
-				has_country_flag = FCF_politics_election_1936_french_revolution_not_325
-				has_country_flag = FCF_politics_election_1936_french_revolution_big_win
+				has_country_flag = FCF_politics_election_1936_PSF_PPF
+				has_country_flag = FCF_politics_election_1936_PSF_PPF_compromise
+				has_country_flag = FCF_politics_election_1936_PSF_PPF_big_win
 			}
 		}
 		CSP_appoint_4_effect = yes
@@ -1375,10 +1438,11 @@ country_event = {
 		name = fcf_politics_events.26.f
 		trigger = {
 			OR = {
-				has_country_flag = FCF_politics_election_1936_french_revolution_big_win
-				has_country_flag = FCF_politics_election_1936_french_revolution_compromise
+				has_country_flag = FCF_politics_election_1936_PSF_PPF
+				has_country_flag = FCF_politics_election_1936_PSF_PPF_big_win
+				has_country_flag = FCF_politics_election_1936_PSF_PPF_compromise
 			}
-			has_country_flag = CGT_in_gov
+			NOT = { has_country_flag = PSF_cooperate_with_LND }
 		}
 		CSP_appoint_9_effect = yes
 		ai_chance = { base = 30 }
@@ -1387,8 +1451,8 @@ country_event = {
 		name = fcf_politics_events.26.g
 		trigger = {
 			OR = {
-				has_country_flag = FCF_politics_election_1936_pure_syndicalism
-				has_country_flag = FCF_politics_election_1936_pure_syndicalism_not_325
+				has_country_flag = FCF_politics_election_1936_CNS
+				has_country_flag = FCF_politics_election_1936_CNS_coalition
 			}
 		}
 		CSP_appoint_6_effect = yes
@@ -1446,7 +1510,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_politics_events.27.f
-		trigger = { has_country_flag = URSRS_in_gov }
+		trigger = { has_country_flag = PRS_in_gov }
 		CSP_appoint_101_effect = yes
 		ai_chance = { base = 30 }
 	}
@@ -1459,8 +1523,8 @@ country_event = {
 	option = {
 		name = fcf_politics_events.27.h
 		trigger = {
-			has_country_flag = FCF_politics_election_1936_french_revolution_compromise
-			has_country_flag = URSRS_in_gov
+			has_country_flag = FCF_politics_election_1936_PSF_PPF_compromise
+			has_country_flag = PRS_in_gov
 		}
 		CSP_appoint_100_effect = yes
 		ai_chance = { base = 30 }
@@ -1597,7 +1661,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_politics_events.29.h
-		trigger = { has_country_flag = URSRS_in_gov }
+		trigger = { has_country_flag = PRS_in_gov }
 		CSP_appoint_301_effect = yes
 		ai_chance = { base = 30 }
 	}
@@ -1648,7 +1712,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_politics_events.30.g
-		trigger = { has_country_flag = URSRS_in_gov }
+		trigger = { has_country_flag = PRS_in_gov }
 		CSP_appoint_401_effect = yes
 		ai_chance = { base = 30 }
 	}
@@ -1678,7 +1742,7 @@ country_event = {
 		trigger = {
 			OR = {
 				has_country_flag = CGT_in_gov
-				has_country_flag = URSRS_in_gov
+				has_country_flag = PRS_in_gov
 			}
 		}
 		CSP_appoint_501_effect = yes
@@ -1744,7 +1808,7 @@ country_event = {
 		}
 		add_political_power = 10
 		custom_effect_tooltip = effect_politics
-		set_temp_variable = { target_party_id = 3 }
+		set_temp_variable = { target_party_id = 4 }
 		set_temp_variable = { faction_1_change = -7 }
 		set_temp_variable = { faction_2_change = 7 }
 		set_temp_variable = { faction_3_change = 0 }
@@ -1753,11 +1817,11 @@ country_event = {
 		ai_chance = { base = 30 }
 	}
 	option = {
-		name = fcf_politics_events.32.a
+		name = fcf_politics_events.32.b
 		trigger = { check_variable = { current_PCSP = 7 } }
 		add_political_power = 10
 		custom_effect_tooltip = effect_politics
-		set_temp_variable = { target_party_id = 3 }
+		set_temp_variable = { target_party_id = 4 }
 		set_temp_variable = { faction_1_change = -7 }
 		set_temp_variable = { faction_2_change = 7 }
 		set_temp_variable = { faction_3_change = 0 }
@@ -1859,7 +1923,7 @@ country_event = {
 	option = {
 		name = fcf_politics_events.37.a
 		custom_effect_tooltip = effect_politics
-		set_temp_variable = { target_party_id = 3 }
+		set_temp_variable = { target_party_id = 4 }
 		set_temp_variable = { faction_1_change = { value = POU_faction^1 multiply = -1 } }
 		set_temp_variable = { faction_2_change = { value = POU_faction^1 multiply = 0.3 } }
 		set_temp_variable = { faction_3_change = { value = POU_faction^1 multiply = 0.2 } }
@@ -1895,11 +1959,12 @@ country_event = {
 		custom_effect_tooltip = tooltip_white_line
 		set_temp_variable = { CNS_attitude_change = 0 }
 		set_temp_variable = { PSF_attitude_change = 0 }
+		set_temp_variable = { PPF_attitude_change = 0 }
 		set_temp_variable = { POU_attitude_change = 4 }
 		set_temp_variable = { CGT_attitude_change = 0 }
 		set_temp_variable = { PCOP_attitude_change = 0 }
 		set_temp_variable = { UA_attitude_change = 0 }
-		set_temp_variable = { URSRS_attitude_change = 0 }
+		set_temp_variable = { PRS_attitude_change = 0 }
 		set_temp_variable = { LND_attitude_change = 0 }
 		set_temp_variable = { PAPF_attitude_change = 0 }
 		politics_party_attitude_change = yes
@@ -1911,18 +1976,24 @@ country_event = {
 	id = fcf_politics_events.39
 	title = fcf_politics_events.39.title
 	desc = fcf_politics_events.39.desc
-	trigger = { has_idea = FCF_society_bill_competitive_syndicats }
+	trigger = { OR = { has_idea = FCF_society_bill_competitive_syndicats has_idea = FCF_society_bill_socialist_martin } }
 	is_triggered_only = yes
 	option = {
 		name = fcf_politics_events.39.a
+		if = {
+			limit = { has_country_flag = PSF_in_gov has_idea = FCF_society_bill_socialist_martin }
+			set_country_flag = landscape_PSF_CGT_issue_control
+			custom_effect_tooltip = landscape_PSF_CGT_issue_success_tt
+		}
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
 		set_temp_variable = { seat_change_PSF = 0 }
+		set_temp_variable = { seat_change_PPF = 0 }
 		set_temp_variable = { seat_change_POU = { value = seat_CGT multiply = CGT_faction^2 multiply = 0.01 round = yes } }
 		set_temp_variable = { seat_change_CGT = { value = seat_CGT multiply = -1 } }
 		set_temp_variable = { seat_change_PCOP = 0 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = { value = 100 subtract = CGT_faction^2 multiply = 0.01 multiply = seat_CGT round = yes } }
@@ -1943,11 +2014,12 @@ country_event = {
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
 		set_temp_variable = { seat_change_PSF = 0 }
+		set_temp_variable = { seat_change_PPF = 0 }
 		set_temp_variable = { seat_change_POU = { value = seat_POU multiply = -0.2 round = yes } }
 		set_temp_variable = { seat_change_CGT = { value = seat_POU multiply = 0.2 round = yes add = { value = seat_ETC multiply = 0.7 round = yes } } }
 		set_temp_variable = { seat_change_PCOP = 0 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = { value = seat_ETC multiply = -0.7 round = yes } }
@@ -1964,7 +2036,9 @@ country_event = {
 	option = {
 		name = fcf_politics_events.41.a
 		add_stability = 0.01
-		set_variable = { CGT_confidence = 10 }
+		# 预留大会后200天完成工农联盟的政治承诺。
+		set_variable = { PCOP_UA_against_CGT_mission_days = { value = 707156 subtract = global.num_days } }
+		set_variable = { CGT_intimidation = 15 }
 		set_country_flag = landscape_PCOP_UA_aganist_CGT
 		custom_effect_tooltip = change_landscape_tt
 
@@ -1973,7 +2047,7 @@ country_event = {
 		unlock_decision_tooltip = FCF_politics_midterm_election_politics
 		unlock_decision_tooltip = FCF_politics_midterm_election_society
 		unlock_decision_tooltip = FCF_politics_midterm_election_economy
-		activate_decision = FCF_politics_PCOP_UA_against_CGT_mission
+		unlock_decision_tooltip = FCF_politics_PCOP_UA_against_CGT_mission
 		custom_effect_tooltip = unlock_in_politics
 		ai_chance = { base = 10 }
 	}
@@ -1988,19 +2062,20 @@ country_event = {
 		name = fcf_politics_events.42.a
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
-		set_temp_variable = { seat_change_PSF = -5 }
+		set_temp_variable = { seat_change_PSF = -3 }
+		set_temp_variable = { seat_change_PPF = -2 }
 		set_temp_variable = { seat_change_POU = -4 }
 		set_temp_variable = { seat_change_CGT = -6 }
 		set_temp_variable = { seat_change_PCOP = 18 }
 		set_temp_variable = { seat_change_UA = -3 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
 		politics_CGF_seat_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 5 }
+		set_temp_variable = { target_party_id = 6 }
 		set_temp_variable = { faction_1_change = 10 }
 		set_temp_variable = { faction_2_change = -10 }
 		set_temp_variable = { faction_3_change = 0 }
@@ -2028,19 +2103,20 @@ country_event = {
 
 		custom_effect_tooltip = tooltip_white_line
 		set_temp_variable = { seat_change_CNS = 6 }
-		set_temp_variable = { seat_change_PSF = 19 }
+		set_temp_variable = { seat_change_PSF = 13 }
+		set_temp_variable = { seat_change_PPF = 6 }
 		set_temp_variable = { seat_change_POU = 8 }
 		set_temp_variable = { seat_change_CGT = 3 }
 		set_temp_variable = { seat_change_PCOP = -41 }
 		set_temp_variable = { seat_change_UA = 5 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
 		politics_CGF_seat_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 5 }
+		set_temp_variable = { target_party_id = 6 }
 		set_temp_variable = { faction_1_change = -15 }
 		set_temp_variable = { faction_2_change = 15 }
 		set_temp_variable = { faction_3_change = 0 }
@@ -2073,7 +2149,7 @@ country_event = {
 	option = {
 		name = fcf_politics_events.45.a
 		trigger = {
-			set_temp_variable = { target_party_id = 4 }
+			set_temp_variable = { target_party_id = 5 }
 			set_temp_variable = { target_faction_id = 2 }
 			politics_party_dominant_faction_evaluate = yes
 		}
@@ -2085,7 +2161,7 @@ country_event = {
 		name = fcf_politics_events.45.b
 		trigger = {
 			NOT = {
-				set_temp_variable = { target_party_id = 4 }
+				set_temp_variable = { target_party_id = 5 }
 				set_temp_variable = { target_faction_id = 2 }
 				politics_party_dominant_faction_evaluate = yes
 			}
@@ -2109,7 +2185,7 @@ country_event = {
 
 		custom_effect_tooltip = tooltip_white_line
 		uncomplete_national_focus = {
-			focus = FCF_against_CGT
+			focus = FCF_change_the_CGT_from_outside
 			uncomplete_children = yes
 		}
 		ai_chance = { base = 10 }
@@ -2164,7 +2240,7 @@ country_event = {
 		set_temp_variable = { faction_4_change = 0 }
 		politics_party_faction_change = yes
 
-		set_variable = { CGT_acceptance_to_PSF = 3 }
+		set_variable = { CGT_acceptance_to_PSF = 1 }
 		ai_chance = { base = 10 }
 	}
 	after = { hidden_effect = { country_event = fcf_politics_events.49 } }
@@ -2178,7 +2254,7 @@ country_event = {
 	option = {
 		name = fcf_politics_events.49.a
 		set_country_flag = PSF_promise_to_CGT_independence
-		custom_effect_tooltip = PSF_promise_to_CGT_tt
+		custom_effect_tooltip = PSF_promise_to_CGT_independence_tt
 		add_to_variable = {
 			CGT_acceptance_to_PSF = 1
 			tooltip = CGT_acceptance_to_PSF_improve_tt
@@ -2187,8 +2263,6 @@ country_event = {
 	}
 	option = {
 		name = fcf_politics_events.49.b
-		trigger = { check_variable = { CGT_acceptance_to_PSF < 3 } }
-		
 		ai_chance = { base = 10 }
 	}
 	after = { hidden_effect = { country_event = fcf_politics_events.50 } }
@@ -2202,7 +2276,7 @@ country_event = {
 	option = {
 		name = fcf_politics_events.50.a
 		set_country_flag = PSF_promise_to_CGT_representative
-		custom_effect_tooltip = PSF_promise_to_CGT_tt
+		custom_effect_tooltip = PSF_promise_to_CGT_representative_tt
 		add_to_variable = {
 			CGT_acceptance_to_PSF = 1
 			tooltip = CGT_acceptance_to_PSF_improve_tt
@@ -2211,8 +2285,6 @@ country_event = {
 	}
 	option = {
 		name = fcf_politics_events.50.b
-		trigger = { check_variable = { CGT_acceptance_to_PSF < 3 } }
-		
 		ai_chance = { base = 10 }
 	}
 	after = { hidden_effect = { country_event = fcf_politics_events.51 } }
@@ -2226,7 +2298,7 @@ country_event = {
 	option = {
 		name = fcf_politics_events.51.a
 		set_country_flag = PSF_promise_to_CGT_appointment_priority
-		custom_effect_tooltip = PSF_promise_to_CGT_tt
+		custom_effect_tooltip = PSF_promise_to_CGT_appointment_priority_tt
 		add_to_variable = {
 			CGT_acceptance_to_PSF = 1
 			tooltip = CGT_acceptance_to_PSF_improve_tt
@@ -2235,8 +2307,6 @@ country_event = {
 	}
 	option = {
 		name = fcf_politics_events.51.b
-		trigger = { check_variable = { CGT_acceptance_to_PSF < 3 } }
-		
 		ai_chance = { base = 10 }
 	}
 	after = { hidden_effect = { country_event = fcf_politics_events.52 } }
@@ -2273,7 +2343,7 @@ country_event = {
 		name = fcf_politics_events.53.a
 		set_country_flag = PSF_cooperate_with_CGT
 		custom_effect_tooltip = effect_politics
-		set_temp_variable = { target_party_id = 4 }
+		set_temp_variable = { target_party_id = 5 }
 		set_temp_variable = { faction_1_change = 5 }
 		set_temp_variable = { faction_2_change = -5 }
 		set_temp_variable = { faction_3_change = 0 }
@@ -2291,6 +2361,9 @@ country_event = {
 	option = {
 		name = fcf_politics_events.54.a
 		set_country_flag = CGT_refuse_to_cooperate_with_PSF
+		clr_country_flag = PSF_promise_to_CGT_independence
+		clr_country_flag = PSF_promise_to_CGT_representative
+		clr_country_flag = PSF_promise_to_CGT_appointment_priority
 		ai_chance = { base = 10 }
 	}
 }
@@ -2314,7 +2387,7 @@ country_event = {
 		ai_chance = { base = 10 }
 	}
 	option = {
-		name = fcf_politics_events.55.a
+		name = fcf_politics_events.55.b
 		trigger = { check_variable = { CGT_moderate_members < CGT_radical_members } }
 		set_country_flag = CGT_radical_members_dominat
 		ai_chance = { base = 10 }
@@ -2513,18 +2586,19 @@ country_event = {
 		custom_effect_tooltip = effect_politics
 		set_temp_variable = { seat_change_CNS = 0 }
 		set_temp_variable = { seat_change_PSF = 0 }
+		set_temp_variable = { seat_change_PPF = 0 }
 		set_temp_variable = { seat_change_POU = POU_seat_gain }
 		set_temp_variable = { seat_change_CGT = CGT_seat_loss }
 		set_temp_variable = { seat_change_PCOP = 0 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
 		politics_CGF_seat_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 3 }
+		set_temp_variable = { target_party_id = 4 }
 		set_temp_variable = { faction_1_change = POU_faction_1_change }
 		set_temp_variable = { faction_2_change = POU_faction_2_change }
 		set_temp_variable = { faction_3_change = POU_faction_3_change }
@@ -2532,7 +2606,7 @@ country_event = {
 		politics_party_faction_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
-		set_temp_variable = { target_party_id = 4 }
+		set_temp_variable = { target_party_id = 5 }
 		set_temp_variable = { CGT_faction_transfer = CGT_faction^2 }
 		set_temp_variable = { faction_1_change = CGT_faction_transfer }
 		multiply_temp_variable = { CGT_faction_transfer = -1 }
@@ -2555,7 +2629,54 @@ country_event = {
 		add_political_power = 30
 		add_stability = 0.03
 		set_country_flag = landscape_PSF_CGT_issue_reform
+		set_country_flag = landscape_PSF_CGT_issue_split
 		custom_effect_tooltip = landscape_PSF_CGT_issue_success_tt
+		
+		custom_effect_tooltip = tooltip_white_line
+		custom_effect_tooltip = effect_politics
+		if = {
+			limit = { NOT = { has_country_flag = CGT_in_gov } }
+			set_country_flag = CGT_in_gov
+			custom_effect_tooltip = {
+				localization_key = party_will_join_in_gov
+				PARTY = party_CGT
+			}
+			set_temp_variable = { coalition_partner_var = token:syndicalist }
+			add_to_coalition = yes
+			hidden_effect = { promote_character = FRA_leon_jouhaux }
+
+			if = {
+				limit = { has_country_flag = PSF_promise_to_CGT_representative }
+				custom_effect_tooltip = tooltip_white_line
+				set_temp_variable = { seat_change_CNS = 0 }
+				set_temp_variable = { seat_change_PSF = -7 }
+				set_temp_variable = { seat_change_PPF = -3 }
+				set_temp_variable = { seat_change_POU = 0 }
+				set_temp_variable = { seat_change_CGT = 10 }
+				set_temp_variable = { seat_change_PCOP = 0 }
+				set_temp_variable = { seat_change_UA = 0 }
+				set_temp_variable = { seat_change_PRS = 0 }
+				set_temp_variable = { seat_change_LND = 0 }
+				set_temp_variable = { seat_change_PAPF = 0 }
+				set_temp_variable = { seat_change_ETC = 0 }
+				politics_CGF_seat_change = yes
+			}
+			custom_effect_tooltip = tooltip_white_line
+		}
+		
+		set_temp_variable = { CNS_attitude_change = 0 }
+		set_temp_variable = { PSF_attitude_change = 0 }
+		set_temp_variable = { PPF_attitude_change = 0 }
+		set_temp_variable = { POU_attitude_change = -2 }
+		set_temp_variable = { CGT_attitude_change = 5 }
+		set_temp_variable = { PCOP_attitude_change = 0 }
+		set_temp_variable = { UA_attitude_change = 0 }
+		set_temp_variable = { PRS_attitude_change = 0 }
+		set_temp_variable = { LND_attitude_change = 0 }
+		set_temp_variable = { PAPF_attitude_change = 0 }
+		politics_party_attitude_change = yes
+		custom_effect_tooltip = tooltip_white_line
+		
 		remove_ideas = FCF_economy_CGT_caught_in_division
 		add_timed_idea = { idea = FCF_economy_syndicats_protest_severe days = 120 }
 		ai_chance = { base = 10 }
@@ -2575,6 +2696,52 @@ country_event = {
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_politics
+		if = {
+			limit = { NOT = { has_country_flag = CGT_in_gov } }
+			set_country_flag = CGT_in_gov
+			custom_effect_tooltip = {
+				localization_key = party_will_join_in_gov
+				PARTY = party_CGT
+			}
+			set_temp_variable = { coalition_partner_var = token:syndicalist }
+			add_to_coalition = yes
+			hidden_effect = {
+				promote_character = FRA_leon_jouhaux
+				country_event = { id = fcf_politics_events.25 days = 15 }
+			}
+
+			if = {
+				limit = { has_country_flag = PSF_promise_to_CGT_representative }
+				custom_effect_tooltip = tooltip_white_line
+				set_temp_variable = { seat_change_CNS = 0 }
+				set_temp_variable = { seat_change_PSF = -7 }
+				set_temp_variable = { seat_change_PPF = -3 }
+				set_temp_variable = { seat_change_POU = 0 }
+				set_temp_variable = { seat_change_CGT = 10 }
+				set_temp_variable = { seat_change_PCOP = 0 }
+				set_temp_variable = { seat_change_UA = 0 }
+				set_temp_variable = { seat_change_PRS = 0 }
+				set_temp_variable = { seat_change_LND = 0 }
+				set_temp_variable = { seat_change_PAPF = 0 }
+				set_temp_variable = { seat_change_ETC = 0 }
+				politics_CGF_seat_change = yes
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			set_temp_variable = { CNS_attitude_change = 0 }
+			set_temp_variable = { PSF_attitude_change = 0 }
+			set_temp_variable = { PPF_attitude_change = 0 }
+			set_temp_variable = { POU_attitude_change = 0 }
+			set_temp_variable = { CGT_attitude_change = 5 }
+			set_temp_variable = { PCOP_attitude_change = 0 }
+			set_temp_variable = { UA_attitude_change = 0 }
+			set_temp_variable = { PRS_attitude_change = 0 }
+			set_temp_variable = { LND_attitude_change = 0 }
+			set_temp_variable = { PAPF_attitude_change = 0 }
+			politics_party_attitude_change = yes
+			custom_effect_tooltip = tooltip_white_line
+		}
+
 		set_temp_variable = { target_party_id = 2 }
 		set_temp_variable = { faction_1_change = -5 }
 		set_temp_variable = { faction_2_change = -5 }
@@ -2597,25 +2764,42 @@ country_event = {
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_politics
-		clr_country_flag = CGT_in_gov
-		custom_effect_tooltip = {
-			localization_key = party_will_leave_gov
-			PARTY = party_CGT
-		}
 		clr_country_flag = PSF_cooperate_with_CGT
+		if = {
+			limit = { has_country_flag = CGT_in_gov }
+			clr_country_flag = CGT_in_gov
+			custom_effect_tooltip = {
+				localization_key = party_will_leave_gov
+				PARTY = party_CGT
+			}
+			custom_effect_tooltip = tooltip_white_line
+		}
 
-		custom_effect_tooltip = tooltip_white_line
 		set_temp_variable = { seat_change_CNS = 0 }
-		set_temp_variable = { seat_change_PSF = -16 }
+		set_temp_variable = { seat_change_PSF = -11 }
+		set_temp_variable = { seat_change_PPF = -5 }
 		set_temp_variable = { seat_change_POU = 4 }
 		set_temp_variable = { seat_change_CGT = 12 }
 		set_temp_variable = { seat_change_PCOP = 0 }
 		set_temp_variable = { seat_change_UA = 0 }
-		set_temp_variable = { seat_change_URSRS = 0 }
+		set_temp_variable = { seat_change_PRS = 0 }
 		set_temp_variable = { seat_change_LND = 0 }
 		set_temp_variable = { seat_change_PAPF = 0 }
 		set_temp_variable = { seat_change_ETC = 0 }
 		politics_CGF_seat_change = yes
+
+		custom_effect_tooltip = tooltip_white_line
+		set_temp_variable = { CNS_attitude_change = 0 }
+		set_temp_variable = { PSF_attitude_change = 0 }
+		set_temp_variable = { PPF_attitude_change = 0 }
+		set_temp_variable = { POU_attitude_change = -1 }
+		set_temp_variable = { CGT_attitude_change = -7 }
+		set_temp_variable = { PCOP_attitude_change = 0 }
+		set_temp_variable = { UA_attitude_change = 0 }
+		set_temp_variable = { PRS_attitude_change = 0 }
+		set_temp_variable = { LND_attitude_change = 0 }
+		set_temp_variable = { PAPF_attitude_change = 0 }
+		politics_party_attitude_change = yes
 
 		custom_effect_tooltip = tooltip_white_line
 		set_temp_variable = { target_party_id = 2 }
@@ -2625,7 +2809,6 @@ country_event = {
 		set_temp_variable = { faction_4_change = 0 }
 		politics_party_faction_change = yes
 		ai_chance = { base = 10 }
-
 	}
 }
 
@@ -2633,10 +2816,19 @@ country_event = {
 	id = fcf_politics_events.62
 	title = fcf_politics_events.62.title
 	desc = fcf_politics_events.62.desc
-
 	is_triggered_only = yes
 	option = {
 		name = fcf_politics_events.62.a
+		trigger = {
+			has_country_flag = CGT_normal_legislation_authorized
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fcf_politics_events.62.b
+		trigger = {
+			has_country_flag = CGT_forced_dissolution_required
+		}
 		ai_chance = { base = 10 }
 	}
 }
@@ -2645,11 +2837,40 @@ country_event = {
 	id = fcf_politics_events.63
 	title = fcf_politics_events.63.title
 	desc = fcf_politics_events.63.desc
-
 	is_triggered_only = yes
+	trigger = { has_idea = FCF_society_bill_socialist_martin }
 	option = {
 		name = fcf_politics_events.63.a
+		if = {
+			limit = { has_country_flag = PSF_in_gov }
+			set_country_flag = landscape_PSF_CGT_issue_failure
+			custom_effect_tooltip = landscape_PSF_CGT_issue_fail_tt
+		}
+		swap_ideas = {
+			remove_idea = FCF_society_bill_socialist_martin
+			add_idea = FCF_economy_CGT_special_status
+		}
+		remove_from_array = { array = FRA.FCF_social_bills value = 26 }
 		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fcf_politics_events.63.b
+		custom_effect_tooltip = FCF_keep_socialist_martin_tt
+		PSF_martin_transfer_effect = yes
+
+		hidden_effect = {
+			set_variable = { CGT_response_days = 365 }
+			set_variable = { CGT_response_level = 3 }
+			country_event = { id = fcf_politics_events.39 days = 14 }
+		}
+		ai_chance = { base = 10 }
+	}
+	after = {
+		clr_country_flag = CGT_martin_choice_pending
+		if = {
+			limit = { has_country_flag = CGT_response_due }
+			economy_CGT_deliver_martin_response = yes
+		}
 	}
 }
 

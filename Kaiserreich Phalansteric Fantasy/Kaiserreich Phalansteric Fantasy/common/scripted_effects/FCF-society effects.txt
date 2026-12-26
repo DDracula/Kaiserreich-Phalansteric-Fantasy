@@ -21,33 +21,15 @@
 ################
 ### 社会改革 ###
 ################
-	#set_temp_variable = { society_reform_education_change = 0 }
 	#set_temp_variable = { society_reform_regulation_change = 0 }
-	#set_temp_variable = { society_reform_womens_rights_change = 0 }
 	#set_temp_variable = { society_reform_immigration_change = 0 }
+	#set_temp_variable = { society_reform_womens_rights_change = 0 }
+	#set_temp_variable = { society_reform_education_change = 0 }
 	#set_temp_variable = { society_reform_religion_change = 0 }
+	#set_temp_variable = { society_reform_propaganda_change = 0 }
 	#society_reform_tendency_change = yes
-	### 作用域：国家；主要作用：读取五类改革变化量，更新社会改革倾向、对应民族精神及 CSP 态度。
+	### 作用域：国家；主要作用：读取六类改革变化量，更新社会改革倾向、对应民族精神及 CSP 态度。
 	society_reform_tendency_change = {
-		add_to_variable = { society_reform_education = society_reform_education_change }
-		if = {
-			limit = { check_variable = { society_reform_education_change > 0 } }
-			custom_effect_tooltip = {
-				localization_key = reform_tendency_change_tt
-				REFTEND = society_reform_education
-				TENDENCY = society_reform_education_left
-			}
-		}
-		else_if = {
-			limit = { check_variable = { society_reform_education_change < 0 } }
-			custom_effect_tooltip = {
-				localization_key = reform_tendency_change_tt
-				REFTEND = society_reform_education
-				TENDENCY = society_reform_education_right
-			}
-		}
-		clamp_variable = { var = society_reform_education min = -3 max = 3 }
-
 		add_to_variable = { society_reform_regulation = society_reform_regulation_change }
 		if = {
 			limit = { check_variable = { society_reform_regulation_change > 0 } }
@@ -66,25 +48,6 @@
 			}
 		}
 		clamp_variable = { var = society_reform_regulation min = -3 max = 3 }
-
-		add_to_variable = { society_reform_womens_rights = society_reform_womens_rights_change }
-		if = {
-			limit = { check_variable = { society_reform_womens_rights_change > 0 } }
-			custom_effect_tooltip = {
-				localization_key = reform_tendency_change_tt
-				REFTEND = society_reform_womens_rights
-				TENDENCY = society_reform_womens_rights_left
-			}
-		}
-		else_if = {
-			limit = { check_variable = { society_reform_womens_rights_change < 0 } }
-			custom_effect_tooltip = {
-				localization_key = reform_tendency_change_tt
-				REFTEND = society_reform_womens_rights
-				TENDENCY = society_reform_womens_rights_right
-			}
-		}
-		clamp_variable = { var = society_reform_womens_rights min = -3 max = 3 }
 
 		add_to_variable = { society_reform_immigration = society_reform_immigration_change }
 		if = {
@@ -105,6 +68,44 @@
 		}
 		clamp_variable = { var = society_reform_immigration min = -3 max = 3 }
 
+		add_to_variable = { society_reform_womens_rights = society_reform_womens_rights_change }
+		if = {
+			limit = { check_variable = { society_reform_womens_rights_change > 0 } }
+			custom_effect_tooltip = {
+				localization_key = reform_tendency_change_tt
+				REFTEND = society_reform_womens_rights
+				TENDENCY = society_reform_womens_rights_left
+			}
+		}
+		else_if = {
+			limit = { check_variable = { society_reform_womens_rights_change < 0 } }
+			custom_effect_tooltip = {
+				localization_key = reform_tendency_change_tt
+				REFTEND = society_reform_womens_rights
+				TENDENCY = society_reform_womens_rights_right
+			}
+		}
+		clamp_variable = { var = society_reform_womens_rights min = -3 max = 3 }
+
+		add_to_variable = { society_reform_education = society_reform_education_change }
+		if = {
+			limit = { check_variable = { society_reform_education_change > 0 } }
+			custom_effect_tooltip = {
+				localization_key = reform_tendency_change_tt
+				REFTEND = society_reform_education
+				TENDENCY = society_reform_education_left
+			}
+		}
+		else_if = {
+			limit = { check_variable = { society_reform_education_change < 0 } }
+			custom_effect_tooltip = {
+				localization_key = reform_tendency_change_tt
+				REFTEND = society_reform_education
+				TENDENCY = society_reform_education_right
+			}
+		}
+		clamp_variable = { var = society_reform_education min = -3 max = 3 }
+
 		add_to_variable = { society_reform_religion = society_reform_religion_change }
 		if = {
 			limit = { check_variable = { society_reform_religion_change > 0 } }
@@ -123,6 +124,25 @@
 			}
 		}
 		clamp_variable = { var = society_reform_religion min = -3 max = 3 }
+
+		add_to_variable = { society_reform_propaganda = society_reform_propaganda_change }
+		if = {
+			limit = { check_variable = { society_reform_propaganda_change > 0 } }
+			custom_effect_tooltip = {
+				localization_key = reform_tendency_change_tt
+				REFTEND = society_reform_propaganda
+				TENDENCY = society_reform_propaganda_left
+			}
+		}
+		else_if = {
+			limit = { check_variable = { society_reform_propaganda_change < 0 } }
+			custom_effect_tooltip = {
+				localization_key = reform_tendency_change_tt
+				REFTEND = society_reform_propaganda
+				TENDENCY = society_reform_propaganda_right
+			}
+		}
+		clamp_variable = { var = society_reform_propaganda min = -3 max = 3 }
 
 		politics_CSP_member_society_attitude_update = yes
 
@@ -271,6 +291,35 @@
 				limit = { check_variable = { society_reform_religion = -3 } }
 				add_ideas = FCF_society_reform_tendency_religion_state_catholicism_level_3
 			}
+
+			if = {
+				limit = { check_variable = { society_reform_propaganda = 0 } }
+				add_ideas = FCF_society_reform_tendency_propaganda_neutral
+			}
+			else_if = {
+				limit = { check_variable = { society_reform_propaganda = 1 } }
+				add_ideas = FCF_society_reform_tendency_propaganda_collectivism_level_1
+			}
+			else_if = {
+				limit = { check_variable = { society_reform_propaganda = 2 } }
+				add_ideas = FCF_society_reform_tendency_propaganda_collectivism_level_2
+			}
+			else_if = {
+				limit = { check_variable = { society_reform_propaganda = 3 } }
+				add_ideas = FCF_society_reform_tendency_propaganda_collectivism_level_3
+			}
+			else_if = {
+				limit = { check_variable = { society_reform_propaganda = -1 } }
+				add_ideas = FCF_society_reform_tendency_propaganda_heroism_level_1
+			}
+			else_if = {
+				limit = { check_variable = { society_reform_propaganda = -2 } }
+				add_ideas = FCF_society_reform_tendency_propaganda_heroism_level_2
+			}
+			else_if = {
+				limit = { check_variable = { society_reform_propaganda = -3 } }
+				add_ideas = FCF_society_reform_tendency_propaganda_heroism_level_3
+			}
 		}
 	}
 ################
@@ -414,6 +463,104 @@
 	#society_pop_influence_change = yes
 	### 作用域：国家；主要作用：修改六类人口影响力及军队内部构成，并维持总量与边界约束。
 	society_pop_influence_change = {
+		set_temp_variable = { kpf_extra = -100 }
+		set_temp_variable = { kpf_pop^1 = { value = pop_workers add = pop_workers_change } }
+		set_temp_variable = { kpf_pop^2 = { value = pop_peasants add = pop_peasants_change } }
+		set_temp_variable = { kpf_pop^3 = { value = pop_merchants add = pop_merchants_change } }
+		set_temp_variable = { kpf_pop^4 = { value = pop_scholars add = pop_scholars_change } }
+		set_temp_variable = { kpf_pop^5 = { value = pop_bureaucrats add = pop_bureaucrats_change } }
+		set_temp_variable = { kpf_pop^6 = { value = pop_army add = pop_army_change } }
+		for_loop_effect = {
+			start = 1
+			end = 7
+			value = kpf_i
+			clamp_temp_variable = { var = kpf_pop^kpf_i min = 0 max = 100 }
+			add_to_temp_variable = { kpf_extra = kpf_pop^kpf_i }
+		}
+
+		# 按 0.1 平摊，已到下限的集团不再扣减。余差由最大集团承担。
+		set_temp_variable = { kpf_steps = 7 }
+		while_loop_effect = {
+			limit = { check_variable = { kpf_steps > 0 } NOT = { check_variable = { kpf_extra = 0 } } }
+			subtract_from_temp_variable = { kpf_steps = 1 }
+			set_temp_variable = { kpf_count = 0 }
+			for_loop_effect = {
+				start = 1
+				end = 7
+				value = kpf_i
+				if = {
+					limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_pop^kpf_i > 0 } } }
+					add_to_temp_variable = { kpf_count = 1 }
+				}
+			}
+
+			set_temp_variable = { kpf_sign = 1 }
+			if = {
+				limit = { check_variable = { kpf_extra < 0 } }
+				set_temp_variable = { kpf_sign = -1 }
+			}
+			set_temp_variable = { kpf_units = { value = kpf_extra multiply = kpf_sign multiply = 10 } }
+			set_temp_variable = { kpf_rem = { value = kpf_units mod = kpf_count } }
+			set_temp_variable = { kpf_share = { value = kpf_units subtract = kpf_rem divide = kpf_count round = yes divide = 10 multiply = kpf_sign } }
+			if = {
+				limit = { check_variable = { kpf_share = 0 } }
+				set_temp_variable = { kpf_steps = 0 }
+			}
+			else = {
+				for_loop_effect = {
+					start = 1
+					end = 7
+					value = kpf_i
+					set_temp_variable = { kpf_take = kpf_share }
+					clamp_temp_variable = { var = kpf_take max = kpf_pop^kpf_i }
+					subtract_from_temp_variable = { kpf_pop^kpf_i = kpf_take }
+					subtract_from_temp_variable = { kpf_extra = kpf_take }
+				}
+
+			}
+		}
+		set_temp_variable = { kpf_steps = 7 }
+		while_loop_effect = {
+			limit = { check_variable = { kpf_extra > 0 } check_variable = { kpf_steps > 0 } }
+			subtract_from_temp_variable = { kpf_steps = 1 }
+			set_temp_variable = { kpf_best = 1 }
+			for_loop_effect = {
+				start = 1
+				end = 7
+				value = kpf_i
+				if = {
+					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
+					set_temp_variable = { kpf_best = kpf_i }
+				}
+			}
+
+			set_temp_variable = { kpf_take = kpf_pop^kpf_best }
+			clamp_temp_variable = { var = kpf_take max = kpf_extra }
+			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_take }
+			subtract_from_temp_variable = { kpf_extra = kpf_take }
+		}
+		if = {
+			limit = { check_variable = { kpf_extra < 0 } }
+			set_temp_variable = { kpf_best = 1 }
+			for_loop_effect = {
+				start = 1
+				end = 7
+				value = kpf_i
+				if = {
+					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
+					set_temp_variable = { kpf_best = kpf_i }
+				}
+			}
+
+			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_extra }
+			set_temp_variable = { kpf_extra = 0 }
+		}
+		set_temp_variable = { pop_workers_change = { value = kpf_pop^1 subtract = pop_workers } }
+		set_temp_variable = { pop_peasants_change = { value = kpf_pop^2 subtract = pop_peasants } }
+		set_temp_variable = { pop_merchants_change = { value = kpf_pop^3 subtract = pop_merchants } }
+		set_temp_variable = { pop_scholars_change = { value = kpf_pop^4 subtract = pop_scholars } }
+		set_temp_variable = { pop_bureaucrats_change = { value = kpf_pop^5 subtract = pop_bureaucrats } }
+		set_temp_variable = { pop_army_change = { value = kpf_pop^6 subtract = pop_army } }
 		if = {
 			limit = { NOT = { check_variable = { pop_workers_change = 0 } } }
 			add_to_variable = { pop_workers = pop_workers_change }
@@ -445,78 +592,98 @@
 			custom_effect_tooltip = pop_army_change_tt
 		}
 
-		while_loop_effect = {
-			limit = {
-				OR = {
-					check_variable = { FRA.pop_workers < 0 }
-					check_variable = { FRA.pop_peasants < 0 }
-					check_variable = { FRA.pop_merchants < 0 }
-					check_variable = { FRA.pop_scholars < 0 }
-					check_variable = { FRA.pop_bureaucrats < 0 }
-					check_variable = { FRA.pop_army < 0 }
-				}
-			}
-			if = {
-				limit = { check_variable = { FRA.pop_workers < 0 } }
-				add_to_variable = { FRA.pop_workers = 0.5 }
-				add_to_variable = { FRA.pop_peasants = -0.1 }
-				add_to_variable = { FRA.pop_merchants = -0.1 }
-				add_to_variable = { FRA.pop_scholars = -0.1 }
-				add_to_variable = { FRA.pop_bureaucrats = -0.1 }
-				add_to_variable = { FRA.pop_army = -0.1 }
-			}
-
-			if = {
-				limit = { check_variable = { FRA.pop_peasants < 0 } }
-				add_to_variable = { FRA.pop_workers = -0.1 }
-				add_to_variable = { FRA.pop_peasants = 0.5 }
-				add_to_variable = { FRA.pop_merchants = -0.1 }
-				add_to_variable = { FRA.pop_scholars = -0.1 }
-				add_to_variable = { FRA.pop_bureaucrats = -0.1 }
-				add_to_variable = { FRA.pop_army = -0.1 }
-			}
-
-			if = {
-				limit = { check_variable = { FRA.pop_merchants < 0 } }
-				add_to_variable = { FRA.pop_workers = -0.1 }
-				add_to_variable = { FRA.pop_peasants = -0.1 }
-				add_to_variable = { FRA.pop_merchants = 0.5 }
-				add_to_variable = { FRA.pop_scholars = -0.1 }
-				add_to_variable = { FRA.pop_bureaucrats = -0.1 }
-				add_to_variable = { FRA.pop_army = -0.1 }
-			}
-
-			if = {
-				limit = { check_variable = { FRA.pop_scholars < 0 } }
-				add_to_variable = { FRA.pop_workers = -0.1 }
-				add_to_variable = { FRA.pop_peasants = -0.1 }
-				add_to_variable = { FRA.pop_merchants = -0.1 }
-				add_to_variable = { FRA.pop_scholars = 0.5 }
-				add_to_variable = { FRA.pop_bureaucrats = -0.1 }
-				add_to_variable = { FRA.pop_army = -0.1 }
-			}
-
-			if = {
-				limit = { check_variable = { FRA.pop_bureaucrats < 0 } }
-				add_to_variable = { FRA.pop_workers = -0.1 }
-				add_to_variable = { FRA.pop_peasants = -0.1 }
-				add_to_variable = { FRA.pop_merchants = -0.1 }
-				add_to_variable = { FRA.pop_scholars = -0.1 }
-				add_to_variable = { FRA.pop_bureaucrats = 0.5 }
-				add_to_variable = { FRA.pop_army = -0.1 }
-			}
-
-			if = {
-				limit = { check_variable = { FRA.pop_army < 0 } }
-				add_to_variable = { FRA.pop_workers = -0.1 }
-				add_to_variable = { FRA.pop_peasants = -0.1 }
-				add_to_variable = { FRA.pop_merchants = -0.1 }
-				add_to_variable = { FRA.pop_scholars = -0.1 }
-				add_to_variable = { FRA.pop_bureaucrats = -0.1 }
-				add_to_variable = { FRA.pop_army = 0.5 }
-			}
+		set_temp_variable = { kpf_extra = -100 }
+		set_temp_variable = { kpf_pop^1 = { value = pop_army_officers add = pop_army_officers_change } }
+		set_temp_variable = { kpf_pop^2 = { value = pop_army_ncos add = pop_army_ncos_change } }
+		set_temp_variable = { kpf_pop^3 = { value = pop_army_soldiers add = pop_army_soldiers_change } }
+		for_loop_effect = {
+			start = 1
+			end = 4
+			value = kpf_i
+			clamp_temp_variable = { var = kpf_pop^kpf_i min = 0 max = 100 }
+			add_to_temp_variable = { kpf_extra = kpf_pop^kpf_i }
 		}
 
+		# 按 0.1 平摊，已到下限的集团不再扣减。余差由最大集团承担。
+		set_temp_variable = { kpf_steps = 4 }
+		while_loop_effect = {
+			limit = { check_variable = { kpf_steps > 0 } NOT = { check_variable = { kpf_extra = 0 } } }
+			subtract_from_temp_variable = { kpf_steps = 1 }
+			set_temp_variable = { kpf_count = 0 }
+			for_loop_effect = {
+				start = 1
+				end = 4
+				value = kpf_i
+				if = {
+					limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_pop^kpf_i > 0 } } }
+					add_to_temp_variable = { kpf_count = 1 }
+				}
+			}
+
+			set_temp_variable = { kpf_sign = 1 }
+			if = {
+				limit = { check_variable = { kpf_extra < 0 } }
+				set_temp_variable = { kpf_sign = -1 }
+			}
+			set_temp_variable = { kpf_units = { value = kpf_extra multiply = kpf_sign multiply = 10 } }
+			set_temp_variable = { kpf_rem = { value = kpf_units mod = kpf_count } }
+			set_temp_variable = { kpf_share = { value = kpf_units subtract = kpf_rem divide = kpf_count round = yes divide = 10 multiply = kpf_sign } }
+			if = {
+				limit = { check_variable = { kpf_share = 0 } }
+				set_temp_variable = { kpf_steps = 0 }
+			}
+			else = {
+				for_loop_effect = {
+					start = 1
+					end = 4
+					value = kpf_i
+					set_temp_variable = { kpf_take = kpf_share }
+					clamp_temp_variable = { var = kpf_take max = kpf_pop^kpf_i }
+					subtract_from_temp_variable = { kpf_pop^kpf_i = kpf_take }
+					subtract_from_temp_variable = { kpf_extra = kpf_take }
+				}
+
+			}
+		}
+		set_temp_variable = { kpf_steps = 4 }
+		while_loop_effect = {
+			limit = { check_variable = { kpf_extra > 0 } check_variable = { kpf_steps > 0 } }
+			subtract_from_temp_variable = { kpf_steps = 1 }
+			set_temp_variable = { kpf_best = 1 }
+			for_loop_effect = {
+				start = 1
+				end = 4
+				value = kpf_i
+				if = {
+					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
+					set_temp_variable = { kpf_best = kpf_i }
+				}
+			}
+
+			set_temp_variable = { kpf_take = kpf_pop^kpf_best }
+			clamp_temp_variable = { var = kpf_take max = kpf_extra }
+			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_take }
+			subtract_from_temp_variable = { kpf_extra = kpf_take }
+		}
+		if = {
+			limit = { check_variable = { kpf_extra < 0 } }
+			set_temp_variable = { kpf_best = 1 }
+			for_loop_effect = {
+				start = 1
+				end = 4
+				value = kpf_i
+				if = {
+					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
+					set_temp_variable = { kpf_best = kpf_i }
+				}
+			}
+
+			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_extra }
+			set_temp_variable = { kpf_extra = 0 }
+		}
+		set_temp_variable = { pop_army_officers_change = { value = kpf_pop^1 subtract = pop_army_officers } }
+		set_temp_variable = { pop_army_ncos_change = { value = kpf_pop^2 subtract = pop_army_ncos } }
+		set_temp_variable = { pop_army_soldiers_change = { value = kpf_pop^3 subtract = pop_army_soldiers } }
 		if = {
 			limit = { NOT = { check_variable = { pop_army_officers_change = 0 } } }
 
@@ -536,33 +703,6 @@
 			custom_effect_tooltip = pop_army_soldiers_change_tt
 		}
 
-		while_loop_effect = {
-			limit = {
-				OR = {
-					check_variable = { FRA.pop_army_officers < 0 }
-					check_variable = { FRA.pop_army_ncos < 0 }
-					check_variable = { FRA.pop_army_soldiers < 0 }
-				}
-			}
-			if = {
-				limit = { check_variable = { FRA.pop_army_officers < 0 } }
-				add_to_variable = { FRA.pop_army_officers = 0.2 }
-				add_to_variable = { FRA.pop_army_ncos = -0.1 }
-				add_to_variable = { FRA.pop_army_soldiers = -0.1 }
-			}
-			if = {
-				limit = { check_variable = { FRA.pop_army_ncos < 0 } }
-				add_to_variable = { FRA.pop_army_officers = -0.1 }
-				add_to_variable = { FRA.pop_army_ncos = 0.2 }
-				add_to_variable = { FRA.pop_army_soldiers = -0.1 }
-			}
-			if = {
-				limit = { check_variable = { FRA.pop_army_soldiers < 0 } }
-				add_to_variable = { FRA.pop_army_officers = -0.1 }
-				add_to_variable = { FRA.pop_army_ncos = -0.1 }
-				add_to_variable = { FRA.pop_army_soldiers = 0.2 }
-			}
-		}
 
 		set_variable = { gui_workers_cumulative = pop_workers }
 		set_variable = { gui_peasants_cumulative = { value = gui_workers_cumulative add = pop_peasants } }

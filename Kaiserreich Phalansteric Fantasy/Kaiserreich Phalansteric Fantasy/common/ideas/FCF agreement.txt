@@ -2229,6 +2229,98 @@ ideas = {
 			}
 		}
 
+		FCF_society_reform_tendency_propaganda_neutral = {
+			name = society_reform_propaganda_tt
+			cancel = { NOT = { check_variable = { society_reform_propaganda = 0 } } }
+			modifier = {
+				stability_factor = 0.01
+				economy_society_equality_monthly_change = 0.1
+				economy_society_innovation_monthly_change = -0.1
+				society_pop_scholars_satisfaction_monthly_change = 0.1
+			}
+		}
+		FCF_society_reform_tendency_propaganda_collectivism_level_1 = {
+			name = society_reform_propaganda_tt
+			cancel = { NOT = { check_variable = { society_reform_propaganda = 1 } } }
+			modifier = {
+				stability_factor = 0.02
+				war_support_factor = -0.01
+				political_power_factor = 0.01
+				economy_society_equality_monthly_change = 0.2
+				economy_society_innovation_monthly_change = -0.2
+				society_pop_workers_satisfaction_monthly_change = -0.1
+				society_pop_army_satisfaction_monthly_change = -0.1
+				society_pop_scholars_satisfaction_monthly_change = 0.2
+			}
+		}
+		FCF_society_reform_tendency_propaganda_collectivism_level_2 = {
+			name = society_reform_propaganda_tt
+			cancel = { NOT = { check_variable = { society_reform_propaganda = 2 } } }
+			modifier = {
+				stability_factor = 0.03
+				war_support_factor = -0.02
+				political_power_factor = 0.02
+				economy_society_equality_monthly_change = 0.3
+				economy_society_innovation_monthly_change = -0.3
+				society_pop_workers_satisfaction_monthly_change = -0.2
+				society_pop_army_satisfaction_monthly_change = -0.2
+				society_pop_scholars_satisfaction_monthly_change = 0.3
+			}
+		}
+		FCF_society_reform_tendency_propaganda_collectivism_level_3 = {
+			name = society_reform_propaganda_tt
+			cancel = { NOT = { check_variable = { society_reform_propaganda = 3 } } }
+			modifier = {
+				stability_factor = 0.04
+				war_support_factor = -0.03
+				political_power_factor = 0.04
+				economy_society_equality_monthly_change = 0.4
+				economy_society_innovation_monthly_change = -0.4
+				society_pop_workers_satisfaction_monthly_change = -0.3
+				society_pop_army_satisfaction_monthly_change = -0.3
+				society_pop_scholars_satisfaction_monthly_change = 0.4
+			}
+		}
+		FCF_society_reform_tendency_propaganda_heroism_level_1 = {
+			name = society_reform_propaganda_tt
+			cancel = { NOT = { check_variable = { society_reform_propaganda = -1 } } }
+			modifier = {
+				stability_factor = -0.01
+				war_support_factor = 0.02
+				economy_society_equality_monthly_change = -0.1
+				economy_society_innovation_monthly_change = 0.1
+				society_pop_workers_satisfaction_monthly_change = 0.1
+				society_pop_army_satisfaction_monthly_change = 0.1
+				society_pop_scholars_satisfaction_monthly_change = -0.1
+			}
+		}
+		FCF_society_reform_tendency_propaganda_heroism_level_2 = {
+			name = society_reform_propaganda_tt
+			cancel = { NOT = { check_variable = { society_reform_propaganda = -2 } } }
+			modifier = {
+				stability_factor = -0.02
+				war_support_factor = 0.03
+				economy_society_equality_monthly_change = -0.2
+				economy_society_innovation_monthly_change = 0.2
+				society_pop_workers_satisfaction_monthly_change = 0.2
+				society_pop_army_satisfaction_monthly_change = 0.2
+				society_pop_scholars_satisfaction_monthly_change = -0.2
+			}
+		}
+		FCF_society_reform_tendency_propaganda_heroism_level_3 = {
+			name = society_reform_propaganda_tt
+			cancel = { NOT = { check_variable = { society_reform_propaganda = -3 } } }
+			modifier = {
+				stability_factor = -0.03
+				war_support_factor = 0.04
+				economy_society_equality_monthly_change = -0.3
+				economy_society_innovation_monthly_change = 0.3
+				society_pop_workers_satisfaction_monthly_change = 0.3
+				society_pop_army_satisfaction_monthly_change = 0.4
+				society_pop_scholars_satisfaction_monthly_change = -0.3
+			}
+		}
+
 	####军事改革
 		FCF_military_reform_tendency_system_neutral = {
 			name = military_reform_system_tt
@@ -3983,48 +4075,35 @@ ideas = {
 			}
 		}
 	#23
-		FCF_society_bill_antitrust = {
+		FCF_society_bill_labor_appeals = {
 			modifier = {
-				stability_factor = 0.03
-				economy_cost_factor = -0.04
-				political_power_factor = -0.02
-
-				production_speed_industrial_complex_factor = 0.04
+				stability_factor = 0.04
+				political_power_cost = 0.05
+				economy_power_gain = -0.3
 
 				society_pop_workers_satisfaction_monthly_change = 0.2
-				society_pop_merchants_satisfaction_monthly_change = 0.2
-				society_pop_bureaucrats_satisfaction_monthly_change = -0.2
+				society_pop_merchants_satisfaction_monthly_change = 0.1
 
-				economy_industry_basic_monthly_change = -0.2
-				economy_industry_process_monthly_change = -0.2
-				economy_society_equality_monthly_change = 0.4
-				economy_society_integration_monthly_change = -0.2
-				economy_society_innovation_monthly_change = -0.2
+				economy_industry_process_monthly_change = 0.1
+				economy_society_equality_monthly_change = 0.2
 			}
 		}
 	#24
-		FCF_society_bill_federal_syndicats = {
+		FCF_society_bill_public_mandates = {
 			modifier = {
-				political_power_factor = -0.1
+				political_power_factor = -0.05
+				economy_power_gain = -0.4
 				economy_power_factor = 0.05
-				consumer_goods_factor = 0.05
-
-				stability_factor = 0.03
-				war_support_factor = -0.04
-
 				production_factory_start_efficiency_factor = 0.025
-				industrial_capacity_factory = 0.04
-				industrial_capacity_dockyard = 0.04
+				production_factory_efficiency_gain_factor = 0.02
 
-				society_pop_workers_satisfaction_monthly_change = 0.1
-				society_pop_peasants_satisfaction_monthly_change = 0.1
+				society_pop_workers_satisfaction_monthly_change = -0.1
 				society_pop_merchants_satisfaction_monthly_change = 0.1
-				society_pop_bureaucrats_satisfaction_monthly_change = 0.3
+				society_pop_bureaucrats_satisfaction_monthly_change = 0.1
 
-				economy_industry_basic_monthly_change = 0.3
 				economy_industry_process_monthly_change = 0.3
-				economy_agriculture_chemical_monthly_change = 0.2
-				economy_society_equality_monthly_change = -0.2
+				economy_society_equality_monthly_change = 0.1
+				economy_society_integration_monthly_change = -0.1
 			}
 		}
 	#25
@@ -4033,11 +4112,9 @@ ideas = {
 				political_power_factor = 0.05
 				economy_power_factor = -0.1
 				consumer_goods_factor = -0.1
-
 				stability_factor = 0.04
 				war_support_factor = -0.02
-
-				production_factory_start_efficiency_factor = 0.025
+				production_factory_start_efficiency_factor = -0.025
 				industrial_capacity_factory = 0.03
 				industrial_capacity_dockyard = 0.03
 
@@ -4048,34 +4125,33 @@ ideas = {
 
 				economy_industry_basic_monthly_change = 0.2
 				economy_industry_process_monthly_change = -0.2
-				economy_agriculture_chain_monthly_change = 0.2
-				economy_society_equality_monthly_change = 0.2
+				economy_society_integration_monthly_change = -0.2
+				economy_society_equality_monthly_change = 0.4
+				economy_society_innovation_monthly_change = 0.3
 			}
 		}
 	#26
-		FCF_society_bill_syndicats_unification = {
+		FCF_society_bill_socialist_martin = {
 			modifier = {
 				political_power_factor = 0.1
+				economy_power_gain = -1
 				economy_power_factor = 0.1
-				consumer_goods_factor = 0.15
-
+				consumer_goods_factor = 0.05
 				stability_factor = 0.05
-				war_support_factor = -0.06
-
-				production_factory_start_efficiency_factor = 0.04
+				war_support_factor = -0.025
+				production_factory_start_efficiency_factor = 0.05
 				industrial_capacity_factory = 0.03
-				industrial_capacity_dockyard = 0.03
+				industrial_capacity_dockyard = 0.02
 
-				society_pop_workers_satisfaction_monthly_change = 0.4
-				society_pop_peasants_satisfaction_monthly_change = -0.2
-				society_pop_merchants_satisfaction_monthly_change = -0.2
-				society_pop_bureaucrats_satisfaction_monthly_change = -0.1
+				society_pop_workers_satisfaction_monthly_change = 0.1
+				society_pop_peasants_satisfaction_monthly_change = 0.1
+				society_pop_merchants_satisfaction_monthly_change = 0.1
+				society_pop_bureaucrats_satisfaction_monthly_change = 0.2
 
-				economy_industry_basic_monthly_change = 0.3
+				economy_industry_basic_monthly_change = 0.2
 				economy_industry_process_monthly_change = 0.4
-				economy_agriculture_chemical_monthly_change = 0.2
-				economy_society_integration_monthly_change = 0.3
-				economy_society_equality_monthly_change = -0.7
+				economy_society_integration_monthly_change = 0.2
+				economy_society_equality_monthly_change = 0.1
 			}
 		}
 	#27
@@ -4159,7 +4235,22 @@ ideas = {
 				society_pop_army_satisfaction_monthly_change = 0.1
 			}
 		}
-	#31
+	#31 劳动协作法
+		FCF_society_bill_labor_cooperation = {
+			modifier = {
+				stability_factor = 0.03
+				economy_power_gain = -0.5
+				industrial_capacity_factory = 0.02
+				production_factory_efficiency_gain_factor = 0.03
+
+				society_pop_workers_satisfaction_monthly_change = 0.1
+				society_pop_merchants_satisfaction_monthly_change = -0.1
+				society_pop_scholars_satisfaction_monthly_change = 0.1
+
+				economy_society_integration_monthly_change = 0.3
+				economy_society_innovation_monthly_change = 0.2
+			}
+		}
 
 	############################################
 		FCF_society_bill_universal_basic_benefits_level_1 = {
@@ -4232,6 +4323,51 @@ ideas = {
 		}
 	}
 
+	economy = {
+		FCF_economie_socialisee_federative = {
+			picture = new_economic_policy
+			on_add = {
+				log = "[GetLogRoot]: add idea low_economic_mobilisation"
+				set_temp_variable = { law_level = 4 }
+				economy_laws_on_add_effect = yes
+			}
+			level = 4
+			removal_cost = -1
+			cancel_if_invalid = no
+			allowed_to_remove = {
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = TRIGGER_HAS_NOT_COMPLETED_FOCUS
+						FOCUS = FCF_discrepancies_in_the_economic_ledgers
+					}
+					always = no
+				}
+			}
+			modifier = {
+				political_power_gain = 0.05
+				unit_limit_law_bonus = 4
+				consumer_goods_expected_value = 0.25
+				production_speed_industrial_complex_factor = -0.2
+				production_speed_arms_factory_factor = -0.2
+				fuel_gain_factor = -0.1
+				factory_energy_consumption = -0.1
+
+				economy_values_monthly_change = 0.4
+				economy_industry_basic_monthly_change = 0.4
+				economy_industry_process_monthly_change = 0.1
+				economy_industry_arms_monthly_change = 0.1
+				economy_agriculture_mechanized_monthly_change = 0.1
+				economy_agriculture_chemical_monthly_change = 0.1
+				economy_agriculture_chain_monthly_change = 0.1
+				economy_society_equality_monthly_change = -0.2
+				economy_society_integration_monthly_change = -0.2
+				economy_society_innovation_monthly_change = 0.2
+			}
+
+			ai_will_do = { factor = 600 }
+		}
+	}
+
 	trade_laws = {
 		FCF_economy_trade_law_pragmatic_foreign_trade = {
 			picture = free_trade
@@ -4284,11 +4420,19 @@ ideas = {
 	mobilization_laws = {
 		FCF_military_conscription_dual_track_law = {
 			picture = limited_conscription
-
+			level = 1
 			allowed = { always = no }
 			cancel_if_invalid = no
 			removal_cost = -1
-
+			allowed_to_remove = {
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = TRIGGER_HAS_NOT_COMPLETED_FOCUS
+						FOCUS = FCF_continental_army_strategy
+					}
+					always = no
+				}
+			}
 			modifier = {
 				conscription = 0.02
 				training_time_factor = -0.02
@@ -4297,11 +4441,19 @@ ideas = {
 
 		FCF_military_conscription_federal_law = {
 			picture = extensive_conscription
-
+			level = 1
 			allowed = { always = no }
 			cancel_if_invalid = no
 			removal_cost = -1
-
+			allowed_to_remove = {
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = TRIGGER_HAS_NOT_COMPLETED_FOCUS
+						FOCUS = FCF_continental_army_strategy
+					}
+					always = no
+				}
+			}
 			modifier = {
 				conscription = 0.05
 				training_time_factor = 0.1
@@ -4315,11 +4467,19 @@ ideas = {
 
 		FCF_military_conscription_production_law = {
 			picture = extensive_conscription
-
+			level = 1
 			allowed = { always = no }
 			cancel_if_invalid = no
 			removal_cost = -1
-
+			allowed_to_remove = {
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = TRIGGER_HAS_NOT_COMPLETED_FOCUS
+						FOCUS = FCF_continental_army_strategy
+					}
+					always = no
+				}
+			}
 			modifier = {
 				conscription = 0.04
 				industrial_capacity_factory = 0.02

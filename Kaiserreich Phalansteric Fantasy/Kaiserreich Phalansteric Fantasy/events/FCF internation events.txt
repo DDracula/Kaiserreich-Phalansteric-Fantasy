@@ -7670,9 +7670,6 @@ country_event = {
 		name = fcf_international_events.126.b
 		ai_chance = { base = 10 }
 	}
-	after = {
-		hidden_effect = { FROM = { country_event = fcf_international_events.0 } }
-	}
 }
 
 country_event = {
@@ -7765,8 +7762,8 @@ country_event = {
 		}
 		add_popularity = { ideology = radical_socialist popularity = 0.025 }
 		add_to_variable = {
-			INC.guerilla_activity = 10
-			tooltip = INC_increase_guerilla_strength_tt
+			VIN.guerilla_activity = 10
+			tooltip = VIN_increase_guerilla_strength_tt
 		}
 		add_ideas = FCF_international_GEA_indochina_threat_level_2
 		modify_country_flag = {
@@ -7782,8 +7779,8 @@ country_event = {
 		add_stability = -0.05
 		add_popularity = { ideology = radical_socialist popularity = 0.05 }
 		add_to_variable = {
-			INC.guerilla_activity = 20
-			tooltip = INC_increase_guerilla_strength_tt
+			VIN.guerilla_activity = 20
+			tooltip = VIN_increase_guerilla_strength_tt
 		}
 		add_ideas = FCF_international_GEA_indochina_threat_level_3
 		modify_country_flag = {
@@ -7842,8 +7839,8 @@ country_event = {
 		add_political_power = -50
 		add_popularity = { ideology = radical_socialist popularity = 0.025 }
 		add_to_variable = {
-			INC.guerilla_activity = 5
-			tooltip = INC_increase_guerilla_strength_tt
+			VIN.guerilla_activity = 5
+			tooltip = VIN_increase_guerilla_strength_tt
 		}
 		modify_country_flag = {
 			flag = GEA_Indochinese_Anger
@@ -7872,8 +7869,8 @@ country_event = {
 		add_stability = -0.025
 		add_popularity = { ideology = radical_socialist popularity = 0.025 }
 		add_to_variable = {
-			INC.guerilla_activity = 5
-			tooltip = INC_increase_guerilla_strength_tt
+			VIN.guerilla_activity = 5
+			tooltip = VIN_increase_guerilla_strength_tt
 		}
 		modify_country_flag = {
 			flag = GEA_Indochinese_Anger
@@ -7887,7 +7884,7 @@ country_event = {
 	id = fcf_international_events.133
 	title = {
 		text = fcf_international_events.133.title.a
-		trigger = { tag = INC }
+		trigger = { tag = VIN }
 	}
 	title = {
 		text = fcf_international_events.133.title.b
@@ -7895,7 +7892,7 @@ country_event = {
 	}
 	desc = {
 		text = fcf_international_events.133.desc.a
-		trigger = { tag = INC }
+		trigger = { tag = VIN }
 	}
 	desc = {
 		text = fcf_international_events.133.desc.b
@@ -7905,7 +7902,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = fcf_international_events.133.a
-		trigger = { tag = INC }
+		trigger = { tag = VIN }
 		add_stability = 0.05
 		add_war_support = 0.1
 		add_equipment_to_stockpile = {
@@ -7913,8 +7910,8 @@ country_event = {
 			amount = 1500
 		}
 		add_to_variable = {
-			INC.guerilla_activity = 20
-			tooltip = INC_increase_guerilla_strength_tt
+			VIN.guerilla_activity = 20
+			tooltip = VIN_increase_guerilla_strength_tt
 		}
 		add_ideas = FCF_international_french_military_support
 		ai_chance = { base = 10 }
@@ -7949,10 +7946,10 @@ country_event = {
 		}
 		custom_effect_tooltip = inc_takes_northern_vit
 		hidden_effect = {
-			INC = {
+			VIN = {
 				division_template = {
 					name = "Dan quan Du kich"	# Guerilla Militia; Small Militia Division
-					division_names_group = INC_MLT_01
+					division_names_group = VIN_MLT_01
 					is_locked = yes
 					regiments = {
 						militia = { x = 0 y = 0 }
@@ -7970,7 +7967,7 @@ country_event = {
 				if = {
 					limit = { 671 = { is_owned_and_controlled_by = GEA } }
 					671 = {
-						transfer_state_to = INC
+						transfer_state_to = VIN
 						teleport_armies = {
 							limit = { is_ally_with = GEA }
 							to_state = GEA.capital
@@ -7978,13 +7975,13 @@ country_event = {
 						create_unit = {
 							division = "name = \"Dan quan Long An\" division_template = \"Dan quan Du kich\" start_experience_factor = 0.2"
 							prioritize_location = 4075
-							owner = INC
+							owner = VIN
 							allow_spawning_on_enemy_provs = yes
 							count = 2
 						}
 						create_unit = {
 							division = "name = \"Dan quan Long An\" division_template = \"Dan quan Du kich\" start_experience_factor = 0.2"
-							owner = INC
+							owner = VIN
 							allow_spawning_on_enemy_provs = yes
 							count = 2
 						}
@@ -7994,14 +7991,14 @@ country_event = {
 				if = {
 					limit = { 857 = { is_owned_and_controlled_by = GEA } }
 					857 = {
-						transfer_state_to = INC
+						transfer_state_to = VIN
 						teleport_armies = {
 							limit = { is_ally_with = GEA }
 							to_state = GEA.capital
 						}
 						create_unit = {
 							division = "name = \"Dan quan Long An\" division_template = \"Dan quan Du kich\" start_experience_factor = 0.2"
-							owner = INC
+							owner = VIN
 							allow_spawning_on_enemy_provs = yes
 							count = 3
 						}

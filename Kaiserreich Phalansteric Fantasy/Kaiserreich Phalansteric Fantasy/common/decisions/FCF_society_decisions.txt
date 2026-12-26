@@ -679,8 +679,8 @@ FCF_society_category = {
 		activation = { has_country_flag = landscape_PCOP_UA_aganist_CGT }
 		available = {
 			OR = {
-				has_completed_focus = FCF_reform_CGT
-				has_completed_focus = FCF_against_CGT
+				has_completed_focus = FCF_reform_the_CGT_from_within
+				has_completed_focus = FCF_change_the_CGT_from_outside
 			}
 		}
 		is_good = no
@@ -701,4 +701,2144 @@ FCF_society_category = {
 		ai_will_do = { base = 10 }
 	}
 #
+
+#### 新气向 ####
+###匮乏之物
+	FCF_society_establish_communal_canteens = {
+		icon = RAJ_famine
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 40 } } }
+		custom_cost_text = cost_ep_40
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_lack
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		modifier = {
+			consumer_goods_factor = 0.15
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -40 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 1.4 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = -0.3 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 1 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = state_strategy_take_what
+				ZONE = FCF_city_zone
+				STATE_STRATEGY = state_strategy_communal_canteens
+			}
+			effect_tooltip = {
+				state_strategy_51_get = yes
+			}
+			hidden_effect = {
+				every_owned_state = {
+					limit = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_city_zone = yes NOT = { is_in_array = { array = FCF_state_strategy value = 51 } } }
+					add_to_array = { array = FCF_state_strategy value = 51 }
+				}
+				set_temp_variable = { target_state_strategy_id = 51 }
+				economy_state_strategy_national_distribute = yes
+				set_variable = { FCF_society_strategy_51_count = FRA.state_strategy_target_count }
+				FCF_economy_state_general_modifier_update = yes
+			}
+			set_country_flag = FCF_society_canteens_ready
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_unemployment_benefits
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_unemployment_benefits }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_focus_completed
+				FOCUS = FCF_people_live_on_rice
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_economy
+				set_temp_variable = { economy_power_change_input = 0 }
+				set_temp_variable = { economy_values_change = 0 }
+				set_temp_variable = { economy_industry_basic_change = 0 }
+				set_temp_variable = { economy_industry_process_change = 0 }
+				set_temp_variable = { economy_industry_arms_change = 0 }
+				set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+				set_temp_variable = { economy_agriculture_chemical_change = 0 }
+				set_temp_variable = { economy_agriculture_chain_change = 0 }
+				set_temp_variable = { economy_society_equality_change = 0.5 }
+				set_temp_variable = { economy_society_integration_change = 0 }
+				set_temp_variable = { economy_society_innovation_change = 0 }
+				economy_indicators_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = FCF_people_live_on_rice }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+					custom_effect_tooltip = effect_economy
+					set_temp_variable = { economy_power_change_input = 0 }
+					set_temp_variable = { economy_values_change = 0 }
+					set_temp_variable = { economy_industry_basic_change = 0 }
+					set_temp_variable = { economy_industry_process_change = 0 }
+					set_temp_variable = { economy_industry_arms_change = 0 }
+					set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+					set_temp_variable = { economy_agriculture_chemical_change = 0 }
+					set_temp_variable = { economy_agriculture_chain_change = 0 }
+					set_temp_variable = { economy_society_equality_change = 0.5 }
+					set_temp_variable = { economy_society_integration_change = 0 }
+					set_temp_variable = { economy_society_innovation_change = 0 }
+					economy_indicators_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = if_has_completed_decision
+				DECISION = FCF_society_promote_national_nutrition
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = -0.3 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = FCF_society_nutrition_ready }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = -0.3 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_canteens_note_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_establish_itinerant_medical_service = {
+		icon = generic_healthcare
+		cost = 10
+		days_remove = 60
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_lack
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = economy_power
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "50"
+				}
+				NOT = { check_variable = { economy_power < 50 } }
+			}
+		}
+		modifier = {
+			political_power_factor = -0.05
+		}
+		complete_effect = {
+			add_to_variable = {
+				economy_power = -50
+				tooltip = economy_power_change_tt
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 1.8 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 1 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = state_strategy_take_what
+				ZONE = FCF_rural_zone
+				STATE_STRATEGY = state_strategy_itinerant_medical_service
+			}
+			effect_tooltip = {
+				state_strategy_50_get = yes
+			}
+			hidden_effect = {
+				every_owned_state = {
+					limit = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_rural_zone = yes NOT = { is_in_array = { array = FCF_state_strategy value = 50 } } }
+					add_to_array = { array = FCF_state_strategy value = 50 }
+				}
+				set_temp_variable = { target_state_strategy_id = 50 }
+				economy_state_strategy_national_distribute = yes
+				set_variable = { FCF_society_strategy_50_count = FRA.state_strategy_target_count }
+				FCF_economy_state_general_modifier_update = yes
+			}
+			set_country_flag = FCF_society_medical_ready
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_rural_education_subsidy
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_rural_education_subsidy }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+###旧有之物
+	FCF_society_organize_republican_archives = {
+		icon = ger_mefo_bills
+		cost = 25
+		days_remove = 60
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_have
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		modifier = {
+			political_power_factor = -0.05
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.6 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.8 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			country_event = { id = fcf_society_events.34 }
+		}
+		ai_will_do = { base = 10 }
+	}
+###守护之物
+	FCF_society_arbitrate_communal_disputes = {
+		icon = generic_agreement
+		cost = 25
+		days_remove = 30
+		days_re_enable = 180
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_guard
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+			OR = {
+				check_variable = { pop_satisfaction_workers < 40 }
+				check_variable = { pop_satisfaction_peasants < 40 }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FCF_society_dispute_need
+				OR = {
+					check_variable = { pop_satisfaction_workers < 40 }
+					check_variable = { pop_satisfaction_peasants < 40 }
+				}
+			}
+		}
+		modifier = {
+			political_power_factor = -0.05
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0.6 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.7 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -0.3 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+			if = {
+				limit = { has_idea = FCF_society_bill_militia_policeization }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_national_spirit_is_active
+					IDEA = FCF_society_bill_militia_policeization
+				}
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.1 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = -0.2 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			if = {
+				limit = { has_idea = FCF_society_bill_autonomous_police }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_national_spirit_is_active
+					IDEA = FCF_society_bill_autonomous_police
+				}
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.2 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.1 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			if = {
+				limit = { has_idea = FCF_society_bill_federal_police }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_national_spirit_is_active
+					IDEA = FCF_society_bill_federal_police
+				}
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = -0.1 }
+				set_temp_variable = { pop_satisfaction_peasants_change = -0.2 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+
+				custom_effect_tooltip = tooltip_white_line
+				add_political_power = 8
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_dispute_note_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_clear_judicial_backlog = {
+		icon = scales
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_guard
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		modifier = {
+			political_power_factor = -0.1
+		}
+		complete_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -0.5 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 1.1 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.7 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			add_stability = 0.01
+			if = {
+				limit = { has_idea = FCF_society_bill_federal_police }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_national_spirit_is_active
+					IDEA = FCF_society_bill_federal_police
+				}
+				add_political_power = 10
+
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = -0.5 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_complete_speech_freedom
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = -0.3 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_complete_speech_freedom }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = -0.3 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+
+		}
+		ai_will_do = { base = 10 }
+	}
+###将来之物
+	FCF_society_establish_factory_inspection = {
+		icon = wrenches
+		cost = 30
+		days_remove = 60
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_should
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		modifier = {
+			industrial_capacity_factory = -0.03
+			industrial_capacity_dockyard = -0.03
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 1.5 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 1 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = state_strategy_take_what
+				ZONE = FCF_city_zone
+				STATE_STRATEGY = state_strategy_factory_inspection
+			}
+			effect_tooltip = {
+				state_strategy_52_get = yes
+			}
+			hidden_effect = {
+				every_owned_state = {
+					limit = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_city_zone = yes NOT = { is_in_array = { array = FCF_state_strategy value = 52 } } }
+					add_to_array = { array = FCF_state_strategy value = 52 }
+				}
+				set_temp_variable = { target_state_strategy_id = 52 }
+				economy_state_strategy_national_distribute = yes
+				set_variable = { FCF_society_strategy_52_count = FRA.state_strategy_target_count }
+				FCF_economy_state_general_modifier_update = yes
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_seven_hour_workdays
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.6 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_seven_hour_workdays }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.6 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_gender_equality
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_economy
+				set_temp_variable = { economy_power_change_input = 0 }
+				set_temp_variable = { economy_values_change = 0 }
+				set_temp_variable = { economy_industry_basic_change = 0 }
+				set_temp_variable = { economy_industry_process_change = 0 }
+				set_temp_variable = { economy_industry_arms_change = 0 }
+				set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+				set_temp_variable = { economy_agriculture_chemical_change = 0 }
+				set_temp_variable = { economy_agriculture_chain_change = 0 }
+				set_temp_variable = { economy_society_equality_change = 0.5 }
+				set_temp_variable = { economy_society_integration_change = 0 }
+				set_temp_variable = { economy_society_innovation_change = 0 }
+				economy_indicators_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_gender_equality }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+					custom_effect_tooltip = effect_economy
+					set_temp_variable = { economy_power_change_input = 0 }
+					set_temp_variable = { economy_values_change = 0 }
+					set_temp_variable = { economy_industry_basic_change = 0 }
+					set_temp_variable = { economy_industry_process_change = 0 }
+					set_temp_variable = { economy_industry_arms_change = 0 }
+					set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+					set_temp_variable = { economy_agriculture_chemical_change = 0 }
+					set_temp_variable = { economy_agriculture_chain_change = 0 }
+					set_temp_variable = { economy_society_equality_change = 0.5 }
+					set_temp_variable = { economy_society_integration_change = 0 }
+					set_temp_variable = { economy_society_innovation_change = 0 }
+					economy_indicators_change = yes
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_establish_workers_sanatoriums = {
+		icon = SWI_support_humanitarian_efforts
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 60 } } }
+		custom_cost_text = cost_ep_60
+		days_remove = 90
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_should
+			any_owned_state = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_rural_zone = yes }
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -60 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 1.7 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.3 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = state_strategy_take_what
+				ZONE = FCF_society_three_rural
+				STATE_STRATEGY = state_strategy_workers_sanatoriums
+			}
+			effect_tooltip = {
+				state_strategy_53_get = yes
+			}
+			hidden_effect = {
+				random_owned_state = {
+					limit = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_rural_zone = yes NOT = { is_in_array = { array = FCF_state_strategy value = 53 } } }
+					add_to_array = { array = FCF_state_strategy value = 53 }
+				}
+				random_owned_state = {
+					limit = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_rural_zone = yes NOT = { is_in_array = { array = FCF_state_strategy value = 53 } } }
+					add_to_array = { array = FCF_state_strategy value = 53 }
+				}
+				random_owned_state = {
+					limit = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_rural_zone = yes NOT = { is_in_array = { array = FCF_state_strategy value = 53 } } }
+					add_to_array = { array = FCF_state_strategy value = 53 }
+				}
+				set_temp_variable = { target_state_strategy_id = 53 }
+				economy_state_strategy_national_distribute = yes
+				set_variable = { FCF_society_strategy_53_count = FRA.state_strategy_target_count }
+				FCF_economy_state_general_modifier_update = yes
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_soldier_benefits
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = -0.4 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0.9 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { OR = { has_idea = FCF_society_bill_soldier_benefits has_idea = FCF_society_bill_soldier_benefits_strengthened } }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = -0.4 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0.9 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+
+		}
+		ai_will_do = { base = 10 }
+	}
+###至高之物
+	FCF_society_receive_communal_delegations = {
+		icon = generic_political_discourse
+		cost = 15
+		days_remove = 14
+		days_re_enable = 240
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_rule
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+			OR = {
+				check_variable = { pop_satisfaction_workers < 40 }
+				check_variable = { pop_satisfaction_peasants < 40 }
+				check_variable = { pop_satisfaction_merchants < 40 }
+				check_variable = { pop_satisfaction_scholars < 40 }
+				check_variable = { pop_satisfaction_bureaucrats < 40 }
+				check_variable = { pop_satisfaction_army < 40 }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FCF_society_delegation_need
+				OR = {
+					check_variable = { pop_satisfaction_workers < 40 }
+					check_variable = { pop_satisfaction_peasants < 40 }
+					check_variable = { pop_satisfaction_merchants < 40 }
+					check_variable = { pop_satisfaction_scholars < 40 }
+					check_variable = { pop_satisfaction_bureaucrats < 40 }
+					check_variable = { pop_satisfaction_army < 40 }
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FCF_society_receive_note_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						OR = {
+							check_variable = { pop_satisfaction_workers < 40 }
+							check_variable = { pop_satisfaction_peasants < 40 }
+							check_variable = { pop_satisfaction_merchants < 40 }
+							check_variable = { pop_satisfaction_scholars < 40 }
+							check_variable = { pop_satisfaction_bureaucrats < 40 }
+							check_variable = { pop_satisfaction_army < 40 }
+						}
+					}
+					random_list = {
+						1 = {
+							modifier = { factor = 0 NOT = { check_variable = { pop_satisfaction_workers < 40 } } }
+							country_event = { id = fcf_society_events.35 }
+						}
+						1 = {
+							modifier = { factor = 0 NOT = { check_variable = { pop_satisfaction_peasants < 40 } } }
+							country_event = { id = fcf_society_events.36 }
+						}
+						1 = {
+							modifier = { factor = 0 NOT = { check_variable = { pop_satisfaction_merchants < 40 } } }
+							country_event = { id = fcf_society_events.37 }
+						}
+						1 = {
+							modifier = { factor = 0 NOT = { check_variable = { pop_satisfaction_scholars < 40 } } }
+							country_event = { id = fcf_society_events.38 }
+						}
+						1 = {
+							modifier = { factor = 0 NOT = { check_variable = { pop_satisfaction_bureaucrats < 40 } } }
+							country_event = { id = fcf_society_events.39 }
+						}
+						1 = {
+							modifier = { factor = 0 NOT = { check_variable = { pop_satisfaction_army < 40 } } }
+							country_event = { id = fcf_society_events.40 }
+						}
+					}
+				}
+				else = {
+					country_event = { id = fcf_society_events.41 }
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+###欢愉之物
+	FCF_society_sunday_excursion_trains = {
+		icon = train
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 30 } } }
+		custom_cost_text = cost_ep_30
+		days_remove = 30
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_enjoy
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			has_war = no
+			has_equipment = { train_equipment > 29 }
+		}
+		modifier = {
+			production_speed_rail_way_factor = -0.05
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -30 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0.8 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.3 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0.9 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_seven_hour_workdays
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_seven_hour_workdays }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_focus_completed
+				FOCUS = FCF_federal_railway
+			}
+			effect_tooltip = {
+				add_to_variable = {
+					economy_power = 5
+					tooltip = economy_power_change_tt
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = FCF_federal_railway }
+					add_to_variable = {
+						economy_power = 5
+						tooltip = economy_power_change_tt
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_communal_funfair = {
+		icon = SWE_paid_holidays_policy
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 25 } } }
+		custom_cost_text = cost_ep_25
+		days_remove = 21
+		days_re_enable = 330
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_enjoy
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+			check_variable = { pop_satisfaction_merchants < 50 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FCF_society_funfair_need
+				check_variable = { pop_satisfaction_merchants < 50 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FCF_society_funfair_month
+				get_month_of_year_trigger = yes
+				check_variable = { month_of_year > 3 }
+				check_variable = { month_of_year < 11 }
+			}
+		}
+		modifier = {
+			stability_factor = 0.01
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -25 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0.2 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.1 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0.8 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_freedom_of_assembly
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.2 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_freedom_of_assembly }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.2 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_assembly_registration
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = -0.3 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.2 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_assembly_registration }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = -0.3 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.2 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_focus_completed
+				FOCUS = FCF_support_worker_clubs
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = FCF_support_worker_clubs }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_fair_note_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_national_radio_night = {
+		icon = radio
+		cost = 20
+		days_remove = 7
+		days_re_enable = 240
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_what_we_enjoy
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			has_tech = radio
+		}
+		modifier = {
+			stability_factor = 0.01
+		}
+		remove_effect = {
+			country_event = { id = fcf_society_events.42 }
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_radio_note_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+###发展电影工业
+	FCF_society_rural_cinema_service = {
+		icon = generic_truck
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 30 } } }
+		custom_cost_text = cost_ep_30
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FRA_point_du_jour_studios
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			has_equipment = { motorized_equipment > 49 }
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -30 }
+
+			custom_effect_tooltip = tooltip_white_line
+			add_equipment_to_stockpile = { type = motorized_equipment amount = -50 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 1.3 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.5 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0.3 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_rural_education_subsidy
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_rural_education_subsidy }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_complete_speech_freedom
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_complete_speech_freedom }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_speech_freedom_under_scrutiny
+			}
+			effect_tooltip = {
+				add_political_power = 10
+
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = -0.4 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_speech_freedom_under_scrutiny }
+					add_political_power = 10
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = -0.4 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+
+		}
+		ai_will_do = { base = 10 }
+	}
+###支持工人俱乐部
+	FCF_society_expand_workers_palaces = {
+		icon = generic_construction
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 40 } } }
+		custom_cost_text = cost_ep_40
+		days_remove = 60
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_support_worker_clubs
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		modifier = {
+			civilian_factory_use = 1
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -40 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 1.2 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.6 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0.5 }
+			economy_indicators_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = state_strategy_take_what
+				ZONE = FCF_city_zone
+				STATE_STRATEGY = state_strategy_workers_palaces
+			}
+			effect_tooltip = {
+				state_strategy_54_get = yes
+			}
+			hidden_effect = {
+				every_owned_state = {
+					limit = { FCF_is_french_state = yes is_controlled_by = FRA FCF_is_city_zone = yes NOT = { is_in_array = { array = FCF_state_strategy value = 54 } } }
+					add_to_array = { array = FCF_state_strategy value = 54 }
+				}
+				set_temp_variable = { target_state_strategy_id = 54 }
+				economy_state_strategy_national_distribute = yes
+				set_variable = { FCF_society_strategy_54_count = FRA.state_strategy_target_count }
+				set_country_flag = FCF_society_palaces_ready
+				FCF_economy_state_general_modifier_update = yes
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_seven_hour_workdays
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_seven_hour_workdays }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_freedom_of_assembly
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0.2 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_freedom_of_assembly }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0.2 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_assembly_registration
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = -0.2 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_assembly_registration }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = -0.2 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_speech_freedom_under_scrutiny
+			}
+			effect_tooltip = {
+				add_political_power = 15
+
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = -0.4 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_speech_freedom_under_scrutiny }
+					add_political_power = 15
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = -0.4 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+
+		}
+		ai_will_do = { base = 10 }
+	}
+###鼓励全民体育
+	FCF_society_trade_union_games = {
+		icon = generic_flags
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 40 } } }
+		custom_cost_text = cost_ep_40
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_encourage_public_sports
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			has_war = no
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		modifier = {
+			civilian_factory_use = 2
+			political_power_factor = -0.05
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -40 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0.9 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.3 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.2 }
+			set_temp_variable = { pop_satisfaction_army_change = 0.4 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			add_stability = 0.005
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_seven_hour_workdays
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_seven_hour_workdays }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_soldier_benefits
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0.2 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { OR = { has_idea = FCF_society_bill_soldier_benefits has_idea = FCF_society_bill_soldier_benefits_strengthened } }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0.2 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = if_has_completed_decision
+				DECISION = FCF_society_promote_national_nutrition
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.2 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.1 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = FCF_society_nutrition_ready }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.2 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0.1 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_focus_completed
+				FOCUS = FCF_support_worker_clubs
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = FCF_support_worker_clubs }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			set_country_flag = FCF_society_games
+			hidden_effect = {
+				set_variable = { FCF_society_games_year = global.year }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_games_annual_tt
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.1 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0.1 }
+				society_pop_satisfaction_change = yes
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_restore_tour_de_france = {
+		icon = road
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 40 } } }
+		custom_cost_text = cost_ep_40
+		days_remove = 30
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_encourage_public_sports
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FCF_society_tour_month
+				get_month_of_year_trigger = yes
+				check_variable = { month_of_year > 4 }
+				check_variable = { month_of_year < 8 }
+			}
+		}
+		modifier = {
+			stability_factor = 0.01
+			production_speed_infrastructure_factor = -0.05
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -40 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.7 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 1.1 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			add_stability = 0.005
+			set_country_flag = FCF_society_tour
+			hidden_effect = {
+				set_variable = { FCF_society_tour_year = global.year }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_tour_annual_tt
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.2 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0.2 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+###传统文艺现代化
+	FCF_society_subsidize_travelling_theatres = {
+		icon = eng_propaganda_campaigns
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 25 } } }
+		custom_cost_text = cost_ep_25
+		days_remove = 30
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_modernize_traditional_arts
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -25 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.9 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.5 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_focus_completed
+				FOCUS = FCF_support_worker_clubs
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = FCF_support_worker_clubs }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_complete_speech_freedom
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_complete_speech_freedom }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_french_art_salon = {
+		icon = hol_draw_up_staff_plans
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_modernize_traditional_arts
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			controls_state = 16
+		}
+		modifier = {
+			political_power_factor = -0.05
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 1.2 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 1 }
+			economy_indicators_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			country_event = { id = fcf_society_events.44 }
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_salon_note_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+###扩张印刷业
+	FCF_society_publish_popular_library = {
+		icon = generic_decision
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 30 } } }
+		custom_cost_text = cost_ep_30
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_expand_printing_industry
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		modifier = {
+			civilian_factory_use = 1
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -30 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 1 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			country_event = { id = fcf_society_events.45 }
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_rural_education_subsidy
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_economy
+				set_temp_variable = { economy_power_change_input = 0 }
+				set_temp_variable = { economy_values_change = 0 }
+				set_temp_variable = { economy_industry_basic_change = 0 }
+				set_temp_variable = { economy_industry_process_change = 0 }
+				set_temp_variable = { economy_industry_arms_change = 0 }
+				set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+				set_temp_variable = { economy_agriculture_chemical_change = 0 }
+				set_temp_variable = { economy_agriculture_chain_change = 0 }
+				set_temp_variable = { economy_society_equality_change = 1 }
+				set_temp_variable = { economy_society_integration_change = 0 }
+				set_temp_variable = { economy_society_innovation_change = 0 }
+				economy_indicators_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = FCF_society_bill_rural_education_subsidy }
+					custom_effect_tooltip = effect_economy
+					set_temp_variable = { economy_power_change_input = 0 }
+					set_temp_variable = { economy_values_change = 0 }
+					set_temp_variable = { economy_industry_basic_change = 0 }
+					set_temp_variable = { economy_industry_process_change = 0 }
+					set_temp_variable = { economy_industry_arms_change = 0 }
+					set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+					set_temp_variable = { economy_agriculture_chemical_change = 0 }
+					set_temp_variable = { economy_agriculture_chain_change = 0 }
+					set_temp_variable = { economy_society_equality_change = 1 }
+					set_temp_variable = { economy_society_integration_change = 0 }
+					set_temp_variable = { economy_society_innovation_change = 0 }
+					economy_indicators_change = yes
+				}
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_books_training_tt
+			effect_tooltip = {
+				custom_effect_tooltip = effect_economy
+				set_temp_variable = { economy_power_change_input = 0 }
+				set_temp_variable = { economy_values_change = 0 }
+				set_temp_variable = { economy_industry_basic_change = 0 }
+				set_temp_variable = { economy_industry_process_change = 0 }
+				set_temp_variable = { economy_industry_arms_change = 0 }
+				set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+				set_temp_variable = { economy_agriculture_chemical_change = 0 }
+				set_temp_variable = { economy_agriculture_chain_change = 0 }
+				set_temp_variable = { economy_society_equality_change = 0 }
+				set_temp_variable = { economy_society_integration_change = 0 }
+				set_temp_variable = { economy_society_innovation_change = 0.5 }
+				economy_indicators_change = yes
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_books_free_tt
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_books_control_tt
+			effect_tooltip = {
+				add_political_power = 15
+
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = -0.3 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+###人是铁饭是钢
+	FCF_society_promote_national_nutrition = {
+		icon = generic_agriculture
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 50 } } }
+		custom_cost_text = cost_ep_50
+		days_remove = 60
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_people_live_on_rice
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		modifier = {
+			consumer_goods_factor = 0.1
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -50 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 1.1 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.8 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0.6 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 1 }
+			set_temp_variable = { economy_society_equality_change = 2 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+			set_country_flag = FCF_society_nutrition_ready
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = if_has_completed_decision
+				DECISION = FCF_society_establish_communal_canteens
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = -0.3 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = FCF_society_canteens_ready }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = -0.3 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = if_has_completed_decision
+				DECISION = FCF_society_establish_itinerant_medical_service
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = FCF_society_medical_ready }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_national_spirit_is_active
+				IDEA = FCF_society_bill_soldier_benefits
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0.3 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { OR = { has_idea = FCF_society_bill_soldier_benefits has_idea = FCF_society_bill_soldier_benefits_strengthened } }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0.3 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_society_canteens_note_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	FCF_society_french_gastronomy_exhibition = {
+		icon = cod
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 30 } } }
+		custom_cost_text = cost_ep_30
+		days_remove = 30
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_people_live_on_rice
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		available = {
+			has_war = no
+		}
+		modifier = {
+			stability_factor = 0.01
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -30 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0.8 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 1.2 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = 0 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 1 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+###爱乐之邦
+	FCF_society_establish_communal_orchestras = {
+		icon = trumpet
+		custom_cost_trigger = { NOT = { check_variable = { economy_power < 30 } } }
+		custom_cost_text = cost_ep_30
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = FRA }
+		visible = {
+			has_completed_focus = FCF_la_la_land
+			NOT = { has_country_flag = FCF_gui_society_surrealism_visible }
+			NOT = { has_country_flag = FCF_gui_society_extremist_group_visible }
+		}
+		complete_effect = {
+			add_to_variable = { economy_power = -30 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0.3 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 1 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			add_stability = 0.005
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_focus_completed
+				FOCUS = FCF_support_worker_clubs
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = FCF_support_worker_clubs }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0.3 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = tooltip_if_focus_completed
+				FOCUS = FCF_modernize_traditional_arts
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 0 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = FCF_modernize_traditional_arts }
+					custom_effect_tooltip = effect_society
+					set_temp_variable = { pop_satisfaction_workers_change = 0 }
+					set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+					set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+					set_temp_variable = { pop_satisfaction_scholars_change = 0.4 }
+					set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+					set_temp_variable = { pop_satisfaction_army_change = 0 }
+					society_pop_satisfaction_change = yes
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
 }

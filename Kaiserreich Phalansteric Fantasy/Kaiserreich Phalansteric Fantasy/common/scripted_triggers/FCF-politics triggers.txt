@@ -228,19 +228,23 @@
 	PSF_target_change_member = {
 		OR = {
 			check_variable = { target_CSP_member_id = 4 }
-			check_variable = { target_CSP_member_id = 5 }
 			check_variable = { target_CSP_member_id = 9 }
 			check_variable = { target_CSP_member_id = 105 }
-			check_variable = { target_CSP_member_id = 106 }
 			check_variable = { target_CSP_member_id = 205 }
-			check_variable = { target_CSP_member_id = 206 }
 			check_variable = { target_CSP_member_id = 211 }
 			check_variable = { target_CSP_member_id = 304 }
+			check_variable = { target_CSP_member_id = 311 }
+			check_variable = { target_CSP_member_id = 411 }
+		}
+	}
+	PPF_target_change_member = {
+		OR = {
+			check_variable = { target_CSP_member_id = 5 }
+			check_variable = { target_CSP_member_id = 106 }
+			check_variable = { target_CSP_member_id = 206 }
 			check_variable = { target_CSP_member_id = 305 }
 			check_variable = { target_CSP_member_id = 310 }
-			check_variable = { target_CSP_member_id = 311 }
 			check_variable = { target_CSP_member_id = 406 }
-			check_variable = { target_CSP_member_id = 411 }
 		}
 	}
 	#set_temp_variable = { target_CSP_member_id = 0 }
@@ -306,9 +310,9 @@
 		}
 	}
 	#set_temp_variable = { target_CSP_member_id = 0 }
-	#URSRS_target_change_member = yes
-	### 作用域：国家；主要作用：判断待更换的 CSP 代表是否属于 URSRS。
-	URSRS_target_change_member = {
+	#PRS_target_change_member = yes
+	### 作用域：国家；主要作用：判断待更换的 CSP 代表是否属于 PRS。
+	PRS_target_change_member = {
 		OR = {
 			check_variable = { target_CSP_member_id = 100 }
 			check_variable = { target_CSP_member_id = 101 }
@@ -350,3 +354,253 @@
 			check_variable = { target_CSP_member_id = 408 }
 		}
 	}
+
+# 对抗总工会
+CGT_against_active = {
+	has_completed_focus = FCF_change_the_CGT_from_outside
+	NOT = {
+		OR = {
+			has_completed_focus = FCF_establish_national_labour_coordination
+			has_completed_focus = FCF_pass_the_martin_act
+		}
+	}
+}
+CGT_industrial_agreement_possible = {
+	set_temp_variable = { CGT_against_success_points_final = CGT_industrial_federations_support }
+	if = {
+		limit = {
+			check_expr = { value = pop_satisfaction_merchants greater_than_or_equals = 50 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = pop_satisfaction_bureaucrats greater_than_or_equals = 50 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_values greater_than_or_equals = 25 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 2 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_values greater_than_or_equals = 30 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_industry_basic greater_than_or_equals = 50 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_industry_basic greater_than_or_equals = 60 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	check_expr = { value = CGT_against_success_points_final greater_than_or_equals = 4 }
+}
+CGT_territorial_agreement_possible = {
+	set_temp_variable = { CGT_against_success_points_final = CGT_territorial_unions_support }
+	if = {
+		limit = {
+			check_expr = { value = pop_satisfaction_workers greater_than_or_equals = 50 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = pop_satisfaction_bureaucrats greater_than_or_equals = 50 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_values greater_than_or_equals = 25 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 2 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_values greater_than_or_equals = 30 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_society_equality greater_than_or_equals = 27 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = economy_society_equality greater_than_or_equals = 37 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	check_expr = { value = CGT_against_success_points_final greater_than_or_equals = 4 }
+}
+CGT_institutional_bargain_possible = {
+	set_temp_variable = { CGT_against_success_points_final = CGT_against_success_points }
+	if = {
+		limit = {
+			check_expr = { value = pop_satisfaction_workers greater_than_or_equals = 50 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = pop_satisfaction_bureaucrats greater_than_or_equals = 50 }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = CGT_moderate_members greater_than_or_equals = CGT_radical_members }
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = CGT_industrial_federations_agreement
+				has_country_flag = CGT_territorial_unions_agreement
+				OR = {
+					has_country_flag = CGT_internal_alliance
+					has_country_flag = CGT_limited_cooperation
+				}
+			}
+		}
+		add_to_temp_variable = { CGT_against_success_points_final = 2 }
+	}
+	check_expr = { value = CGT_against_success_points_final greater_than_or_equals = 4 }
+}
+CGT_PSF_can_dissolve = {
+	set_temp_variable = { CGT_coalition_seats = 0 }
+	if = {
+		limit = {
+			has_country_flag = CNS_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_CNS }
+	}
+	if = {
+		limit = {
+			has_country_flag = PSF_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_PSF }
+	}
+	if = {
+		limit = {
+			has_country_flag = PPF_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_PPF }
+	}
+	if = {
+		limit = {
+			has_country_flag = POU_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_POU }
+	}
+	if = {
+		limit = {
+			has_country_flag = CGT_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_CGT }
+	}
+	if = {
+		limit = {
+			has_country_flag = PCOP_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_PCOP }
+	}
+	if = {
+		limit = {
+			has_country_flag = UA_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_UA }
+	}
+	if = {
+		limit = {
+			has_country_flag = PRS_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_PRS }
+	}
+	if = {
+		limit = {
+			has_country_flag = LND_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_LND }
+	}
+	if = {
+		limit = {
+			has_country_flag = PAPF_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_PAPF }
+	}
+	if = {
+		limit = {
+			has_country_flag = ETC_in_gov
+		}
+		add_to_temp_variable = { CGT_coalition_seats = seat_ETC }
+	}
+	NOT = {
+		check_expr = { value = CGT_intimidation greater_than_or_equals = 5 }
+	}
+	NOT = {
+		has_stability < 0.7
+	}
+	NOT = {
+		has_political_power < 150
+	}
+	check_expr = { value = politics_CGF_CSP_balance greater_than_or_equals = -20 }
+	check_expr = { value = CGT_coalition_seats greater_than_or_equals = 326 }
+	has_country_flag = CGT_public_credit_established
+	check_expr = { value = pop_satisfaction_workers greater_than_or_equals = 50 }
+	check_expr = { value = pop_satisfaction_bureaucrats greater_than_or_equals = 50 }
+}
+
+### 合作社问题。调查阶段共享一个槽位，正式初始化后检查各自方向。
+FCF_coop_investigation_available = {
+	custom_trigger_tooltip = {
+		tooltip = FCF_coop_investigation_available_tt
+		NOT = { has_country_flag = coop_investigation_busy }
+	}
+}
+
+FCF_coop_production_available = {
+	if = {
+		limit = { has_country_flag = coop_crisis_initialized }
+		custom_trigger_tooltip = {
+			tooltip = FCF_coop_production_available_tt
+			NOT = { has_country_flag = coop_production_busy }
+		}
+	}
+	else = { FCF_coop_investigation_available = yes }
+}
+
+FCF_coop_consumption_available = {
+	if = {
+		limit = { has_country_flag = coop_crisis_initialized }
+		custom_trigger_tooltip = {
+			tooltip = FCF_coop_consumption_available_tt
+			NOT = { has_country_flag = coop_consumption_busy }
+		}
+	}
+	else = { FCF_coop_investigation_available = yes }
+}
+
+FCF_coop_finance_available = {
+	if = {
+		limit = { has_country_flag = coop_crisis_initialized }
+		custom_trigger_tooltip = {
+			tooltip = FCF_coop_finance_available_tt
+			NOT = { has_country_flag = coop_finance_busy }
+		}
+	}
+	else = { FCF_coop_investigation_available = yes }
+}

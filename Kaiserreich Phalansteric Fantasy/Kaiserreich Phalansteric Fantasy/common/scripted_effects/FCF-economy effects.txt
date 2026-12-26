@@ -144,7 +144,7 @@
 		}
 		clamp_variable = { var = economy_reform_consumption min = -3 max = 3 }
 
-		add_to_variable = { economy_reform_consumption = economy_reform_consumption_change }
+		add_to_variable = { economy_reform_development = economy_reform_development_change }
 		if = {
 			limit = { check_variable = { economy_reform_development_change > 0 } }
 			custom_effect_tooltip = {
@@ -980,10 +980,10 @@
 ###每日经济点数
 	### 作用域：国家；主要作用：依据工厂、经济状况与政策重新计算每日经济点数变化。
 	economy_power_daily_update = {
-		set_variable = { economy_power_change = 0.5 }
+		set_variable = { economy_power_change = 0 }
 
 		set_variable = { economy_power_from_civilian_factories = num_of_civilian_factories }
-		multiply_variable = { economy_power_from_civilian_factories = 0.03 }
+		multiply_variable = { economy_power_from_civilian_factories = 0.02 }
 		add_to_variable = { economy_power_change = economy_power_from_civilian_factories }
 
 		set_variable = { economy_power_from_military_factories = num_of_military_factories }
@@ -991,7 +991,7 @@
 		add_to_variable = { economy_power_change = economy_power_from_military_factories }
 
 		set_variable = { economy_power_from_dockyards = num_of_naval_factories }
-		multiply_variable = { economy_power_from_dockyards = 0.02 }
+		multiply_variable = { economy_power_from_dockyards = 0.015 }
 		add_to_variable = { economy_power_change = economy_power_from_dockyards }
 
 		add_to_variable = { economy_power_change = modifier@economy_power_gain }
@@ -1655,7 +1655,7 @@
 		subtract_from_variable = { economy_society_equality_change_from_other_modifiers = economy_state_general_modifier_society_equality_monthly_change }
 		set_variable = { economy_society_integration_change_from_other_modifiers = modifier@economy_society_integration_monthly_change }
 		subtract_from_variable = { economy_society_integration_change_from_other_modifiers = economy_society_integration_monthly_change_value }
-		subtract_from_variable = { economy_society_integration_change_from_other_modifiers = economy_state_general_modifier_society_industrial_integration_monthly_change }
+		subtract_from_variable = { economy_society_integration_change_from_other_modifiers = economy_state_general_modifier_society_integration_monthly_change }
 		set_variable = { economy_society_innovation_change_from_other_modifiers = modifier@economy_society_innovation_monthly_change }
 		subtract_from_variable = { economy_society_innovation_change_from_other_modifiers = economy_society_innovation_monthly_change_value }
 		subtract_from_variable = { economy_society_innovation_change_from_other_modifiers = economy_state_general_modifier_society_innovation_monthly_change }
@@ -2717,6 +2717,96 @@
 					economy_indicators_change = yes
 				}
 			}
+			if = {
+				limit = { is_in_array = { array = FCF_state_strategy value = 40 } }
+				FRA = {
+					hidden_effect = {
+						set_temp_variable = { economy_values_change = 0 }
+						set_temp_variable = { economy_industry_basic_change = 0 }
+						set_temp_variable = { economy_industry_process_change = 0 }
+						set_temp_variable = { economy_industry_arms_change = 0 }
+						set_temp_variable = { economy_agriculture_mechanized_change = 0.4 }
+						set_temp_variable = { economy_agriculture_chemical_change = 0 }
+						set_temp_variable = { economy_agriculture_chain_change = 0 }
+						set_temp_variable = { economy_society_equality_change = 0 }
+						set_temp_variable = { economy_society_integration_change = 0 }
+						set_temp_variable = { economy_society_innovation_change = 0 }
+						economy_indicators_change = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { is_in_array = { array = FCF_state_strategy value = 41 } }
+				FRA = {
+					hidden_effect = {
+						set_temp_variable = { economy_values_change = 0 }
+						set_temp_variable = { economy_industry_basic_change = 0 }
+						set_temp_variable = { economy_industry_process_change = 0 }
+						set_temp_variable = { economy_industry_arms_change = 0 }
+						set_temp_variable = { economy_agriculture_mechanized_change = 0.2 }
+						set_temp_variable = { economy_agriculture_chemical_change = 0 }
+						set_temp_variable = { economy_agriculture_chain_change = 0.2 }
+						set_temp_variable = { economy_society_equality_change = 0 }
+						set_temp_variable = { economy_society_integration_change = 0 }
+						set_temp_variable = { economy_society_innovation_change = 0 }
+						economy_indicators_change = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { is_in_array = { array = FCF_state_strategy value = 42 } }
+				FRA = {
+					hidden_effect = {
+						set_temp_variable = { economy_values_change = 0 }
+						set_temp_variable = { economy_industry_basic_change = 0 }
+						set_temp_variable = { economy_industry_process_change = 0 }
+						set_temp_variable = { economy_industry_arms_change = 0 }
+						set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+						set_temp_variable = { economy_agriculture_chemical_change = 0 }
+						set_temp_variable = { economy_agriculture_chain_change = 0.4 }
+						set_temp_variable = { economy_society_equality_change = 0 }
+						set_temp_variable = { economy_society_integration_change = 0 }
+						set_temp_variable = { economy_society_innovation_change = 0 }
+						economy_indicators_change = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { is_in_array = { array = FCF_state_strategy value = 43 } }
+				FRA = {
+					hidden_effect = {
+						set_temp_variable = { economy_values_change = 0.4 }
+						set_temp_variable = { economy_industry_basic_change = 0 }
+						set_temp_variable = { economy_industry_process_change = 0 }
+						set_temp_variable = { economy_industry_arms_change = 0 }
+						set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+						set_temp_variable = { economy_agriculture_chemical_change = 0 }
+						set_temp_variable = { economy_agriculture_chain_change = 0 }
+						set_temp_variable = { economy_society_equality_change = 0 }
+						set_temp_variable = { economy_society_integration_change = 0 }
+						set_temp_variable = { economy_society_innovation_change = 0 }
+						economy_indicators_change = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { is_in_array = { array = FCF_state_strategy value = 44 } }
+				FRA = {
+					hidden_effect = {
+						set_temp_variable = { economy_values_change = 0.2 }
+						set_temp_variable = { economy_industry_basic_change = 0 }
+						set_temp_variable = { economy_industry_process_change = 0 }
+						set_temp_variable = { economy_industry_arms_change = 0 }
+						set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+						set_temp_variable = { economy_agriculture_chemical_change = 0.2 }
+						set_temp_variable = { economy_agriculture_chain_change = 0 }
+						set_temp_variable = { economy_society_equality_change = 0 }
+						set_temp_variable = { economy_society_integration_change = 0 }
+						set_temp_variable = { economy_society_innovation_change = 0 }
+						economy_indicators_change = yes
+					}
+				}
+			}
 		}
 
 		if = {
@@ -2831,11 +2921,14 @@
 		set_variable = { economy_state_general_modifier_factory_energy_consumption = 0 }
 		set_variable = { economy_state_general_modifier_local_resources_factor = 0 }
 
+		set_variable = { economy_state_general_modifier_production_speed_buildings_factor = 0 }
 		set_variable = { economy_state_general_modifier_production_factory_max_efficiency_factor = 0 }
 		set_variable = { economy_state_general_modifier_production_factory_efficiency_gain_factor = 0 }
 
 		set_variable = { economy_state_general_modifier_monthly_population = 0 }
 		set_variable = { economy_state_general_modifier_weekly_manpower = 0 }
+
+		set_variable = { economy_state_general_modifier_supply_consumption_factor = 0 }
 
 		set_variable = { economy_state_general_modifier_values_monthly_change = 0 }
 		set_variable = { economy_state_general_modifier_industry_basic_monthly_change = 0 }
@@ -2845,7 +2938,7 @@
 		set_variable = { economy_state_general_modifier_agriculture_chemical_monthly_change = 0 }
 		set_variable = { economy_state_general_modifier_agriculture_chain_monthly_change = 0 }
 		set_variable = { economy_state_general_modifier_society_equality_monthly_change = 0 }
-		set_variable = { economy_state_general_modifier_society_industrial_integration_monthly_change = 0 }
+		set_variable = { economy_state_general_modifier_society_integration_monthly_change = 0 }
 		set_variable = { economy_state_general_modifier_society_innovation_monthly_change = 0 }
 
 		set_variable = { economy_state_general_modifier_society_pop_workers_satisfaction_monthly_change = 0 }
@@ -2855,8 +2948,7 @@
 		set_variable = { economy_state_general_modifier_society_pop_bureaucrats_satisfaction_monthly_change = 0 }
 		set_variable = { economy_state_general_modifier_society_pop_army_satisfaction_monthly_change = 0 }
 
-		set_variable = { all_state_strategy_economy_power_gain = 0 }
-
+		set_variable = { economy_state_general_modifier_economy_power_gain = 0 }
 		set_variable = { economy_state_general_modifier_civilian_factory_use = 0 }
 		every_state = {
 			limit = { has_dynamic_modifier = { modifier = FCF_economy_state_situation_modifier scope = THIS.id } }
@@ -2880,13 +2972,17 @@
 			add_to_variable = { FRA.economy_state_general_modifier_factory_energy_consumption = economy_state_situation_modifier_factory_energy_consumption }
 			add_to_variable = { FRA.economy_state_general_modifier_local_resources_factor = economy_state_situation_modifier_local_resources_factor }
 
+			add_to_variable = { FRA.economy_state_general_modifier_production_speed_buildings_factor = economy_state_situation_modifier_production_speed_buildings_factor }
 			add_to_variable = { FRA.economy_state_general_modifier_production_factory_max_efficiency_factor = economy_state_situation_modifier_production_factory_max_efficiency_factor }
 			add_to_variable = { FRA.economy_state_general_modifier_production_factory_efficiency_gain_factor = economy_state_situation_modifier_production_factory_efficiency_gain_factor }
 
 			add_to_variable = { FRA.economy_state_general_modifier_monthly_population = economy_state_situation_modifier_monthly_population }
 			add_to_variable = { FRA.economy_state_general_modifier_weekly_manpower = economy_state_situation_modifier_weekly_manpower }
 
+			add_to_variable = { FRA.economy_state_general_modifier_supply_consumption_factor = economy_state_situation_modifier_supply_consumption_factor }
+
 			add_to_variable = { FRA.economy_state_general_modifier_civilian_factory_use = economy_state_situation_modifier_civilian_factory_use }
+			add_to_variable = { FRA.economy_state_general_modifier_economy_power_gain = economy_state_situation_modifier_economy_power_gain }
 		}
 		force_update_dynamic_modifier = yes
 	}
@@ -2902,6 +2998,7 @@
 		set_variable = { economy_state_situation_modifier_war_support_factor = 0 }
 
 		set_variable = { economy_state_situation_modifier_political_power_factor = 0 }
+		set_variable = { economy_state_situation_modifier_economy_power_gain = 0 }
 		set_variable = { economy_state_situation_modifier_economy_power_factor = 0 }
 		set_variable = { economy_state_situation_modifier_research_speed_factor = 0 }
 
@@ -2912,39 +3009,42 @@
 		set_variable = { economy_state_situation_modifier_factory_energy_consumption = 0 }
 		set_variable = { economy_state_situation_modifier_local_resources_factor = 0 }
 
+		set_variable = { economy_state_situation_modifier_production_speed_buildings_factor = 0 }
 		set_variable = { economy_state_situation_modifier_production_factory_max_efficiency_factor = 0 }
 		set_variable = { economy_state_situation_modifier_production_factory_efficiency_gain_factor = 0 }
 
 		set_variable = { economy_state_situation_modifier_monthly_population = 0 }
 		set_variable = { economy_state_situation_modifier_weekly_manpower = 0 }
+
+		set_variable = { economy_state_situation_modifier_supply_consumption_factor = 0 }
 	### 地块
 		set_variable = { economy_state_situation_modifier_local_factory_energy_consumption = 0 }
 
 		set_variable = { economy_state_situation_modifier_army_speed_factor_for_controller = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_buildings_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_buildings_factor = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_infrastructure_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_rail_way_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_infrastructure_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_rail_way_factor = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_industrial_complex_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_arms_factory_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_dockyard_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_naval_base_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_coastal_bunker_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_dockyard_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_naval_base_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_coastal_bunker_factor = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_bunker_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_bunker_factor = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_fuel_silo_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_synthetic_refinery_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_fuel_silo_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_synthetic_refinery_factor = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_air_base_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_anti_air_building_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_air_base_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_anti_air_building_factor = 0 }
 
-		set_variable = { economy_state_situation_modifier_production_speed_radar_station_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_rocket_site_factor = 0 }
-		set_variable = { economy_state_situation_modifier_production_speed_nuclear_reactor_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_radar_station_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_rocket_site_factor = 0 }
+		set_variable = { economy_state_situation_modifier_state_production_speed_nuclear_reactor_factor = 0 }
 
 		set_variable = { economy_state_situation_modifier_local_building_slots = 0 }
 		set_variable = { economy_state_situation_modifier_local_building_slots_factor = 0 }
@@ -2996,16 +3096,19 @@
 		clamp_variable = { var = state_invest_factory_need min = 1 }
 
 		if = {
-			limit = { has_state_flag = state_invest_civilian }
-			set_variable = { economy_state_situation_modifier_civilian_factory_use = state_invest_factory_need }
-		}
-		else_if = {
-			limit = { has_state_flag = state_invest_arms }
-			set_variable = { economy_state_situation_modifier_civilian_factory_use = state_invest_factory_need }
-		}
-		else_if = {
-			limit = { has_state_flag = state_invest_dockyard }
-			set_variable = { economy_state_situation_modifier_civilian_factory_use = state_invest_factory_need }
+			limit = { NOT = { has_state_flag = state_investment_free_cost } }
+			if = {
+				limit = { has_state_flag = state_invest_civilian }
+				set_variable = { economy_state_situation_modifier_civilian_factory_use = state_invest_factory_need }
+			}
+			else_if = {
+				limit = { has_state_flag = state_invest_arms }
+				set_variable = { economy_state_situation_modifier_civilian_factory_use = state_invest_factory_need }
+			}
+			else_if = {
+				limit = { has_state_flag = state_invest_dockyard }
+				set_variable = { economy_state_situation_modifier_civilian_factory_use = state_invest_factory_need }
+			}
 		}
 		else = { set_variable = { economy_state_situation_modifier_civilian_factory_use = 0 } }
 
@@ -3014,13 +3117,12 @@
 ###地区政策效果
 	### 作用域：地块；主要作用：按被忽略国家计数施加资源、建设、征募及投资成本惩罚。
 	state_strategy_1_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_resources_factor = { value = FRA.ignored_country_count multiply = -0.1 }
 			tooltip = state_resources_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = { value = FRA.ignored_country_count multiply = -0.03 }
+			economy_state_situation_modifier_state_production_speed_buildings_factor = { value = FRA.ignored_country_count multiply = -0.03 }
 			tooltip = state_production_speed_buildings_factor_tooltip
 		}
 		add_to_variable = {
@@ -3042,17 +3144,16 @@
 	}
 	### 作用域：地块；主要作用：按布列塔尼复兴进度调整资源、人口及建设收益。
 	state_strategy_2_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		custom_effect_tooltip = brittany_renaissance_tt
 		if = {
 			limit = { FRA = { has_completed_focus = FCF_revival_of_brittany } }
 			set_temp_variable = { brittany_resource_population_factor = -0.03 }
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_buildings_factor = { value = FRA.brittany_renaissance multiply = 0.01 }
+				economy_state_situation_modifier_state_production_speed_buildings_factor = { value = FRA.brittany_renaissance multiply = 0.01 }
 				tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 			}
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_dockyard_factor = { value = FRA.brittany_renaissance multiply = 0.02 }
+				economy_state_situation_modifier_state_production_speed_dockyard_factor = { value = FRA.brittany_renaissance multiply = 0.02 }
 				tooltip = state_production_speed_dockyard_factor_tooltip
 			}
 		}
@@ -3069,7 +3170,6 @@
 	}
 	### 作用域：地块；主要作用：应用巴黎城市建设与投资优惠。
 	state_strategy_3_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		if = {
 			limit = { FRA = { has_completed_focus = FCF_city_of_shining_universally } }
 			if = {
@@ -3086,7 +3186,7 @@
 				}
 			}
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_buildings_factor = 0.1
+				economy_state_situation_modifier_state_production_speed_buildings_factor = 0.1
 				tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 			}
 			add_to_variable = {
@@ -3125,7 +3225,7 @@
 				tooltip = local_building_slots_factor_tooltip
 			}
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_buildings_factor = 0.05
+				economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
 				tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 			}
 			add_to_variable = {
@@ -3144,9 +3244,8 @@
 	}
 	### 作用域：地块；主要作用：提升地区建设速度与人口增长。
 	state_strategy_4_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.1
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.1
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3156,9 +3255,8 @@
 	}
 	### 作用域：地块；主要作用：提升地区建设、资源与人口增长。
 	state_strategy_5_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.05
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3172,7 +3270,6 @@
 	}
 	### 作用域：地块；主要作用：应用波尔多经济奇迹并贡献全国经济状况增长。
 	state_strategy_6_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		if = {
 			limit = { FRA = { has_completed_focus = FCF_continue_miracle_of_bordeaux } }
 			add_to_variable = {
@@ -3180,7 +3277,7 @@
 				tooltip = consumer_goods_factor_tooltip
 			}
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_buildings_factor = 0.09
+				economy_state_situation_modifier_state_production_speed_buildings_factor = 0.09
 				tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 			}
 			add_to_variable = {
@@ -3204,7 +3301,7 @@
 				tooltip = consumer_goods_factor_tooltip
 			}
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_buildings_factor = 0.05
+				economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
 				tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 			}
 			custom_effect_tooltip = {
@@ -3217,13 +3314,12 @@
 	}
 	### 作用域：地块；主要作用：提升地区经济点数、建设速度并降低投资成本。
 	state_strategy_7_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_economy_power_factor = 0.02
 			tooltip = economy_power_factor_tt
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.05
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3241,7 +3337,6 @@
 	}
 	### 作用域：地块；主要作用：提升地区槽位、补给、船坞建设与资源。
 	state_strategy_8_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_local_building_slots_factor = 0.1
 			tooltip = local_building_slots_factor_tooltip
@@ -3251,7 +3346,7 @@
 			tooltip = local_supplies_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_dockyard_factor = 0.1
+			economy_state_situation_modifier_state_production_speed_dockyard_factor = 0.1
 			tooltip = state_production_speed_dockyard_factor_tooltip
 		}
 		add_to_variable = {
@@ -3261,19 +3356,17 @@
 	}
 	### 作用域：地块；主要作用：提升地区补给与综合建设速度。
 	state_strategy_9_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_local_supplies = 0.1
 			tooltip = local_supplies_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.03
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.03
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 	}
 	### 作用域：地块；主要作用：扩展郊区并增加地区建筑槽位。
 	state_strategy_10_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		if = {
 			limit = { has_state_flag = expaned_exurb }
 			add_to_variable = {
@@ -3290,23 +3383,21 @@
 	}
 	### 作用域：地块；主要作用：提升地区建筑槽位、船坞与海军基地建设速度。
 	state_strategy_11_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_local_building_slots_factor = 0.05
 			tooltip = local_building_slots_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_dockyard_factor = 0.1
+			economy_state_situation_modifier_state_production_speed_dockyard_factor = 0.1
 			tooltip = state_production_speed_dockyard_factor_tt
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_naval_base_factor = 0.1
+			economy_state_situation_modifier_state_production_speed_naval_base_factor = 0.1
 			tooltip = state_production_speed_naval_base_factor_tt
 		}
 	}
 	### 作用域：地块；主要作用：提升地区资源与本地补给。
 	state_strategy_12_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_resources_factor = 0.2
 			tooltip = state_resources_factor_tooltip
@@ -3318,7 +3409,6 @@
 	}
 	### 作用域：地块；主要作用：提升地区经济点数收益与每周人力。
 	state_strategy_13_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_economy_power_factor = 0.02
 			tooltip = economy_power_factor_tt
@@ -3330,17 +3420,16 @@
 	}
 	### 作用域：地块；主要作用：提升政治点数、建设与船坞投资效率。
 	state_strategy_14_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_political_power_factor = 0.02
 			tooltip = political_power_factor_tt
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_dockyard_factor = 0.1
+			economy_state_situation_modifier_state_production_speed_dockyard_factor = 0.1
 			tooltip = state_production_speed_dockyard_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.05
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3350,7 +3439,6 @@
 	}
 	### 作用域：地块；主要作用：以稳定度代价提升人口并贡献全国经济状况增长。
 	state_strategy_15_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_weekly_manpower = 100
 			tooltip = weekly_manpower_tooltip
@@ -3372,7 +3460,6 @@
 	}
 	### 作用域：地块；主要作用：提升政治点数、稳定度与战争支持。
 	state_strategy_16_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_political_power_factor = 0.02
 			tooltip = political_power_factor_tt
@@ -3388,13 +3475,12 @@
 	}
 	### 作用域：地块；主要作用：强化武装核心区的战争支持与军工建设。
 	state_strategy_17_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_war_support_factor = 0.02
 			tooltip = war_support_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_arms_factory_factor = 0.15
+			economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.15
 			tooltip = state_production_speed_arms_factory_factor_tooltip
 		}
 		add_to_variable = {
@@ -3405,13 +3491,12 @@
 	}
 	### 作用域：地块；主要作用：提升本地工厂、建设速度并降低投资门槛。
 	state_strategy_18_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_local_factories = 0.05
 			tooltip = local_factories_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.1
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.1
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3429,9 +3514,8 @@
 	}
 	### 作用域：地块；主要作用：发展国家铁路并贡献工业基础与社会整合增长。
 	state_strategy_19_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_rail_way_factor = 0.15
+			economy_state_situation_modifier_state_production_speed_rail_way_factor = 0.15
 			tooltip = state_production_speed_rail_way_factor_tooltip
 		}
 		if = {
@@ -3460,15 +3544,14 @@
 				set_temp_variable = { target_state_strategy_id = 19 }
 				economy_state_strategy_national_distribute = yes
 				add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = { value = 0.2 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
-				add_to_variable = { economy_state_general_modifier_society_industrial_integration_monthly_change = { value = 0.2 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				add_to_variable = { economy_state_general_modifier_society_integration_monthly_change = { value = 0.2 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
 			}
 		}
 	}
 	### 作用域：地块；主要作用：小幅提升地区建设速度与建筑槽位。
 	state_strategy_20_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.025
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.025
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3478,9 +3561,8 @@
 	}
 	### 作用域：地块；主要作用：小幅提升地区建设速度并降低消费品占用。
 	state_strategy_21_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.025
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.025
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3490,19 +3572,17 @@
 	}
 	### 作用域：地块；主要作用：小幅提升综合建设与军工建设速度。
 	state_strategy_22_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.025
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.025
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_arms_factory_factor = 0.05
+			economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.05
 			tooltip = state_production_speed_arms_factory_factor_tooltip
 		}
 	}
 	### 作用域：地块；主要作用：按管理转移次数交换经济点数与工厂产出。
 	state_strategy_23_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_economy_power_factor = { value = -0.001 multiply = transfer_management_times }
 			tooltip = economy_power_factor_tt
@@ -3514,28 +3594,44 @@
 	}
 	### 作用域：地块；主要作用：应用乡村新边疆各阶段的建设、资源与投资收益。
 	state_strategy_24_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_political_power_factor = -0.01
 			tooltip = political_power_factor_tooltip
 		}
 
 		if = {
-			limit = { FRA = { has_country_flag = rural_new_frontier_rank_one } }
+			limit = { FRA = { has_country_flag = rural_new_frontier_rank_commercial } }
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_buildings_factor = 0.04
-				tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
+				economy_state_situation_modifier_economy_power_factor = 0.01
+				tooltip = economy_power_factor_tooltip
+			}
+		}
+
+		if = {
+			limit = { FRA = { has_country_flag = rural_new_frontier_rank_one } }
+			if = {
+				limit = { FRA = { has_country_flag = rural_new_frontier_rank_industrial } }
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.1
+					tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
+				}
+			}
+			else = {
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.04
+					tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
+				}
 			}
 			if = {
 				limit = { FRA = { has_country_flag = rural_new_frontier_rank_two } }
 				add_to_variable = {
-					economy_state_situation_modifier_production_speed_industrial_complex_factor = 0.2
+					economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.2
 					tooltip = state_production_speed_industrial_complex_factor_tooltip
 				}
 			}
 			else = {
 				add_to_variable = {
-					economy_state_situation_modifier_production_speed_industrial_complex_factor = 0.1
+					economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.1
 					tooltip = state_production_speed_industrial_complex_factor_tooltip
 				}
 			}
@@ -3543,7 +3639,7 @@
 		if = {
 			limit = { FRA = { has_country_flag = rural_new_frontier_rank_two } }
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_arms_factory_factor = 0.05
+				economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.05
 				tooltip = state_production_speed_arms_factory_factor_tooltip
 			}
 		}
@@ -3560,6 +3656,44 @@
 		}
 
 		if = {
+			limit = { FRA = { has_country_flag = rural_new_frontier_rank_industrial } }
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -15
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -15
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -15
+				tooltip = economy_state_invest_dockyard_cost_modifier_tt
+			}
+			add_to_variable = {
+				state_invest_factory_need = -1
+				tooltip = economy_state_invest_factory_requirement_modifier_tt
+			}
+		}
+		else_if = {
+			limit = { FRA = { has_country_flag = rural_new_frontier_rank_commercial } }
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -20
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -10
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -10
+				tooltip = economy_state_invest_dockyard_cost_modifier_tt
+			}
+			add_to_variable = {
+				state_invest_factory_need = -1
+				tooltip = economy_state_invest_factory_requirement_modifier_tt
+			}
+		}
+		else_if = {
 			limit = { FRA = { has_country_flag = rural_new_frontier_rank_three } }
 			add_to_variable = {
 				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -10
@@ -3593,28 +3727,118 @@
 				tooltip = economy_state_invest_dockyard_cost_modifier_tt
 			}
 		}
+
+		if = {
+			limit = { FRA = { has_country_flag = rural_new_frontier_rank_industrial } }
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.3"
+				VAR = economy_industry_basic
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 24 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = { value = 0.3 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.3"
+				VAR = economy_society_equality
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 24 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_society_equality_monthly_change = { value = 0.3 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+		}
+		if = {
+			limit = { FRA = { has_country_flag = rural_new_frontier_rank_commercial } }
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.2"
+				VAR = pop_satisfaction_peasants
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 24 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_society_pop_peasants_satisfaction_monthly_change = { value = 0.2 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.2"
+				VAR = pop_satisfaction_merchants
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 24 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_society_pop_merchants_satisfaction_monthly_change = { value = 0.2 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.2"
+				VAR = economy_values
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 24 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_values_monthly_change = { value = 0.2 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.3"
+				VAR = economy_agriculture_chain
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 24 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_agriculture_chain_monthly_change = { value = 0.3 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.2"
+				VAR = economy_society_equality
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 24 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_society_equality_monthly_change = { value = 0.2 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+		}
 	}
 	### 作用域：地块；主要作用：应用城市改造各阶段的基础设施、工业、槽位与人口收益。
 	state_strategy_25_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_infrastructure_factor = 0.1
+			economy_state_situation_modifier_state_production_speed_infrastructure_factor = 0.1
 			tooltip = state_production_speed_infrastructure_factor_tooltip
 		}
 		if = {
 			limit = { FRA = { has_country_flag = urban_renovation_build_urban_frontier_zone } }
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_industrial_complex_factor = 0.2
+				economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.2
 				tooltip = state_production_speed_industrial_complex_factor_tooltip
 			}
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_arms_factory_factor = 0.05
+				economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.05
 				tooltip = state_production_speed_arms_factory_factor_tooltip
 			}
 		}
 		else = {
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_industrial_complex_factor = 0.05
+				economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.05
 				tooltip = state_production_speed_industrial_complex_factor_tooltip
 			}
 		}
@@ -3622,7 +3846,7 @@
 		if = {
 			limit = { FRA = { has_country_flag = urban_renovation_rezoning_of_city } }
 			add_to_variable = {
-				economy_state_situation_modifier_production_speed_buildings_factor = 0.05
+				economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
 				tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 			}
 			add_to_variable = {
@@ -3649,9 +3873,8 @@
 	}
 	### 作用域：地块；主要作用：提升地区建设与资源并降低消费品占用。
 	state_strategy_26_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.02
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.02
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3665,13 +3888,12 @@
 	}
 	### 作用域：地块；主要作用：按重返乡村进度提升资源、建设与征募人口。
 	state_strategy_27_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_resources_factor = { value = FRA.back_to_country_level multiply = 0.05 }
 			tooltip = state_resources_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = { value = FRA.back_to_country_level multiply = 0.03 }
+			economy_state_situation_modifier_state_production_speed_buildings_factor = { value = FRA.back_to_country_level multiply = 0.03 }
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3681,25 +3903,23 @@
 	}
 	### 作用域：地块；主要作用：提升地区资源、综合建设与民用工业建设。
 	state_strategy_28_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_resources_factor = 0.05
 			tooltip = state_resources_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.02
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.02
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_industrial_complex_factor = 0.05
+			economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.05
 			tooltip = state_production_speed_industrial_complex_factor_tooltip
 		}
 	}
 	### 作用域：地块；主要作用：发展地区工业并贡献全国工业基础增长。
 	state_strategy_29_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.05
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3729,7 +3949,6 @@
 	}
 	### 作用域：地块；主要作用：提升补给并贡献全国农业产业链增长。
 	state_strategy_30_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_local_supplies = 0.1
 			tooltip = local_supplies_tooltip
@@ -3753,13 +3972,12 @@
 	}
 	### 作用域：地块；主要作用：提升资源与建设并贡献全国农业产业链增长。
 	state_strategy_31_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_resources_factor = 0.08
 			tooltip = state_resources_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.02
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.02
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		custom_effect_tooltip = {
@@ -3777,7 +3995,6 @@
 	}
 	### 作用域：地块；主要作用：提升地区征募人口与人口增长。
 	state_strategy_32_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_recruitable_population_factor = 0.05
 			tooltip = recruitable_population_factor_tooltip
@@ -3789,17 +4006,16 @@
 	}
 	### 作用域：地块；主要作用：发展地区工业并贡献全国经济状况增长。
 	state_strategy_33_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
-			economy_state_situation_modifier_consumer_goods_factor = -0.002
+			economy_state_situation_modifier_consumer_goods_factor = -0.001
 			tooltip = consumer_goods_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.02
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.02
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_industrial_complex_factor = 0.04
+			economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.04
 			tooltip = state_production_speed_industrial_complex_factor_tooltip
 		}
 		custom_effect_tooltip = {
@@ -3817,7 +4033,6 @@
 	}
 	### 作用域：地块；主要作用：扩展人口与建筑空间并贡献全国农业机械化增长。
 	state_strategy_34_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_recruitable_population_factor = 0.1
 			tooltip = recruitable_population_factor_tooltip
@@ -3827,24 +4042,23 @@
 			tooltip = monthly_population_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_local_building_slots_factor = 0.15
+			economy_state_situation_modifier_local_building_slots_factor = 0.1
 			tooltip = local_building_slots_factor_tooltip
 		}
 		custom_effect_tooltip = {
 			localization_key = state_strategy_monthly_develop
-			NUM = "0.5"
+			NUM = "0.4"
 			VAR = economy_agriculture_mechanized
 		}
 		hidden_effect = {
 			FRA = {
 				set_temp_variable = { target_state_strategy_id = 34 }
 				economy_state_strategy_national_distribute = yes
-				add_to_variable = { economy_state_general_modifier_agriculture_mechanized_monthly_change = { value = 0.5 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				add_to_variable = { economy_state_general_modifier_agriculture_mechanized_monthly_change = { value = 0.4 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
 			}
 		}
 	}
 	state_strategy_35_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		custom_effect_tooltip = state_strategy_french_region_of_switzerland_tt
 		add_to_variable = {
 			economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -10
@@ -3868,13 +4082,12 @@
 		}
 	}
 	state_strategy_36_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_monthly_population = 0.01
 			tooltip = monthly_population_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.04
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.04
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3899,7 +4112,6 @@
 		}
 	}
 	state_strategy_37_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_stability_factor = -0.04
 			tooltip = stability_factor_tooltip
@@ -3917,7 +4129,7 @@
 			tooltip = consumer_goods_factor_tooltip
 		}
 		add_to_variable = {
-			economy_state_situation_modifier_production_speed_buildings_factor = 0.025
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.025
 			tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
 		}
 		add_to_variable = {
@@ -3932,7 +4144,6 @@
 		hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_values_monthly_change = 0.3 } } }
 	}
 	state_strategy_38_get = {
-		custom_effect_tooltip = economy_state_strategy_name
 		add_to_variable = {
 			economy_state_situation_modifier_stability_factor = -0.03
 			tooltip = stability_factor_tooltip
@@ -3947,6 +4158,784 @@
 			VAR = economy_values
 		}
 		hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_values_monthly_change = 0.2 } } }
+	}
+	state_strategy_39_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_political_power_factor = -0.04
+			tooltip = political_power_factor_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_economy_power_gain = -0.5
+			tooltip = economy_power_gain_tooltip
+		}
+
+		if = {
+			limit = { has_state_flag = plan_of_ideal_city_Paris }
+			if = {
+				limit = { has_state_flag = plan_of_ideal_city_extra }
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.2
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_industrial_complex_factor = { value = state_economy_industry multiply = 0.002 }
+					tooltip = state_production_speed_industrial_complex_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_local_factories = 0.1
+					tooltip = local_factories_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -10
+					tooltip = economy_state_invest_civilian_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -10
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_factory_requirement_modifier = 1
+					tooltip = economy_state_invest_factory_requirement_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.2"
+					VAR = economy_values
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_values_monthly_change = 0.2 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.5"
+					VAR = economy_industry_basic
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = 0.5 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.2"
+					VAR = economy_society_integration
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_society_integration_monthly_change = 0.2 } } }
+				custom_effect_tooltip = plan_of_ideal_city_Paris_extra_tt
+			}
+			else = {
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.15
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -10
+					tooltip = economy_state_invest_civilian_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -10
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_factory_requirement_modifier = 1
+					tooltip = economy_state_invest_factory_requirement_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.1"
+					VAR = economy_values
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_values_monthly_change = 0.1 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.3"
+					VAR = economy_industry_basic
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = 0.3 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.1"
+					VAR = economy_society_integration
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_society_integration_monthly_change = 0.1 } } }
+			}
+		}
+
+		if = {
+			limit = { has_state_flag = plan_of_ideal_city_Marseille }
+			if = {
+				limit = { has_state_flag = plan_of_ideal_city_extra }
+				add_to_variable = {
+					economy_state_situation_modifier_industrial_factory_donations = state_economy_dockyard
+					tooltip = industrial_factory_donations_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_military_factory_donations = state_economy_dockyard
+					tooltip = military_factory_donations_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.15
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_dockyard_factor = 0.2
+					tooltip = state_production_speed_dockyard_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -5
+					tooltip = economy_state_invest_civilian_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -5
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -20
+					tooltip = economy_state_invest_dockyard_cost_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.2"
+					VAR = economy_industry_basic
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = 0.2 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.3"
+					VAR = economy_industry_process
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_process_monthly_change = 0.3 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.4"
+					VAR = economy_industry_arms
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_arms_monthly_change = 0.4 } } }
+				custom_effect_tooltip = plan_of_ideal_city_Marseille_extra_tt
+			}
+			else = {
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.1
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_dockyard_factor = 0.1
+					tooltip = state_production_speed_dockyard_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -5
+					tooltip = economy_state_invest_civilian_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -5
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -10
+					tooltip = economy_state_invest_dockyard_cost_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.2"
+					VAR = economy_industry_basic
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = 0.2 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.2"
+					VAR = economy_industry_process
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_process_monthly_change = 0.2 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.2"
+					VAR = economy_industry_arms
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_arms_monthly_change = 0.2 } } }
+			}
+		}
+
+		if = {
+			limit = { has_state_flag = plan_of_ideal_city_Lyon }
+			if = {
+				limit = { has_state_flag = plan_of_ideal_city_extra }
+				add_to_variable = {
+					economy_state_situation_modifier_military_factory_donations = { value = state_economy_arms divide = 2 subtract = 0.4 round = yes }
+					tooltip = military_factory_donations_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_war_support_factor = 0.04
+					tooltip = war_support_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.25
+					tooltip = state_production_speed_arms_factory_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_local_factory_energy_consumption = -0.2
+					tooltip = local_factory_energy_consumption_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -15
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.6"
+					VAR = economy_industry_arms
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_arms_monthly_change = 0.6 } } }
+				custom_effect_tooltip = plan_of_ideal_city_Lyon_extra_tt
+			}
+			else = {
+				add_to_variable = {
+					economy_state_situation_modifier_war_support_factor = 0.04
+					tooltip = war_support_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.15
+					tooltip = state_production_speed_arms_factory_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_local_factory_energy_consumption = -0.2
+					tooltip = local_factory_energy_consumption_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -10
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.4"
+					VAR = economy_industry_arms
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_arms_monthly_change = 0.4 } } }
+			}
+		}
+
+		if = {
+			limit = { has_state_flag = plan_of_ideal_city_Lille }
+			if = {
+				limit = { has_state_flag = plan_of_ideal_city_extra }
+				add_to_variable = {
+					economy_state_situation_modifier_industrial_factory_donations = { value = 980.state_economy_industry add = 17.state_economy_industry add = 24.state_economy_industry add = 29.state_economy_industry subtract = THIS.state_economy_industry divide = 4 subtract = 0.3 round = yes }
+					tooltip = industrial_factory_donations_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_military_factory_donations = { value = 980.state_economy_arms add = 17.state_economy_arms add = 24.state_economy_arms add = 29.state_economy_arms subtract = THIS.state_economy_arms divide = 4 subtract = 0.3 round = yes }
+					tooltip = military_factory_donations_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_dockyard_donations = { value = 980.state_economy_dockyard add = 17.state_economy_dockyard add = 24.state_economy_dockyard add = 29.state_economy_dockyard subtract = THIS.state_economy_dockyard divide = 4 subtract = 0.3 round = yes }
+					tooltip = dockyard_donations_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.15
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -5
+					tooltip = economy_state_invest_civilian_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -5
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -5
+					tooltip = economy_state_invest_dockyard_cost_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.7"
+					VAR = economy_industry_basic
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = 0.7 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.5"
+					VAR = economy_society_integration
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_society_integration_monthly_change = 0.5 } } }
+				custom_effect_tooltip = plan_of_ideal_city_Lille_extra_tt
+			}
+			else = {
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.1
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -5
+					tooltip = economy_state_invest_civilian_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -5
+					tooltip = economy_state_invest_arms_cost_modifier_tt
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -5
+					tooltip = economy_state_invest_dockyard_cost_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.4"
+					VAR = economy_industry_basic
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_industry_basic_monthly_change = 0.4 } } }
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.3"
+					VAR = economy_society_integration
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_society_integration_monthly_change = 0.3 } } }
+			}
+		}
+
+		if = {
+			limit = { has_state_flag = plan_of_ideal_city_Bordeaux }
+			if = {
+				limit = { has_state_flag = plan_of_ideal_city_extra }
+				if = {
+					limit = { FCF_state_is_invested = yes }
+					add_to_variable = {
+						economy_state_situation_modifier_civilian_factory_use = { value = FRA.num_of_invested_states subtract = 1 }
+						tooltip = civilian_factory_use_tt
+					}
+				}
+				else = {
+					add_to_variable = {
+						economy_state_situation_modifier_civilian_factory_use = FRA.num_of_invested_states
+						tooltip = civilian_factory_use_tt
+					}
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_consumer_goods_factor = -0.1
+					tooltip = consumer_goods_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.1
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_factory_requirement_modifier = -2
+					tooltip = economy_state_invest_factory_requirement_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.7"
+					VAR = economy_values
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_values_monthly_change = 0.7 } } }
+				custom_effect_tooltip = plan_of_ideal_city_Bordeaux_extra_tt
+			}
+			else = {
+				add_to_variable = {
+					economy_state_situation_modifier_consumer_goods_factor = -0.06
+					tooltip = consumer_goods_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.05
+					tooltip = state_production_speed_buildings_factor_tooltip
+				}
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_factory_requirement_modifier = -2
+					tooltip = economy_state_invest_factory_requirement_modifier_tt
+				}
+				custom_effect_tooltip = {
+					localization_key = state_strategy_monthly_develop
+					NUM = "0.4"
+					VAR = economy_values
+				}
+				hidden_effect = { FRA = { add_to_variable = { economy_state_general_modifier_values_monthly_change = 0.4 } } }
+			}
+		}
+	}
+	state_strategy_40_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.01
+			tooltip = state_production_speed_industrial_complex_factor_tooltip
+		}
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_agrarian_industrialization } }
+			add_to_variable = {
+				economy_state_situation_modifier_consumer_goods_factor = -0.01
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_monthly_population = 0.02
+				tooltip = monthly_population_tooltip
+			}
+		}
+		custom_effect_tooltip = state_strategy_agricultural_structure_openfield_tt
+	}
+	state_strategy_41_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_local_supplies = 0.1
+			tooltip = local_supplies_tooltip
+		}
+		custom_effect_tooltip = state_strategy_agricultural_structure_agropastoral_tt
+	}
+	state_strategy_42_get = {
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_agrarian_industrialization } }
+			add_to_variable = {
+				economy_state_situation_modifier_supply_consumption_factor = -0.01
+				tooltip = supply_consumption_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_monthly_population = 0.02
+				tooltip = monthly_population_tooltip
+			}
+		}
+		else = {
+			add_to_variable = {
+				economy_state_situation_modifier_supply_consumption_factor = -0.005
+				tooltip = supply_consumption_factor_tooltip
+			}
+		}
+		custom_effect_tooltip = state_strategy_agricultural_structure_husbandry_tt
+	}
+	state_strategy_43_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_infrastructure_factor = 0.05
+			tooltip = state_production_speed_infrastructure_factor_tooltip
+		}
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_strengthen_commodity_economy } }
+			add_to_variable = {
+				economy_state_situation_modifier_consumer_goods_factor = -0.02
+				tooltip = consumer_goods_factor_tt
+			}
+		}
+		custom_effect_tooltip = state_strategy_agricultural_structure_viticulture_tt
+	}
+	state_strategy_44_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.01
+			tooltip = state_production_speed_arms_factory_factor_tooltip
+		}
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_strengthen_commodity_economy } }
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.02
+				tooltip = state_production_speed_industrial_complex_factor_tooltip
+			}
+			custom_effect_tooltip = {
+				localization_key = state_strategy_monthly_develop
+				NUM = "0.3"
+				VAR = economy_agriculture_chemical
+			}
+			hidden_effect = {
+				FRA = {
+					set_temp_variable = { target_state_strategy_id = 34 }
+					economy_state_strategy_national_distribute = yes
+					add_to_variable = { economy_state_general_modifier_agriculture_chemical_monthly_change = { value = 0.3 multiply = 100000 divide = FRA.state_strategy_target_count round = yes multiply = 0.00001 } }
+				}
+			}
+		}
+		custom_effect_tooltip = state_strategy_agricultural_structure_horticulture_tt
+	}
+	state_strategy_45_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_industrial_capacity_factory = { value = state_factory multiply = 0.003 }
+			tooltip = industrial_capacity_factory_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_consumer_goods_factor = { value = state_factory multiply = -0.005 }
+			tooltip = consumer_goods_factor_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_local_factory_energy_consumption = -0.1
+			tooltip = local_factory_energy_consumption_tt
+		}
+		if = { 
+			limit = { FRA = { has_completed_focus = FCF_complete_development } }
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_buildings_factor = 0.04
+				tooltip = state_production_speed_buildings_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -10
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -10
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -10
+				tooltip = economy_state_invest_dockyard_cost_modifier_tt
+			}
+			custom_effect_tooltip = state_strategy_industral_structure_comprehensive_dockyard_tt
+		}
+		else = {
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -5
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -5
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+		}
+		custom_effect_tooltip = state_strategy_industral_structure_comprehensive_tt
+	}
+	state_strategy_46_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_production_speed_buildings_factor = { value = state_factory multiply = 0.004 }
+			tooltip = production_speed_buildings_factor_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_resources_factor = 0.2
+			tooltip = state_resources_factor_tooltip
+		}
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_focus_on_specialized_industries } }
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.1
+				tooltip = state_production_speed_industrial_complex_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -10
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+		}
+		else = {
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -5
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+		}
+		custom_effect_tooltip = state_strategy_industral_structure_heavy_industry_tt
+	}
+	state_strategy_47_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_production_factory_max_efficiency_factor = { value = state_factory multiply = 0.002 }
+			tooltip = production_factory_max_efficiency_factor_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_research_speed_factor = 0.005
+			tooltip = research_speed_factor_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_buildings_factor = 0.04
+			tooltip = state_production_speed_buildings_factor_tooltip
+		}
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_focus_on_specialized_industries } }
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_arms_factory_factor = 0.1
+				tooltip = state_production_speed_arms_factory_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -10
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+		}
+		else = {
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -5
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+		}
+		custom_effect_tooltip = state_strategy_industral_structure_specialized_tt
+	}
+	state_strategy_48_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_industrial_factory_donations = { value = state_economy_dockyard divide = 2 subtract = 0.4 round = yes }
+			tooltip = industrial_factory_donations_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_industrial_capacity_dockyard = 0.01
+			tooltip = industrial_capacity_dockyard_tooltip
+		}
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_focus_on_specialized_industries } }
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_dockyard_factor = 0.15
+				tooltip = state_production_speed_dockyard_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -10
+				tooltip = economy_state_invest_dockyard_cost_modifier_tt
+			}
+		}
+		else = {
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_dockyard_factor = 0.05
+				tooltip = state_production_speed_dockyard_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -5
+				tooltip = economy_state_invest_dockyard_cost_modifier_tt
+			}
+		}
+		custom_effect_tooltip = state_strategy_industral_structure_port_based_tt
+	}
+	state_strategy_49_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_buildings_factor = { value = state_factory multiply = 0.01 }
+			tooltip = state_production_speed_buildings_factor_tooltip
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_infrastructure_factor = 0.1
+			tooltip = state_production_speed_infrastructure_factor_tooltip
+		}
+		if = {
+			limit = { FRA = { has_completed_focus = FCF_complete_development } }
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.1
+				tooltip = state_production_speed_industrial_complex_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -7
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -7
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+			if = {
+				limit = { is_coastal = yes }
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -7
+					tooltip = economy_state_invest_dockyard_cost_modifier_tt
+				}
+			}
+		}
+		else = {
+			add_to_variable = {
+				economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.06
+				tooltip = state_production_speed_industrial_complex_factor_tooltip
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -3
+				tooltip = economy_state_invest_civilian_cost_modifier_tt
+			}
+			add_to_variable = {
+				economy_state_situation_modifier_economy_state_invest_arms_cost_modifier = -3
+				tooltip = economy_state_invest_arms_cost_modifier_tt
+			}
+			if = {
+				limit = { is_coastal = yes }
+				add_to_variable = {
+					economy_state_situation_modifier_economy_state_invest_dockyard_cost_modifier = -3
+					tooltip = economy_state_invest_dockyard_cost_modifier_tt
+				}
+			}
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_economy_state_invest_factory_requirement_modifier = -1
+			tooltip = economy_state_invest_factory_requirement_modifier_tt
+		}
+		custom_effect_tooltip = state_strategy_industral_structure_dispersed_tt
+	}
+	### 巡回医疗制度
+	state_strategy_50_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_recruitable_population_factor = 0.03
+			tooltip = FCF_society_recruitable_population_factor_tt
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_local_supplies = 0.1
+			tooltip = FCF_society_local_supplies_tt
+		}
+		set_temp_variable = { strategy_share_count = FRA.FCF_society_strategy_50_count }
+		if = {
+			limit = { check_variable = { strategy_share_count < 1 } }
+			set_temp_variable = { strategy_share_count = FRA.FCF_society_rural_count }
+		}
+		clamp_temp_variable = { var = strategy_share_count min = 1 }
+		add_to_variable = {
+			economy_state_situation_modifier_monthly_population = { value = 0.01 divide = strategy_share_count }
+			tooltip = FCF_society_monthly_population_tt
+		}
+	}
+	### 公社公共食堂
+	state_strategy_51_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_local_supplies = 0.2
+			tooltip = FCF_society_local_supplies_tt
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -2
+			tooltip = economy_state_invest_civilian_cost_modifier_tt
+		}
+		set_temp_variable = { strategy_share_count = FRA.FCF_society_strategy_51_count }
+		if = {
+			limit = { check_variable = { strategy_share_count < 1 } }
+			set_temp_variable = { strategy_share_count = FRA.FCF_society_city_count }
+		}
+		clamp_temp_variable = { var = strategy_share_count min = 1 }
+		add_to_variable = {
+			economy_state_situation_modifier_economy_power_gain = { value = -0.1 divide = strategy_share_count }
+			tooltip = FCF_society_economy_power_gain_tt
+		}
+	}
+	### 工厂安全监察
+	state_strategy_52_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_local_factory_energy_consumption = -0.03
+			tooltip = local_factory_energy_consumption_tt
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_arms_factory_factor = -0.05
+			tooltip = FCF_society_state_production_speed_arms_factory_factor_tt
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_industrial_complex_factor = -0.03
+			tooltip = FCF_society_state_production_speed_industrial_complex_factor_tt
+		}
+		set_temp_variable = { strategy_share_count = FRA.FCF_society_strategy_52_count }
+		if = {
+			limit = { check_variable = { strategy_share_count < 1 } }
+			set_temp_variable = { strategy_share_count = FRA.FCF_society_city_count }
+		}
+		clamp_temp_variable = { var = strategy_share_count min = 1 }
+		add_to_variable = {
+			economy_state_situation_modifier_production_factory_efficiency_gain_factor = { value = 0.02 divide = strategy_share_count }
+			tooltip = FCF_society_production_factory_efficiency_gain_factor_tt
+		}
+	}
+	### 工人疗养设施
+	state_strategy_53_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_infrastructure_factor = 0.1
+			tooltip = FCF_society_state_production_speed_infrastructure_factor_tt
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_local_supplies = 0.3
+			tooltip = FCF_society_local_supplies_tt
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -3
+			tooltip = economy_state_invest_civilian_cost_modifier_tt
+		}
+		set_temp_variable = { strategy_share_count = FRA.FCF_society_strategy_53_count }
+		if = {
+			limit = { check_variable = { strategy_share_count < 1 } }
+			set_temp_variable = { strategy_share_count = FRA.FCF_society_rural_count }
+		}
+		clamp_temp_variable = { var = strategy_share_count min = 1 max = 3 }
+		add_to_variable = {
+			economy_state_situation_modifier_industrial_capacity_factory = { value = 0.01 divide = strategy_share_count }
+			tooltip = FCF_society_industrial_capacity_factory_tt
+		}
+	}
+	### 工人文化宫
+	state_strategy_54_get = {
+		add_to_variable = {
+			economy_state_situation_modifier_economy_state_invest_civilian_cost_modifier = -2
+			tooltip = economy_state_invest_civilian_cost_modifier_tt
+		}
+		add_to_variable = {
+			economy_state_situation_modifier_state_production_speed_industrial_complex_factor = 0.03
+			tooltip = FCF_society_state_production_speed_industrial_complex_factor_tt
+		}
+		set_temp_variable = { strategy_share_count = FRA.FCF_society_strategy_54_count }
+		if = {
+			limit = { check_variable = { strategy_share_count < 1 } }
+			set_temp_variable = { strategy_share_count = FRA.FCF_society_city_count }
+		}
+		clamp_temp_variable = { var = strategy_share_count min = 1 }
+		add_to_variable = {
+			economy_state_situation_modifier_political_power_factor = { value = 0.01 divide = strategy_share_count }
+			tooltip = FCF_society_political_power_factor_tt
+		}
 	}
 ###地区政策发展/消耗误差抵消
 	#set_temp_variable = { target_state_strategy_id = 1 }
@@ -4034,10 +5023,22 @@
 		multiply_temp_variable = { investment_economy_factor = 0.005 }
 		add_to_temp_variable = { investment_economy_factor = 1 }
 		if = {
-			limit = { has_state_flag = FCF_politics_CGF_expand_investment_button }
+			limit = { has_state_flag = state_investment_free_cost }
 			multiply_temp_variable = { investment_economy_factor = 4 }
 		}
-		else = { multiply_temp_variable = { investment_economy_factor = economy_state_situation_modifier_civilian_factory_use } }
+		else = { 
+			if = {
+				limit = {
+					NOT = { state = 19 }
+					19 = {
+						has_state_flag = plan_of_ideal_city_Bordeaux
+						has_state_flag = plan_of_ideal_city_extra
+					}
+				}
+				multiply_temp_variable = { investment_economy_factor = { value = economy_state_situation_modifier_civilian_factory_use add = 1 } } 
+			}
+			else = { multiply_temp_variable = { investment_economy_factor = economy_state_situation_modifier_civilian_factory_use }  }
+		}
 		divide_temp_variable = { investment_economy_factor = 4 }
 		multiply_temp_variable = { calculated_investment_speed = investment_economy_factor }
 
@@ -4060,8 +5061,8 @@
 			limit = { NOT = { check_variable = { state_invest_building_progress < 100 } } }
 			set_variable = { additional_civilian_factories_for_investment = 0 }
 			if = {
-				limit = { has_state_flag = FCF_politics_CGF_expand_investment_button }
-				clr_state_flag = FCF_politics_CGF_expand_investment_button
+				limit = { has_state_flag = state_investment_free_cost }
+				clr_state_flag = state_investment_free_cost
 			}
 			if = {
 				limit = { has_state_flag = state_invest_civilian }
@@ -4090,24 +5091,32 @@
 				set_temp_variable = { state_dockyard_change = 1 }
 				FCF_economy_state_situation_change = yes
 			}
+
+			if = {
+				limit = {
+					has_state_flag = plan_of_ideal_city_Paris
+					has_state_flag = plan_of_ideal_city_extra
+				}
+				FRA = { add_to_variable = { state_investment_free_cost_times = 1 } }
+			}
 		}
 	}
 	### 作用域：地块；主要作用：向当前地块授予一次免费的民用工厂投资。
 	economy_state_investment_grant_civilian_factory = {
 		set_state_flag = state_invest_civilian
-		set_state_flag = FCF_politics_CGF_expand_investment_button
+		set_state_flag = state_investment_free_cost
 		custom_effect_tooltip = economy_state_investment_grant_civilian_factory
 	}
 	### 作用域：地块；主要作用：向当前地块授予一次免费的军用工厂投资。
 	economy_state_investment_grant_arms_factory = {
 		set_state_flag = state_invest_arms
-		set_state_flag = FCF_politics_CGF_expand_investment_button
+		set_state_flag = state_investment_free_cost
 		custom_effect_tooltip = economy_state_investment_grant_arms_factory
 	}
 	### 作用域：地块；主要作用：向当前地块授予一次免费的船坞投资。
 	economy_state_investment_grant_dockyard = {
 		set_state_flag = state_invest_dockyard
-		set_state_flag = FCF_politics_CGF_expand_investment_button
+		set_state_flag = state_investment_free_cost
 		custom_effect_tooltip = economy_state_investment_grant_dockyard
 	}
 ###被忽视的乡村修正改动
@@ -4127,7 +5136,7 @@
 					tooltip = state_resources_factor_tooltip
 				}
 				add_to_variable = {
-					economy_state_situation_modifier_production_speed_buildings_factor = 0.03
+					economy_state_situation_modifier_state_production_speed_buildings_factor = 0.03
 					tooltip = state_production_speed_buildings_factor_tooltip
 				}
 				add_to_variable = {
@@ -4179,7 +5188,7 @@
 					tooltip = state_resources_factor_tooltip
 				}
 				add_to_variable = {
-					economy_state_situation_modifier_production_speed_buildings_factor = -0.03
+					economy_state_situation_modifier_state_production_speed_buildings_factor = -0.03
 					tooltip = state_production_speed_buildings_factor_tooltip
 				}
 				add_to_variable = {
@@ -4201,542 +5210,3 @@
 			}
 		}
 	}
-#################
-### 总工会问题###
-#################
-	### 作用域：国家；主要作用：依据反 CGT 记录阶段更新对应民族精神。
-	economy_anti_CGT_record_idea_update = {
-		if = {
-			limit = { has_idea = FCF_economy_CGT_reform_protest_pending }
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_reform_protest_pending
-				add_idea = FCF_economy_CGT_reform_protest
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_economy_CGT_reform_protest }
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_reform_protest
-				add_idea = FCF_economy_CGT_reform_protest_calm
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_economy_CGT_reform_protest_calm }
-			remove_ideas = FCF_economy_CGT_reform_protest_calm
-		}
-	}
-###总工会改革成果
-	economy_CGT_reform_results_effect_tooltip = {
-		custom_effect = CGT_reform_results_effect_tooltip
-		if = {
-			limit = {
-				NOT = { check_variable = { CGT_moderate_members < CGT_radical_members } }
-				NOT = { check_variable = { CGT_bureaucracy_points < CGT_radicalness_points } }
-			}
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_bureaucracy
-			}
-
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 2 }
-			set_temp_variable = { seat_change_CGT = 14 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_workers_change = -2.5 }
-			set_temp_variable = { pop_peasants_change = 0 }
-			set_temp_variable = { pop_merchants_change = 0.5 }
-			set_temp_variable = { pop_scholars_change = 0 }
-			set_temp_variable = { pop_bureaucrats_change = 2 }
-			set_temp_variable = { pop_army_change = 0 }
-			society_pop_influence_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { pop_satisfaction_workers_change = -2 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 2 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = 4 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 3 }
-			set_temp_variable = { economy_industry_process_change = 3 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 0 }
-			set_temp_variable = { economy_society_integration_change = 3 }
-			set_temp_variable = { economy_society_innovation_change = 0 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -2 }
-			set_temp_variable = { economy_reform_structure_change = 1 }
-			set_temp_variable = { economy_reform_management_change = 1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-
-		if = {
-			limit = {
-				NOT = { check_variable = { CGT_moderate_members < CGT_radical_members } }
-				check_variable = { CGT_bureaucracy_points < CGT_radicalness_points } 
-			}
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_people
-			}
-
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 7 }
-			set_temp_variable = { seat_change_CGT = 9 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_satisfaction_workers_change = 1 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 1 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = 2 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 2 }
-			set_temp_variable = { economy_industry_process_change = 2 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 1 }
-			set_temp_variable = { economy_society_integration_change = 2 }
-			set_temp_variable = { economy_society_innovation_change = 2 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -1 }
-			set_temp_variable = { economy_reform_structure_change = 1 }
-			set_temp_variable = { economy_reform_management_change = -1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-
-		if = {
-			limit = {
-				check_variable = { CGT_moderate_members < CGT_radical_members } 
-				NOT = { check_variable = { CGT_bureaucracy_points < CGT_radicalness_points } }
-			}
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_professional
-			}
-		
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 9 }
-			set_temp_variable = { seat_change_CGT = 7 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_workers_change = 1.5 }
-			set_temp_variable = { pop_peasants_change = 0 }
-			set_temp_variable = { pop_merchants_change = 0.5 }
-			set_temp_variable = { pop_scholars_change = 0 }
-			set_temp_variable = { pop_bureaucrats_change = -2 }
-			set_temp_variable = { pop_army_change = 0 }
-			society_pop_influence_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { pop_satisfaction_workers_change = 2 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 1 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 3 }
-			set_temp_variable = { economy_industry_process_change = 1 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 1 }
-			set_temp_variable = { economy_society_integration_change = 2 }
-			set_temp_variable = { economy_society_innovation_change = 2 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -2 }
-			set_temp_variable = { economy_reform_structure_change = -1 }
-			set_temp_variable = { economy_reform_management_change = 1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-
-		if = {
-			limit = {
-				check_variable = { CGT_moderate_members < CGT_radical_members } 
-				check_variable = { CGT_bureaucracy_points < CGT_radicalness_points } 
-			}
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_workers
-			}
-
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 14 }
-			set_temp_variable = { seat_change_CGT = 2 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_workers_change = 3 }
-			set_temp_variable = { pop_peasants_change = 0 }
-			set_temp_variable = { pop_merchants_change = -1 }
-			set_temp_variable = { pop_scholars_change = 0 }
-			set_temp_variable = { pop_bureaucrats_change = -2 }
-			set_temp_variable = { pop_army_change = 0 }
-			society_pop_influence_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { pop_satisfaction_workers_change = 4 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = -1 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 4 }
-			set_temp_variable = { economy_industry_process_change = 1 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 0 }
-			set_temp_variable = { economy_society_integration_change = 1 }
-			set_temp_variable = { economy_society_innovation_change = 3 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -2 }
-			set_temp_variable = { economy_reform_structure_change = -1 }
-			set_temp_variable = { economy_reform_management_change = -1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-	}
-	economy_CGT_reform_results_effect = {
-		#温和派+专业化
-		if = { 
-			limit = { has_country_flag = CGT_stage_reform_results_bureaucracy }
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_bureaucracy
-			}
-
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 2 }
-			set_temp_variable = { seat_change_CGT = 14 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_workers_change = -2.5 }
-			set_temp_variable = { pop_peasants_change = 0 }
-			set_temp_variable = { pop_merchants_change = 0.5 }
-			set_temp_variable = { pop_scholars_change = 0 }
-			set_temp_variable = { pop_bureaucrats_change = 2 }
-			set_temp_variable = { pop_army_change = 0 }
-			society_pop_influence_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { pop_satisfaction_workers_change = -2 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 2 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = 4 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 3 }
-			set_temp_variable = { economy_industry_process_change = 3 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 0 }
-			set_temp_variable = { economy_society_integration_change = 3 }
-			set_temp_variable = { economy_society_innovation_change = 0 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -2 }
-			set_temp_variable = { economy_reform_structure_change = 1 }
-			set_temp_variable = { economy_reform_management_change = 1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-
-		#温和派+激进化
-		if = { 
-			limit = { has_country_flag = CGT_stage_reform_results_people }
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_people
-			}
-
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 7 }
-			set_temp_variable = { seat_change_CGT = 9 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_satisfaction_workers_change = 1 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 1 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = 2 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 2 }
-			set_temp_variable = { economy_industry_process_change = 2 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 1 }
-			set_temp_variable = { economy_society_integration_change = 2 }
-			set_temp_variable = { economy_society_innovation_change = 2 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -1 }
-			set_temp_variable = { economy_reform_structure_change = 1 }
-			set_temp_variable = { economy_reform_management_change = -1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-
-		#激进派+专业化
-		if = { 
-			limit = { has_country_flag = CGT_stage_reform_results_professional }
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_professional
-			}
-		
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 9 }
-			set_temp_variable = { seat_change_CGT = 7 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_workers_change = 1.5 }
-			set_temp_variable = { pop_peasants_change = 0 }
-			set_temp_variable = { pop_merchants_change = 0.5 }
-			set_temp_variable = { pop_scholars_change = 0 }
-			set_temp_variable = { pop_bureaucrats_change = -2 }
-			set_temp_variable = { pop_army_change = 0 }
-			society_pop_influence_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { pop_satisfaction_workers_change = 2 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 1 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 3 }
-			set_temp_variable = { economy_industry_process_change = 1 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 1 }
-			set_temp_variable = { economy_society_integration_change = 2 }
-			set_temp_variable = { economy_society_innovation_change = 2 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -2 }
-			set_temp_variable = { economy_reform_structure_change = -1 }
-			set_temp_variable = { economy_reform_management_change = 1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-
-		#激进派+激进化
-		if = { 
-			limit = { has_country_flag = CGT_stage_reform_results_workers }
-			swap_ideas = {
-				remove_idea = FCF_economy_CGT_special_status
-				add_idea = FCF_economy_CGT_special_status_workers
-			}
-
-			custom_effect_tooltip = effect_politics
-			set_temp_variable = { seat_change_CNS = -2 }
-			set_temp_variable = { seat_change_PSF = -2 }
-			set_temp_variable = { seat_change_POU = 14 }
-			set_temp_variable = { seat_change_CGT = 2 }
-			set_temp_variable = { seat_change_PCOP = -2 }
-			set_temp_variable = { seat_change_UA = -2 }
-			set_temp_variable = { seat_change_URSRS = -2 }
-			set_temp_variable = { seat_change_LND = -2 }
-			set_temp_variable = { seat_change_PAPF = -2 }
-			set_temp_variable = { seat_change_ETC = -2 }
-			politics_CGF_seat_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_workers_change = 3 }
-			set_temp_variable = { pop_peasants_change = 0 }
-			set_temp_variable = { pop_merchants_change = -1 }
-			set_temp_variable = { pop_scholars_change = 0 }
-			set_temp_variable = { pop_bureaucrats_change = -2 }
-			set_temp_variable = { pop_army_change = 0 }
-			society_pop_influence_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { pop_satisfaction_workers_change = 4 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = -1 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_values_change = 0 }
-			set_temp_variable = { economy_industry_basic_change = 4 }
-			set_temp_variable = { economy_industry_process_change = 1 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 0 }
-			set_temp_variable = { economy_society_integration_change = 1 }
-			set_temp_variable = { economy_society_innovation_change = 3 }
-			economy_indicators_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			set_temp_variable = { economy_reform_dominance_change = -2 }
-			set_temp_variable = { economy_reform_structure_change = -1 }
-			set_temp_variable = { economy_reform_management_change = -1 }
-			set_temp_variable = { economy_reform_production_change = 0 }
-			set_temp_variable = { economy_reform_exchange_change = 0 }
-			set_temp_variable = { economy_reform_consumption_change = 0 }
-			set_temp_variable = { economy_reform_development_change = 0 }
-			economy_reform_tendency_change = yes
-		}
-	}
-###

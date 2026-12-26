@@ -132,11 +132,11 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 23 } }
-		localization_key = FCF_society_bill_antitrust
+		localization_key = FCF_society_bill_labor_appeals
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 24 } }
-		localization_key = FCF_society_bill_federal_syndicats
+		localization_key = FCF_society_bill_public_mandates
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 25 } }
@@ -144,7 +144,7 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 26 } }
-		localization_key = FCF_society_bill_syndicats_unification
+		localization_key = FCF_society_bill_socialist_martin
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 27 } }
@@ -161,6 +161,10 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { current_bill_id = 30 } }
 		localization_key = FCF_society_bill_federal_police
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 31 } }
+		localization_key = FCF_society_bill_labor_cooperation
 	}
 }
 
@@ -266,11 +270,11 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 23 } }
-		localization_key = idea_desc|FCF_society_bill_antitrust
+		localization_key = idea_desc|FCF_society_bill_labor_appeals
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 24 } }
-		localization_key = idea_desc|FCF_society_bill_federal_syndicats
+		localization_key = idea_desc|FCF_society_bill_public_mandates
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 25 } }
@@ -278,7 +282,7 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 26 } }
-		localization_key = idea_desc|FCF_society_bill_syndicats_unification
+		localization_key = idea_desc|FCF_society_bill_socialist_martin
 	}
 	text = {
 		trigger = {
@@ -305,6 +309,10 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { current_bill_id = 30 } }
 		localization_key = idea_desc|FCF_society_bill_federal_police
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 31 } }
+		localization_key = idea_desc|FCF_society_bill_labor_cooperation
 	}
 }
 
@@ -400,11 +408,11 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 23 } }
-		localization_key = FCF_society_bill_antitrust_desc
+		localization_key = FCF_society_bill_labor_appeals_desc
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 24 } }
-		localization_key = FCF_society_bill_federal_syndicats_desc
+		localization_key = FCF_society_bill_public_mandates_desc
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 25 } }
@@ -412,7 +420,7 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 26 } }
-		localization_key = FCF_society_bill_syndicats_unification_desc
+		localization_key = FCF_society_bill_socialist_martin_desc
 	}
 	text = {
 		trigger = { check_variable = { current_bill_id = 27 } }
@@ -429,6 +437,10 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { current_bill_id = 30 } }
 		localization_key = FCF_society_bill_federal_police_desc
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 31 } }
+		localization_key = FCF_society_bill_labor_cooperation_desc
 	}
 }
 
@@ -467,20 +479,21 @@ defined_text = {
 defined_text = {
 	name = landscape_PCOP_UA_aganist_CGT_response
 	text = {
-		trigger = { check_variable = { CGT_confidence > 7 } }
+		trigger = { check_variable = { CGT_intimidation > 4 } }
 		localization_key = landscape_PCOP_UA_aganist_CGT_response_more_than_7
 	}
 	text = {
-		trigger = { check_variable = { CGT_confidence > 3 } }
+		trigger = { check_variable = { CGT_intimidation > 2 } }
 		localization_key = landscape_PCOP_UA_aganist_CGT_response_more_than_3
 	}
 	text = {
-		trigger = { check_variable = { CGT_confidence > 0 } }
+		trigger = { check_variable = { CGT_intimidation > 0 } }
 		localization_key = landscape_PCOP_UA_aganist_CGT_response_more_than_0
 	}
 	text = { localization_key = landscape_PCOP_UA_aganist_CGT_response_equals_or_less_than_0 }
 }
 
+# PSF — 阶段一。尚未结算的项目使用末项默认文本。
 defined_text = {
 	name = landscape_PSF_CGT_issue
 	text = {
@@ -488,52 +501,214 @@ defined_text = {
 		localization_key = landscape_PSF_CGT_issue_control
 	}
 	text = {
+		trigger = { has_country_flag = landscape_PSF_CGT_issue_failure }
+		localization_key = landscape_PSF_issue_failure
+	}
+	text = {
+		trigger = { OR = { has_country_flag = landscape_PSF_CGT_issue_split AND = { has_country_flag = landscape_PSF_CGT_issue_reform has_country_flag = CGT_stage_reform_results_split } } }
+		localization_key = landscape_PSF_CGT_issue_split
+	}
+	text = {
 		trigger = { has_country_flag = landscape_PSF_CGT_issue_reform }
 		localization_key = landscape_PSF_CGT_issue_reform
 	}
 	text = {
-		trigger = { has_country_flag = landscape_PSF_CGT_issue_failure }
-		localization_key = landscape_PSF_CGT_issue_failure
+		trigger = { has_completed_focus = FCF_change_the_CGT_from_outside has_completed_focus = FCF_establish_national_labour_coordination }
+		localization_key = landscape_PSF_CGT_issue_charter
 	}
-	text = { localization_key = landscape_PSF_CGT_issue_unprocessed }
+	text = { localization_key = landscape_PSF_issue_unprocessed }
 }
+
+defined_text = {
+	name = landscape_PSF_coop_issue
+	text = {
+		trigger = { has_country_flag = landscape_PSF_coop_issue_failure }
+		localization_key = landscape_PSF_issue_failure
+	}
+	text = { localization_key = landscape_PSF_issue_unprocessed }
+}
+
+defined_text = {
+	name = landscape_PSF_economic_reform
+	text = {
+		trigger = { has_country_flag = landscape_PSF_economic_reform_marquet }
+		localization_key = landscape_PSF_reform_marquet
+	}
+	text = {
+		trigger = { has_country_flag = landscape_PSF_economic_reform_ramadier }
+		localization_key = landscape_PSF_reform_ramadier
+	}
+	text = { localization_key = landscape_PSF_reform_unprocessed }
+}
+
 defined_text = {
 	name = landscape_PSF_admin_reform
 	text = {
-		trigger = { has_country_flag = landscape_PSF_admin_reform_chairman }
-		localization_key = landscape_PSF_admin_reform_chairman
+		trigger = { has_country_flag = landscape_PSF_admin_reform_marquet }
+		localization_key = landscape_PSF_reform_marquet
 	}
 	text = {
-		trigger = { has_country_flag = landscape_PSF_admin_reform_limited }
-		localization_key = landscape_PSF_admin_reform_limited
+		trigger = { has_country_flag = landscape_PSF_admin_reform_ramadier }
+		localization_key = landscape_PSF_reform_ramadier
 	}
-	text = {
-		trigger = { has_country_flag = landscape_PSF_admin_reform_failure }
-		localization_key = landscape_PSF_admin_reform_failure
-	}
-	text = { localization_key = landscape_PSF_admin_reform_unprocessed }
+	text = { localization_key = landscape_PSF_reform_unprocessed }
 }
+
 defined_text = {
-	name = landscape_PSF_economic_order
+	name = landscape_PSF_renaudel
 	text = {
-		trigger = { has_country_flag = landscape_PSF_economic_order_good }
-		localization_key = landscape_PSF_economic_order_good
+		trigger = { has_country_flag = landscape_PSF_renaudel_pantheon }
+		localization_key = landscape_PSF_renaudel_pantheon
 	}
 	text = {
-		trigger = { has_country_flag = landscape_PSF_economic_order_orders }
-		localization_key = landscape_PSF_economic_order_orders
+		trigger = { has_country_flag = landscape_PSF_renaudel_dead }
+		localization_key = landscape_PSF_renaudel_dead
 	}
 	text = {
-		trigger = { has_country_flag = landscape_PSF_economic_order_syndicats }
-		localization_key = landscape_PSF_economic_order_syndicats
+		trigger = { has_country_flag = landscape_PSF_renaudel_ill }
+		localization_key = landscape_PSF_renaudel_ill
+	}
+	text = { localization_key = landscape_PSF_renaudel_leading }
+}
+
+defined_text = {
+	name = landscape_PSF_deat
+	text = {
+		trigger = { has_country_flag = landscape_PSF_deat_leader }
+		localization_key = landscape_PSF_deat_leader
 	}
 	text = {
-		trigger = { has_country_flag = landscape_PSF_economic_order_gardes }
-		localization_key = landscape_PSF_economic_order_gardes
+		trigger = { has_country_flag = landscape_PSF_deat_marquet }
+		localization_key = landscape_PSF_deat_marquet
 	}
 	text = {
-		trigger = { has_country_flag = landscape_PSF_economic_order_chaos }
-		localization_key = landscape_PSF_economic_order_chaos
+		trigger = { has_country_flag = landscape_PSF_deat_ramadier }
+		localization_key = landscape_PSF_deat_ramadier
 	}
-	text = { localization_key = landscape_PSF_economic_order_unprocessed }
+	text = { localization_key = landscape_PSF_deat_unity }
+}
+
+defined_text = {
+	name = landscape_PSF_marquet
+	text = {
+		trigger = { check_variable = { current_PCSP = 4 } }
+		localization_key = landscape_PSF_marquet_pcsp
+	}
+	text = { localization_key = landscape_PSF_marquet_default }
+}
+
+defined_text = {
+	name = landscape_PSF_ramadier
+	text = {
+		trigger = { check_variable = { current_PCSP = 9 } }
+		localization_key = landscape_PSF_ramadier_pcsp
+	}
+	text = { localization_key = landscape_PSF_ramadier_default }
+}
+
+defined_text = {
+	name = landscape_PSF_PPF
+	text = {
+		trigger = { has_country_flag = landscape_PSF_PPF_plot }
+		localization_key = landscape_PSF_PPF_plot
+	}
+	text = { localization_key = landscape_PSF_support_marquet }
+}
+
+defined_text = {
+	name = landscape_PSF_PAPF
+	text = {
+		trigger = { has_country_flag = landscape_PSF_PAPF_absent }
+		localization_key = landscape_PSF_no_cooperation
+	}
+	text = { localization_key = landscape_PSF_support_marquet }
+}
+
+defined_text = {
+	name = landscape_PSF_PRS
+	text = {
+		trigger = { has_country_flag = PSF_cooperate_with_PRS }
+		localization_key = landscape_PSF_support_ramadier
+	}
+	text = { localization_key = landscape_PSF_no_cooperation }
+}
+
+defined_text = {
+	name = landscape_PSF_LND
+	text = {
+		trigger = { has_country_flag = PSF_cooperate_with_LND }
+		localization_key = landscape_PSF_support_marquet
+	}
+	text = { localization_key = landscape_PSF_no_cooperation }
+}
+
+defined_text = {
+	name = landscape_PSF_CGT
+	text = {
+		trigger = { has_country_flag = landscape_PSF_CGT_marquet }
+		localization_key = landscape_PSF_support_marquet
+	}
+	text = {
+		trigger = { has_country_flag = landscape_PSF_CGT_ramadier }
+		localization_key = landscape_PSF_support_ramadier
+	}
+	text = { localization_key = landscape_PSF_CGT_pending }
+}
+
+defined_text = {
+	name = landscape_PSF_doriot
+	text = {
+		trigger = { has_country_flag = landscape_PSF_doriot_tired }
+		localization_key = landscape_PSF_doriot_tired
+	}
+	text = { localization_key = landscape_PSF_doriot_marquet }
+}
+
+defined_text = {
+	name = landscape_PSF_gardes
+	text = {
+		trigger = { has_country_flag = landscape_PSF_gardes_independent }
+		localization_key = landscape_PSF_gardes_independent
+	}
+	text = {
+		trigger = { has_country_flag = landscape_PSF_gardes_loyal }
+		localization_key = landscape_PSF_gardes_loyal
+	}
+	text = { localization_key = landscape_PSF_gardes_working }
+}
+
+### 合作社问题
+defined_text = {
+	name = FCF_coop_mission_name
+	text = { trigger = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers has_completed_focus = FCF_delayed_impact_of_black_monday } localization_key = FCF_coop_mission_name_revealed }
+	text = { trigger = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers } localization_key = FCF_coop_mission_name_investigation }
+	text = { trigger = { has_completed_focus = FCF_delayed_impact_of_black_monday } localization_key = FCF_coop_mission_name_impact }
+	text = { localization_key = FCF_coop_mission_name_early }
+}
+
+defined_text = {
+	name = FCF_coop_mission_desc
+	text = { trigger = { has_country_flag = coop_crisis_initialized } localization_key = FCF_coop_mission_desc_active }
+	text = { trigger = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers has_completed_focus = FCF_delayed_impact_of_black_monday } localization_key = FCF_coop_mission_desc_revealed }
+	text = { trigger = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers } localization_key = FCF_coop_mission_desc_investigation }
+	text = { trigger = { has_completed_focus = FCF_delayed_impact_of_black_monday } localization_key = FCF_coop_mission_desc_impact }
+	text = { localization_key = FCF_coop_mission_desc_early }
+}
+
+defined_text = {
+	name = FCF_coop_production_status
+	text = { trigger = { has_country_flag = coop_production_busy } localization_key = FCF_coop_busy }
+	text = { localization_key = FCF_coop_idle }
+}
+
+defined_text = {
+	name = FCF_coop_consumption_status
+	text = { trigger = { has_country_flag = coop_consumption_busy } localization_key = FCF_coop_busy }
+	text = { localization_key = FCF_coop_idle }
+}
+
+defined_text = {
+	name = FCF_coop_finance_status
+	text = { trigger = { has_country_flag = coop_finance_busy } localization_key = FCF_coop_busy }
+	text = { localization_key = FCF_coop_idle }
 }
