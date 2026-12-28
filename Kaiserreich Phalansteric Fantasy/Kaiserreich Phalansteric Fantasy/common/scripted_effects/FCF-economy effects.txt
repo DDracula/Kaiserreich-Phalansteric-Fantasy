@@ -2263,7 +2263,39 @@
 		set_variable = { sci_resources_platinum = 0 }
 		set_variable = { sci_resources_potassium_salt = 0 }
 
+		# 在现有的各国资源统计中重算有效协议，避免重复刷新或协议终止后继续收费。
+		set_variable = { sci_trade_agreement_economy = 0 }
+		set_variable = { sci_trade_agreement_tariff = 0 }
 		every_country = {
+			if = {
+				limit = {
+					has_idea = FCF_international_trade_agreement_economy
+					NOT = { has_country_flag = FCF_trade_agreement_negotiate_economy }
+					OR = {
+						has_country_flag = FCF_trade_agreement_negotiate_tariff
+						has_country_flag = FCF_trade_agreement_negotiate_workers
+					}
+				}
+				FCF_update_legacy_trade_idea = yes
+			}
+
+			if = {
+				limit = { has_idea = FCF_international_trade_agreement_economy }
+				add_to_variable = { FRA.sci_trade_agreement_economy = 1 }
+			}
+			else_if = {
+				limit = { has_idea = FCF_international_trade_agreement_tariff }
+				add_to_variable = { FRA.sci_trade_agreement_tariff = 1 }
+			}
+			else_if = {
+				# 清理旧档残留的待遇标记。保留可能仍在进行的谈判。
+				limit = {
+					has_country_flag = FCF_receive_trade_agreement
+					NOT = { has_idea = FCF_international_trade_agreement_workers }
+				}
+				clr_country_flag = FCF_receive_trade_agreement
+			}
+
 			if = {
 				limit = {
 					OR = {
@@ -2683,9 +2715,9 @@
 		}
 	###贸易协议
 		set_variable = { economy_supply_chain_modifier_1 = { value = sci_trade_agreement_economy multiply = -0.1 } }
-		set_variable = { economy_supply_chain_modifier_1 = { value = economy_supply_chain_modifier_12 multiply = -0.1 } }
-		set_variable = { economy_supply_chain_modifier_1 = { value = economy_supply_chain_modifier_13 multiply = -0.1 } }
-		set_variable = { economy_supply_chain_modifier_1 = { value = economy_supply_chain_modifier_14 multiply = -0.1 } }
+		set_variable = { economy_supply_chain_modifier_12 = { value = sci_trade_agreement_tariff multiply = -0.1 } }
+		set_variable = { economy_supply_chain_modifier_13 = { value = sci_trade_agreement_tariff multiply = -0.1 } }
+		set_variable = { economy_supply_chain_modifier_14 = { value = sci_trade_agreement_tariff multiply = -0.1 } }
 	###
 	}
 ##################
