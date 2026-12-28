@@ -1356,7 +1356,7 @@ add_namespace = fcf_diplomacy_events
 				}
 				FROM = {
 					add_political_power = 50
-					add_ideas = FCF_international_trade_agreement_economy
+					add_ideas = FCF_international_trade_agreement_tariff
 				}
 			}
 
@@ -1383,7 +1383,7 @@ add_namespace = fcf_diplomacy_events
 					add_popularity = { ideology = totalist popularity = -0.025 }
 					add_popularity = { ideology = syndicalist popularity = -0.05 }
 					add_popularity = { ideology = radical_socialist popularity = -0.025	}
-					add_ideas = FCF_international_trade_agreement_economy
+					add_ideas = FCF_international_trade_agreement_workers
 				}
 			}
 			hidden_effect = {
@@ -1429,7 +1429,7 @@ add_namespace = fcf_diplomacy_events
 						tooltip = economy_power_factor_tt
 					}
 				}
-				FROM = {
+				ROOT = {
 					add_political_power = 50
 					add_ideas = FCF_international_trade_agreement_economy
 				}
@@ -1463,9 +1463,9 @@ add_namespace = fcf_diplomacy_events
 						tooltip = society_pop_merchants_satisfaction_monthly_change_tooltip
 					}
 				}
-				FROM = {
+				ROOT = {
 					add_political_power = 50
-					add_ideas = FCF_international_trade_agreement_economy
+					add_ideas = FCF_international_trade_agreement_tariff
 				}
 			}
 			ai_chance = { base = 10 }
@@ -1480,13 +1480,13 @@ add_namespace = fcf_diplomacy_events
 					add_political_power = -20
 					custom_effect_tooltip = ease_supply_chain_issues
 				}
-				FROM = {
+				ROOT = {
 					add_political_power = 20
 					add_stability = 0.025
 					add_popularity = { ideology = totalist popularity = -0.025 }
 					add_popularity = { ideology = syndicalist popularity = -0.05 }
 					add_popularity = { ideology = radical_socialist popularity = -0.025	}
-					add_ideas = FCF_international_trade_agreement_economy
+					add_ideas = FCF_international_trade_agreement_workers
 				}
 			}
 			ai_chance = { base = 10 }
@@ -1565,7 +1565,7 @@ add_namespace = fcf_diplomacy_events
 					}
 					FROM = {
 						add_political_power = 50
-						add_ideas = FCF_international_trade_agreement_economy
+						add_ideas = FCF_international_trade_agreement_tariff
 					}
 				}
 			}
@@ -1582,14 +1582,13 @@ add_namespace = fcf_diplomacy_events
 						add_popularity = { ideology = totalist popularity = -0.025 }
 						add_popularity = { ideology = syndicalist popularity = -0.05 }
 						add_popularity = { ideology = radical_socialist popularity = -0.025	}
-						add_ideas = FCF_international_trade_agreement_economy
+						add_ideas = FCF_international_trade_agreement_workers
 					}
 				}
 			}
 
 			hidden_effect = {
 				FROM = {
-					set_country_flag = FCF_receive_trade_agreement
 					country_event = fcf_diplomacy_events.10
 				}
 			}
@@ -1631,15 +1630,14 @@ add_namespace = fcf_diplomacy_events
 						localization_key = tooltip_modify_dynmod
 						DYNMOD = FCF_economy_supply_chain_modifier
 					}
-					add_to_variable = {
-						economy_supply_chain_modifier_1 = -0.1
-						tooltip = economy_power_factor_tt
+					effect_tooltip = {
+						add_to_variable = {
+							economy_supply_chain_modifier_1 = -0.1
+							tooltip = economy_power_factor_tt
+						}
 					}
 
-					hidden_effect = {
-						add_to_variable = { sci_trade_agreement_economy = 1 }
-						FROM = { country_event = fcf_diplomacy_events.6 }
-					}
+					hidden_effect = { FROM = { country_event = fcf_diplomacy_events.6 } }
 				}
 				else = {
 					add_political_power = 50
@@ -1662,27 +1660,26 @@ add_namespace = fcf_diplomacy_events
 						localization_key = tooltip_modify_dynmod
 						DYNMOD = FCF_economy_supply_chain_modifier
 					}
-					add_to_variable = {
-						economy_supply_chain_modifier_12 = -0.1
-						tooltip = society_pop_workers_satisfaction_monthly_change_tooltip
-					}
-					add_to_variable = {
-						economy_supply_chain_modifier_13 = -0.1
-						tooltip = society_pop_peasants_satisfaction_monthly_change_tooltip
-					}
-					add_to_variable = {
-						economy_supply_chain_modifier_14 = -0.1
-						tooltip = society_pop_merchants_satisfaction_monthly_change_tooltip
+					effect_tooltip = {
+						add_to_variable = {
+							economy_supply_chain_modifier_12 = -0.1
+							tooltip = society_pop_workers_satisfaction_monthly_change_tooltip
+						}
+						add_to_variable = {
+							economy_supply_chain_modifier_13 = -0.1
+							tooltip = society_pop_peasants_satisfaction_monthly_change_tooltip
+						}
+						add_to_variable = {
+							economy_supply_chain_modifier_14 = -0.1
+							tooltip = society_pop_merchants_satisfaction_monthly_change_tooltip
+						}
 					}
 
-					hidden_effect = {
-						add_to_variable = { sci_trade_agreement_tariff = 1 }
-						FROM = { country_event = fcf_diplomacy_events.6 }
-					}
+					hidden_effect = { FROM = { country_event = fcf_diplomacy_events.6 } }
 				}
 				else = {
 					add_political_power = 50
-					add_ideas = FCF_international_trade_agreement_economy
+					add_ideas = FCF_international_trade_agreement_tariff
 				}
 			}
 			else = {
@@ -1699,7 +1696,13 @@ add_namespace = fcf_diplomacy_events
 					add_popularity = { ideology = totalist popularity = -0.025 }
 					add_popularity = { ideology = syndicalist popularity = -0.05 }
 					add_popularity = { ideology = radical_socialist popularity = -0.025	}
-					add_ideas = FCF_international_trade_agreement_economy
+					add_ideas = FCF_international_trade_agreement_workers
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { tag = FRA } }
+					FRA = { FCF_economy_supply_chain_modifier_update = yes }
 				}
 			}
 			ai_chance = { base = 10 }
@@ -1756,7 +1759,7 @@ add_namespace = fcf_diplomacy_events
 							tooltip = economy_power_factor_tt
 						}
 					}
-					FROM = {
+					ROOT = {
 						add_political_power = 50
 						add_ideas = FCF_international_trade_agreement_economy
 					}
@@ -1787,9 +1790,9 @@ add_namespace = fcf_diplomacy_events
 							tooltip = society_pop_merchants_satisfaction_monthly_change_tooltip
 						}
 					}
-					FROM = {
+					ROOT = {
 						add_political_power = 50
-						add_ideas = FCF_international_trade_agreement_economy
+						add_ideas = FCF_international_trade_agreement_tariff
 					}
 				}
 			}
@@ -1800,19 +1803,18 @@ add_namespace = fcf_diplomacy_events
 						add_political_power = -20
 						custom_effect_tooltip = ease_supply_chain_issues
 					}
-					FROM = {
+					ROOT = {
 						add_political_power = 20
 						add_stability = 0.025
 						add_popularity = { ideology = totalist popularity = -0.025 }
 						add_popularity = { ideology = syndicalist popularity = -0.05 }
 						add_popularity = { ideology = radical_socialist popularity = -0.025	}
-						add_ideas = FCF_international_trade_agreement_economy
+						add_ideas = FCF_international_trade_agreement_workers
 					}
 				}
 			}
 
 			hidden_effect = {
-				set_country_flag = FCF_receive_trade_agreement
 				FRA = { country_event = fcf_diplomacy_events.6 }
 			}
 			ai_chance = { base = 10 }

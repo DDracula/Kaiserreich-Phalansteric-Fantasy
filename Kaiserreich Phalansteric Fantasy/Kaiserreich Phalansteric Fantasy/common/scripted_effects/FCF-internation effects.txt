@@ -4260,3 +4260,38 @@
 		}
 	}
 ###
+
+# 贸易伙伴失去协议时清理本国标记。事件 9 只负责通知双方。
+FCF_trade_agreement_removed = {
+	if = {
+		limit = { NOT = { has_country_flag = FCF_updating_legacy_trade_idea } }
+		clr_country_flag = FCF_receive_trade_agreement
+		clr_country_flag = FCF_trade_agreement_negotiate_economy
+		clr_country_flag = FCF_trade_agreement_negotiate_tariff
+		clr_country_flag = FCF_trade_agreement_negotiate_workers
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { country_event = fcf_diplomacy_events.9 }
+		}
+	}
+}
+
+# 旧存档的三类协议都发了经济精神。仅在原谈判条款仍可辨认时替换，不重复签约或发送解约通知。
+FCF_update_legacy_trade_idea = {
+	set_country_flag = FCF_updating_legacy_trade_idea
+	if = {
+		limit = { has_country_flag = FCF_trade_agreement_negotiate_tariff }
+		swap_ideas = {
+			remove_idea = FCF_international_trade_agreement_economy
+			add_idea = FCF_international_trade_agreement_tariff
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = FCF_trade_agreement_negotiate_workers }
+		swap_ideas = {
+			remove_idea = FCF_international_trade_agreement_economy
+			add_idea = FCF_international_trade_agreement_workers
+		}
+	}
+	clr_country_flag = FCF_updating_legacy_trade_idea
+}
