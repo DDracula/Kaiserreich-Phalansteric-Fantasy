@@ -7,7 +7,6 @@ on_actions = {
 			}
 			FRA = {
 			#设定
-				country_event = { id = fcf_economy_events.157 days = 318 random_days = 10 }
 				add_victory_points = { province = 9644 value = 1 }
 				add_victory_points = { province = 3594 value = 1 }
 				add_victory_points = { province = 11576 value = 1 }
@@ -1201,6 +1200,30 @@ on_actions = {
 	}
 	on_monthly_FRA = {
 		effect = {
+			# 四家企业的独立回访
+			if = {
+				limit = { date > 1937.12.31 has_country_flag = coop_crisis_resolved }
+				if = {
+					limit = { NOT = { has_country_flag = coop_revisited_292 } OR = { has_country_flag = coop_wood has_country_flag = coop_paid has_country_flag = coop_wood_due has_country_flag = coop_priority } }
+					set_country_flag = coop_revisited_292
+					country_event = fcf_economy_events.273
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = coop_revisited_293 } OR = { has_country_flag = coop_parts has_country_flag = coop_trial has_country_flag = coop_license has_country_flag = coop_patent has_country_flag = coop_test has_country_flag = coop_retire has_country_flag = coop_tech_archive } }
+					set_country_flag = coop_revisited_293
+					country_event = fcf_economy_events.274
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = coop_revisited_294 } OR = { has_country_flag = coop_rural has_country_flag = coop_stock has_country_flag = coop_batch has_country_flag = coop_shoe_order has_country_flag = coop_shoe_verified has_country_flag = coop_size_transfer } }
+					set_country_flag = coop_revisited_294
+					country_event = fcf_economy_events.275
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = coop_revisited_295 } OR = { has_country_flag = coop_glass_jobs has_country_flag = coop_shift has_country_flag = coop_machine has_country_flag = coop_halt has_country_flag = coop_glass_transfer } }
+					set_country_flag = coop_revisited_295
+					country_event = fcf_economy_events.276
+				}
+			}
 			# 年度体育活动
 			if = {
 				limit = {

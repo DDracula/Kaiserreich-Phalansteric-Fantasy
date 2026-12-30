@@ -166,6 +166,18 @@ defined_text = {
 		trigger = { check_variable = { current_bill_id = 31 } }
 		localization_key = FCF_society_bill_labor_cooperation
 	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 32 } }
+		localization_key = FCF_society_bill_coop_coordination
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 33 } }
+		localization_key = FCF_society_bill_coop_leadership
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 34 } }
+		localization_key = FCF_society_bill_coop_reconstruction
+	}
 }
 
 defined_text = {
@@ -314,6 +326,18 @@ defined_text = {
 		trigger = { check_variable = { current_bill_id = 31 } }
 		localization_key = idea_desc|FCF_society_bill_labor_cooperation
 	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 32 } }
+		localization_key = idea_desc|FCF_society_bill_coop_coordination
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 33 } }
+		localization_key = idea_desc|FCF_society_bill_coop_leadership
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 34 } }
+		localization_key = idea_desc|FCF_society_bill_coop_reconstruction
+	}
 }
 
 defined_text = {
@@ -442,6 +466,18 @@ defined_text = {
 		trigger = { check_variable = { current_bill_id = 31 } }
 		localization_key = FCF_society_bill_labor_cooperation_desc
 	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 32 } }
+		localization_key = FCF_society_bill_coop_coordination_desc
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 33 } }
+		localization_key = FCF_society_bill_coop_leadership_desc
+	}
+	text = {
+		trigger = { check_variable = { current_bill_id = 34 } }
+		localization_key = FCF_society_bill_coop_reconstruction_desc
+	}
 }
 
 ###
@@ -460,8 +496,8 @@ defined_text = {
 		localization_key = politics_landscape_PCOP_UA_aganist_CGT
 	}
 	text = {
-		trigger = { has_country_flag = landscape_PCOP_demoplanned_eocnomy }
-		localization_key = politics_landscape_PCOP_demoplanned_eocnomy
+		trigger = { has_country_flag = landscape_PCOP_demoplanned_economy }
+		localization_key = politics_landscape_PCOP_demoplanned_economy
 	}
 	text = {
 		trigger = { has_country_flag = landscape_PCOP_jaures_socialism }
@@ -688,11 +724,26 @@ defined_text = {
 
 defined_text = {
 	name = FCF_coop_mission_desc
-	text = { trigger = { has_country_flag = coop_crisis_initialized } localization_key = FCF_coop_mission_desc_active }
+	text = { trigger = { has_country_flag = coop_bank_crisis_triggered } localization_key = FCF_coop_mission_desc_bank }
 	text = { trigger = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers has_completed_focus = FCF_delayed_impact_of_black_monday } localization_key = FCF_coop_mission_desc_revealed }
 	text = { trigger = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers } localization_key = FCF_coop_mission_desc_investigation }
 	text = { trigger = { has_completed_focus = FCF_delayed_impact_of_black_monday } localization_key = FCF_coop_mission_desc_impact }
 	text = { localization_key = FCF_coop_mission_desc_early }
+}
+
+defined_text = {
+	name = FCF_coop_ledger_source
+	text = { trigger = { has_country_flag = coop_bank_crisis_triggered } localization_key = FCF_coop_ledger_federal }
+	text = { trigger = { has_country_flag = PSF_in_gov has_country_flag = PSF_cooperate_with_CGT has_country_flag = CGT_stage_reform_results_split } localization_key = FCF_coop_ledger_split }
+	text = { trigger = { has_country_flag = PSF_in_gov has_country_flag = PSF_cooperate_with_CGT has_country_flag = CGT_moderate_members_dominat } localization_key = FCF_coop_ledger_joint }
+	text = { trigger = { has_country_flag = PSF_in_gov } localization_key = FCF_coop_ledger_psf }
+	text = { localization_key = FCF_coop_ledger_internal }
+}
+
+defined_text = {
+	name = FCF_coop_bank_outlook
+	text = { trigger = { has_country_flag = coop_bank_crisis_triggered } localization_key = FCF_coop_bank_failed }
+	text = { localization_key = FCF_coop_bank_risk }
 }
 
 defined_text = {
@@ -711,4 +762,110 @@ defined_text = {
 	name = FCF_coop_finance_status
 	text = { trigger = { has_country_flag = coop_finance_busy } localization_key = FCF_coop_busy }
 	text = { localization_key = FCF_coop_idle }
+}
+
+# PSF：缺席的议长。党务分工和实际组阁分别决定两段正文。
+defined_text = {
+	name = PSF_renaudel_party_work
+	text = {
+		trigger = { has_country_flag = PSF_1936_deat_party_work }
+		localization_key = fcf_politics_events.68.desc_deat
+	}
+	text = { localization_key = fcf_politics_events.68.desc_shared }
+}
+
+defined_text = {
+	name = PSF_renaudel_alliance_dispute
+	text = {
+		trigger = { has_country_flag = LND_in_gov }
+		localization_key = fcf_politics_events.68.desc_lnd
+	}
+	text = {
+		trigger = { has_country_flag = PRS_in_gov }
+		localization_key = fcf_politics_events.68.desc_prs
+	}
+	text = { localization_key = fcf_politics_events.68.desc_other }
+}
+
+defined_text = {
+	name = FCF_coop_poisson_attitude
+	text = { trigger = { NOT = { FCF_coop_connected = yes } } localization_key = FCF_coop_poisson_attitude_0 }
+	text = { trigger = { check_variable = { FCF_coop_poisson > 2 } } localization_key = FCF_coop_poisson_attitude_1 }
+	text = { trigger = { check_variable = { FCF_coop_poisson > 0 } } localization_key = FCF_coop_poisson_attitude_2 }
+	text = { trigger = { check_variable = { FCF_coop_poisson = 0 } } localization_key = FCF_coop_poisson_attitude_3 }
+	text = { trigger = { check_variable = { FCF_coop_poisson > -3 } } localization_key = FCF_coop_poisson_attitude_4 }
+	text = { localization_key = FCF_coop_poisson_attitude_5 }
+}
+
+defined_text = {
+	name = FCF_coop_north_attitude
+	text = { trigger = { NOT = { FCF_coop_connected = yes } } localization_key = FCF_coop_north_attitude_0 }
+	text = { trigger = { check_variable = { FCF_coop_north > 2 } } localization_key = FCF_coop_north_attitude_1 }
+	text = { trigger = { check_variable = { FCF_coop_north > 0 } } localization_key = FCF_coop_north_attitude_2 }
+	text = { trigger = { check_variable = { FCF_coop_north = 0 } } localization_key = FCF_coop_north_attitude_3 }
+	text = { trigger = { check_variable = { FCF_coop_north > -3 } } localization_key = FCF_coop_north_attitude_4 }
+	text = { localization_key = FCF_coop_north_attitude_5 }
+}
+
+defined_text = {
+	name = FCF_coop_coordination_clause
+	text = {
+		trigger = {
+			OR = {
+				has_idea = FCF_coop_clause_3
+				AND = { NOT = { has_idea = FCF_society_bill_coop_coordination } has_country_flag = coop_compact }
+			}
+		}
+		localization_key = idea_desc|FCF_coop_clause_3
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_idea = FCF_coop_clause_4
+				AND = { NOT = { has_idea = FCF_society_bill_coop_coordination } has_country_flag = coop_mutual_ok }
+			}
+		}
+		localization_key = idea_desc|FCF_coop_clause_4
+	}
+	text = { localization_key = FCF_coop_empty }
+}
+
+defined_text = {
+	name = FCF_coop_leadership_clause
+	text = {
+		trigger = {
+			OR = {
+				has_idea = FCF_coop_clause_0
+				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } has_country_flag = coop_leaderP }
+			}
+		}
+		localization_key = idea_desc|FCF_coop_clause_0
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_idea = FCF_coop_clause_1
+				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } has_country_flag = coop_leaderC }
+			}
+		}
+		localization_key = idea_desc|FCF_coop_clause_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_idea = FCF_coop_clause_2
+				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } has_country_flag = coop_leaderF }
+			}
+		}
+		localization_key = idea_desc|FCF_coop_clause_2
+	}
+	text = { localization_key = FCF_coop_empty }
+}
+
+defined_text = {
+	name = FCF_coop_bank_monitor
+	text = { trigger = { has_country_flag = coop_bank_crisis_triggered } localization_key = FCF_coop_empty }
+	text = { trigger = { has_country_flag = coop_grace } localization_key = FCF_coop_monitor_grace }
+	text = { trigger = { has_country_flag = coop_bank_warned } localization_key = FCF_coop_monitor_last }
+	text = { localization_key = FCF_coop_empty }
 }

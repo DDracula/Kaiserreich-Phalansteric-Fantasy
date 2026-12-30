@@ -463,20 +463,26 @@
 	#society_pop_influence_change = yes
 	### 作用域：国家；主要作用：修改六类人口影响力及军队内部构成，并维持总量与边界约束。
 	society_pop_influence_change = {
+		# Use scalar targets so focus previews also sum each group exactly once.
 		set_temp_variable = { kpf_extra = -100 }
-		set_temp_variable = { kpf_pop^1 = { value = pop_workers add = pop_workers_change } }
-		set_temp_variable = { kpf_pop^2 = { value = pop_peasants add = pop_peasants_change } }
-		set_temp_variable = { kpf_pop^3 = { value = pop_merchants add = pop_merchants_change } }
-		set_temp_variable = { kpf_pop^4 = { value = pop_scholars add = pop_scholars_change } }
-		set_temp_variable = { kpf_pop^5 = { value = pop_bureaucrats add = pop_bureaucrats_change } }
-		set_temp_variable = { kpf_pop^6 = { value = pop_army add = pop_army_change } }
-		for_loop_effect = {
-			start = 1
-			end = 7
-			value = kpf_i
-			clamp_temp_variable = { var = kpf_pop^kpf_i min = 0 max = 100 }
-			add_to_temp_variable = { kpf_extra = kpf_pop^kpf_i }
-		}
+		set_temp_variable = { kpf_target_workers = { value = pop_workers add = pop_workers_change } }
+		set_temp_variable = { kpf_target_peasants = { value = pop_peasants add = pop_peasants_change } }
+		set_temp_variable = { kpf_target_merchants = { value = pop_merchants add = pop_merchants_change } }
+		set_temp_variable = { kpf_target_scholars = { value = pop_scholars add = pop_scholars_change } }
+		set_temp_variable = { kpf_target_bureaucrats = { value = pop_bureaucrats add = pop_bureaucrats_change } }
+		set_temp_variable = { kpf_target_army = { value = pop_army add = pop_army_change } }
+		clamp_temp_variable = { var = kpf_target_workers min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_workers }
+		clamp_temp_variable = { var = kpf_target_peasants min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_peasants }
+		clamp_temp_variable = { var = kpf_target_merchants min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_merchants }
+		clamp_temp_variable = { var = kpf_target_scholars min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_scholars }
+		clamp_temp_variable = { var = kpf_target_bureaucrats min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_bureaucrats }
+		clamp_temp_variable = { var = kpf_target_army min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_army }
 
 		# 按 0.1 平摊，已到下限的集团不再扣减。余差由最大集团承担。
 		set_temp_variable = { kpf_steps = 7 }
@@ -484,14 +490,29 @@
 			limit = { check_variable = { kpf_steps > 0 } NOT = { check_variable = { kpf_extra = 0 } } }
 			subtract_from_temp_variable = { kpf_steps = 1 }
 			set_temp_variable = { kpf_count = 0 }
-			for_loop_effect = {
-				start = 1
-				end = 7
-				value = kpf_i
-				if = {
-					limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_pop^kpf_i > 0 } } }
-					add_to_temp_variable = { kpf_count = 1 }
-				}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_workers > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
+			}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_peasants > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
+			}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_merchants > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
+			}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_scholars > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
+			}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_bureaucrats > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
+			}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_army > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
 			}
 
 			set_temp_variable = { kpf_sign = 1 }
@@ -507,15 +528,30 @@
 				set_temp_variable = { kpf_steps = 0 }
 			}
 			else = {
-				for_loop_effect = {
-					start = 1
-					end = 7
-					value = kpf_i
-					set_temp_variable = { kpf_take = kpf_share }
-					clamp_temp_variable = { var = kpf_take max = kpf_pop^kpf_i }
-					subtract_from_temp_variable = { kpf_pop^kpf_i = kpf_take }
-					subtract_from_temp_variable = { kpf_extra = kpf_take }
-				}
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_workers }
+				subtract_from_temp_variable = { kpf_target_workers = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_peasants }
+				subtract_from_temp_variable = { kpf_target_peasants = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_merchants }
+				subtract_from_temp_variable = { kpf_target_merchants = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_scholars }
+				subtract_from_temp_variable = { kpf_target_scholars = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_bureaucrats }
+				subtract_from_temp_variable = { kpf_target_bureaucrats = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_army }
+				subtract_from_temp_variable = { kpf_target_army = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
 
 			}
 		}
@@ -523,44 +559,112 @@
 		while_loop_effect = {
 			limit = { check_variable = { kpf_extra > 0 } check_variable = { kpf_steps > 0 } }
 			subtract_from_temp_variable = { kpf_steps = 1 }
-			set_temp_variable = { kpf_best = 1 }
-			for_loop_effect = {
-				start = 1
-				end = 7
-				value = kpf_i
-				if = {
-					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
-					set_temp_variable = { kpf_best = kpf_i }
-				}
+			set_temp_variable = { kpf_best = kpf_target_workers }
+			if = {
+				limit = { check_variable = { kpf_target_peasants > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_peasants }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_merchants > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_merchants }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_scholars > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_scholars }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_bureaucrats > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_bureaucrats }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_army > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_army }
 			}
 
-			set_temp_variable = { kpf_take = kpf_pop^kpf_best }
+			set_temp_variable = { kpf_take = kpf_best }
 			clamp_temp_variable = { var = kpf_take max = kpf_extra }
-			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_take }
+			if = {
+				limit = { check_variable = { kpf_target_workers = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_workers = kpf_take }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_peasants = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_peasants = kpf_take }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_merchants = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_merchants = kpf_take }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_scholars = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_scholars = kpf_take }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_bureaucrats = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_bureaucrats = kpf_take }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_army = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army = kpf_take }
+			}
 			subtract_from_temp_variable = { kpf_extra = kpf_take }
 		}
 		if = {
 			limit = { check_variable = { kpf_extra < 0 } }
-			set_temp_variable = { kpf_best = 1 }
-			for_loop_effect = {
-				start = 1
-				end = 7
-				value = kpf_i
-				if = {
-					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
-					set_temp_variable = { kpf_best = kpf_i }
-				}
+			set_temp_variable = { kpf_best = kpf_target_workers }
+			if = {
+				limit = { check_variable = { kpf_target_peasants > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_peasants }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_merchants > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_merchants }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_scholars > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_scholars }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_bureaucrats > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_bureaucrats }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_army > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_army }
 			}
 
-			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_extra }
+			if = {
+				limit = { check_variable = { kpf_target_workers = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_workers = kpf_extra }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_peasants = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_peasants = kpf_extra }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_merchants = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_merchants = kpf_extra }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_scholars = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_scholars = kpf_extra }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_bureaucrats = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_bureaucrats = kpf_extra }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_army = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army = kpf_extra }
+			}
 			set_temp_variable = { kpf_extra = 0 }
 		}
-		set_temp_variable = { pop_workers_change = { value = kpf_pop^1 subtract = pop_workers } }
-		set_temp_variable = { pop_peasants_change = { value = kpf_pop^2 subtract = pop_peasants } }
-		set_temp_variable = { pop_merchants_change = { value = kpf_pop^3 subtract = pop_merchants } }
-		set_temp_variable = { pop_scholars_change = { value = kpf_pop^4 subtract = pop_scholars } }
-		set_temp_variable = { pop_bureaucrats_change = { value = kpf_pop^5 subtract = pop_bureaucrats } }
-		set_temp_variable = { pop_army_change = { value = kpf_pop^6 subtract = pop_army } }
+		set_temp_variable = { pop_workers_change = { value = kpf_target_workers subtract = pop_workers } }
+		set_temp_variable = { pop_peasants_change = { value = kpf_target_peasants subtract = pop_peasants } }
+		set_temp_variable = { pop_merchants_change = { value = kpf_target_merchants subtract = pop_merchants } }
+		set_temp_variable = { pop_scholars_change = { value = kpf_target_scholars subtract = pop_scholars } }
+		set_temp_variable = { pop_bureaucrats_change = { value = kpf_target_bureaucrats subtract = pop_bureaucrats } }
+		set_temp_variable = { pop_army_change = { value = kpf_target_army subtract = pop_army } }
 		if = {
 			limit = { NOT = { check_variable = { pop_workers_change = 0 } } }
 			add_to_variable = { pop_workers = pop_workers_change }
@@ -593,16 +697,15 @@
 		}
 
 		set_temp_variable = { kpf_extra = -100 }
-		set_temp_variable = { kpf_pop^1 = { value = pop_army_officers add = pop_army_officers_change } }
-		set_temp_variable = { kpf_pop^2 = { value = pop_army_ncos add = pop_army_ncos_change } }
-		set_temp_variable = { kpf_pop^3 = { value = pop_army_soldiers add = pop_army_soldiers_change } }
-		for_loop_effect = {
-			start = 1
-			end = 4
-			value = kpf_i
-			clamp_temp_variable = { var = kpf_pop^kpf_i min = 0 max = 100 }
-			add_to_temp_variable = { kpf_extra = kpf_pop^kpf_i }
-		}
+		set_temp_variable = { kpf_target_army_officers = { value = pop_army_officers add = pop_army_officers_change } }
+		set_temp_variable = { kpf_target_army_ncos = { value = pop_army_ncos add = pop_army_ncos_change } }
+		set_temp_variable = { kpf_target_army_soldiers = { value = pop_army_soldiers add = pop_army_soldiers_change } }
+		clamp_temp_variable = { var = kpf_target_army_officers min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_army_officers }
+		clamp_temp_variable = { var = kpf_target_army_ncos min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_army_ncos }
+		clamp_temp_variable = { var = kpf_target_army_soldiers min = 0 max = 100 }
+		add_to_temp_variable = { kpf_extra = kpf_target_army_soldiers }
 
 		# 按 0.1 平摊，已到下限的集团不再扣减。余差由最大集团承担。
 		set_temp_variable = { kpf_steps = 4 }
@@ -610,14 +713,17 @@
 			limit = { check_variable = { kpf_steps > 0 } NOT = { check_variable = { kpf_extra = 0 } } }
 			subtract_from_temp_variable = { kpf_steps = 1 }
 			set_temp_variable = { kpf_count = 0 }
-			for_loop_effect = {
-				start = 1
-				end = 4
-				value = kpf_i
-				if = {
-					limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_pop^kpf_i > 0 } } }
-					add_to_temp_variable = { kpf_count = 1 }
-				}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_army_officers > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
+			}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_army_ncos > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
+			}
+			if = {
+				limit = { OR = { check_variable = { kpf_extra < 0 } check_variable = { kpf_target_army_soldiers > 0 } } }
+				add_to_temp_variable = { kpf_count = 1 }
 			}
 
 			set_temp_variable = { kpf_sign = 1 }
@@ -633,15 +739,18 @@
 				set_temp_variable = { kpf_steps = 0 }
 			}
 			else = {
-				for_loop_effect = {
-					start = 1
-					end = 4
-					value = kpf_i
-					set_temp_variable = { kpf_take = kpf_share }
-					clamp_temp_variable = { var = kpf_take max = kpf_pop^kpf_i }
-					subtract_from_temp_variable = { kpf_pop^kpf_i = kpf_take }
-					subtract_from_temp_variable = { kpf_extra = kpf_take }
-				}
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_army_officers }
+				subtract_from_temp_variable = { kpf_target_army_officers = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_army_ncos }
+				subtract_from_temp_variable = { kpf_target_army_ncos = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
+				set_temp_variable = { kpf_take = kpf_share }
+				clamp_temp_variable = { var = kpf_take max = kpf_target_army_soldiers }
+				subtract_from_temp_variable = { kpf_target_army_soldiers = kpf_take }
+				subtract_from_temp_variable = { kpf_extra = kpf_take }
 
 			}
 		}
@@ -649,41 +758,61 @@
 		while_loop_effect = {
 			limit = { check_variable = { kpf_extra > 0 } check_variable = { kpf_steps > 0 } }
 			subtract_from_temp_variable = { kpf_steps = 1 }
-			set_temp_variable = { kpf_best = 1 }
-			for_loop_effect = {
-				start = 1
-				end = 4
-				value = kpf_i
-				if = {
-					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
-					set_temp_variable = { kpf_best = kpf_i }
-				}
+			set_temp_variable = { kpf_best = kpf_target_army_officers }
+			if = {
+				limit = { check_variable = { kpf_target_army_ncos > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_army_ncos }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_army_soldiers > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_army_soldiers }
 			}
 
-			set_temp_variable = { kpf_take = kpf_pop^kpf_best }
+			set_temp_variable = { kpf_take = kpf_best }
 			clamp_temp_variable = { var = kpf_take max = kpf_extra }
-			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_take }
+			if = {
+				limit = { check_variable = { kpf_target_army_officers = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army_officers = kpf_take }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_army_ncos = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army_ncos = kpf_take }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_army_soldiers = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army_soldiers = kpf_take }
+			}
 			subtract_from_temp_variable = { kpf_extra = kpf_take }
 		}
 		if = {
 			limit = { check_variable = { kpf_extra < 0 } }
-			set_temp_variable = { kpf_best = 1 }
-			for_loop_effect = {
-				start = 1
-				end = 4
-				value = kpf_i
-				if = {
-					limit = { check_variable = { kpf_pop^kpf_i > kpf_pop^kpf_best } }
-					set_temp_variable = { kpf_best = kpf_i }
-				}
+			set_temp_variable = { kpf_best = kpf_target_army_officers }
+			if = {
+				limit = { check_variable = { kpf_target_army_ncos > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_army_ncos }
+			}
+			if = {
+				limit = { check_variable = { kpf_target_army_soldiers > kpf_best } }
+				set_temp_variable = { kpf_best = kpf_target_army_soldiers }
 			}
 
-			subtract_from_temp_variable = { kpf_pop^kpf_best = kpf_extra }
+			if = {
+				limit = { check_variable = { kpf_target_army_officers = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army_officers = kpf_extra }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_army_ncos = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army_ncos = kpf_extra }
+			}
+			else_if = {
+				limit = { check_variable = { kpf_target_army_soldiers = kpf_best } }
+				subtract_from_temp_variable = { kpf_target_army_soldiers = kpf_extra }
+			}
 			set_temp_variable = { kpf_extra = 0 }
 		}
-		set_temp_variable = { pop_army_officers_change = { value = kpf_pop^1 subtract = pop_army_officers } }
-		set_temp_variable = { pop_army_ncos_change = { value = kpf_pop^2 subtract = pop_army_ncos } }
-		set_temp_variable = { pop_army_soldiers_change = { value = kpf_pop^3 subtract = pop_army_soldiers } }
+		set_temp_variable = { pop_army_officers_change = { value = kpf_target_army_officers subtract = pop_army_officers } }
+		set_temp_variable = { pop_army_ncos_change = { value = kpf_target_army_ncos subtract = pop_army_ncos } }
+		set_temp_variable = { pop_army_soldiers_change = { value = kpf_target_army_soldiers subtract = pop_army_soldiers } }
 		if = {
 			limit = { NOT = { check_variable = { pop_army_officers_change = 0 } } }
 

@@ -792,8 +792,31 @@ focus_tree = {
 		cost = 2
 		relative_position_id = FCF_CGT_authority_crisis
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available = { always = no } 
-		completion_reward = { 
+		available = { always = no }
+		completion_reward = {
+			add_stability = -0.01
+			add_political_power = -15
+			add_to_variable = {
+				economy_power = -15
+				tooltip = economy_power_change_tt
+			}
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = 0 }
+			set_temp_variable = { economy_values_change = -2 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = unlock_focuses
 		}
 		ai_will_do = { factor = 1 }
@@ -808,7 +831,16 @@ focus_tree = {
 		relative_position_id = FCF_delayed_impact_of_black_monday
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_confirm_CGT_reforms focus = FCF_establish_national_labour_coordination focus = FCF_pass_the_martin_act }
-		completion_reward = { }
+		completion_reward = {
+			hidden_effect = { country_event = fcf_economy_events.164 }
+			if = {
+				limit = { has_completed_focus = FCF_delayed_impact_of_black_monday }
+				hidden_effect = { country_event = { id = fcf_economy_events.165 days = 1 } }
+			}
+			unlock_decision_tooltip = FCF_politics_coop_investigate_production
+			unlock_decision_tooltip = FCF_politics_coop_investigate_consumption
+			unlock_decision_tooltip = FCF_politics_coop_investigate_finance
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -821,7 +853,28 @@ focus_tree = {
 		relative_position_id = FCF_delayed_impact_of_black_monday
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_delayed_impact_of_black_monday }
-		completion_reward = { }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+		}
+		completion_reward = {
+			unlock_decision_tooltip = FCF_politics_coop_loan
+			unlock_decision_tooltip = FCF_politics_coop_work
+			if = {
+				limit = { has_country_flag = coop_bank_crisis_triggered }
+				hidden_effect = { country_event = fcf_economy_events.185 }
+			}
+			else = {
+				hidden_effect = { country_event = fcf_economy_events.178 }
+			}
+			hidden_effect = {
+				country_event = { id = fcf_economy_events.226 days = 6 }
+				country_event = { id = fcf_economy_events.227 days = 12 }
+				country_event = { id = fcf_economy_events.228 days = 17 }
+				country_event = { id = fcf_economy_events.229 days = 24 }
+				country_event = { id = fcf_economy_events.230 days = 35 }
+				country_event = { id = fcf_economy_events.231 days = 42 }
+			}
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -834,7 +887,29 @@ focus_tree = {
 		relative_position_id = FCF_delayed_impact_of_black_monday
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_delayed_impact_of_black_monday }
-		completion_reward = { }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+		}
+		completion_reward = {
+			unlock_decision_tooltip = FCF_politics_coop_network
+			unlock_decision_tooltip = FCF_politics_coop_settle
+			if = {
+				limit = { FCF_coop_connected = yes }
+				hidden_effect = { country_event = fcf_economy_events.191 }
+				hidden_effect = {
+					country_event = { id = fcf_economy_events.192 days = 6 }
+					country_event = { id = fcf_economy_events.193 days = 18 }
+					country_event = { id = fcf_economy_events.194 days = 23 }
+					country_event = { id = fcf_economy_events.195 days = 30 }
+					country_event = { id = fcf_economy_events.196 days = 35 }
+					country_event = { id = fcf_economy_events.197 days = 42 }
+				}
+			}
+			else = {
+				set_temp_variable = { coop_consumption_points_change = 1 }
+				FCF_coop_consumption_points_change = yes
+			}
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -848,7 +923,61 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_discrepancies_in_the_economic_ledgers }
 		mutually_exclusive = { focus = FCF_open_the_bank_ledgers }
-		completion_reward = { }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = FCF_coop_bank_stopped_tt
+					has_country_flag = coop_bank_crisis_triggered
+				}
+				custom_trigger_tooltip = {
+					tooltip = FCF_coop_bank_confidence_tt
+					OR = {
+						has_country_flag = coop_investment_records
+						has_country_flag = coop_district_authorized
+						has_country_flag = coop_signed_guarantee
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = coop_bank_crisis_triggered }
+				set_country_flag = coop_restore_open
+				set_temp_variable = { coop_finance_points_change = 1 }
+				FCF_coop_finance_points_change = yes
+				if = {
+					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
+					set_temp_variable = { coop_crisis_severity_change = -10 }
+					FCF_coop_crisis_severity_change = yes
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = coop_scandal }
+						add_to_variable = { FCF_coop_crisis_severity = -10 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+					}
+				}
+				unlock_decision_tooltip = FCF_politics_coop_restore
+			}
+			else = {
+				set_country_flag = coop_depositor_pledge
+				set_temp_variable = { coop_finance_points_change = 1 }
+				FCF_coop_finance_points_change = yes
+				if = {
+					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
+					set_temp_variable = { coop_crisis_severity_change = -8 }
+					FCF_coop_crisis_severity_change = yes
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = coop_scandal }
+						add_to_variable = { FCF_coop_crisis_severity = -8 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+					}
+				}
+				custom_effect_tooltip = FCF_coop_promise
+			}
+			custom_effect_tooltip = FCF_coop_recovery
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -862,7 +991,50 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_discrepancies_in_the_economic_ledgers }
 		mutually_exclusive = { focus = FCF_restore_depositor_confidence }
-		completion_reward = { }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = FCF_coop_bank_stopped_tt
+					has_country_flag = coop_bank_crisis_triggered
+				}
+				custom_trigger_tooltip = {
+					tooltip = FCF_coop_bank_ledger_tt
+					OR = {
+						has_country_flag = coop_records
+						has_country_flag = coop_investment_records
+						has_country_flag = coop_ledger
+						has_country_flag = coop_review
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = coop_bank_crisis_triggered }
+				set_country_flag = coop_assets_open
+				set_temp_variable = { coop_finance_points_change = 2 }
+				FCF_coop_finance_points_change = yes
+				if = {
+					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
+					set_temp_variable = { coop_crisis_severity_change = -6 }
+					FCF_coop_crisis_severity_change = yes
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = coop_scandal }
+						add_to_variable = { FCF_coop_crisis_severity = -6 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+					}
+				}
+				unlock_decision_tooltip = FCF_politics_coop_assets
+			}
+			else = {
+				set_temp_variable = { coop_finance_points_change = 2 }
+				FCF_coop_finance_points_change = yes
+				hidden_effect = { country_event = fcf_economy_events.168 }
+			}
+			custom_effect_tooltip = FCF_coop_recovery
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -875,7 +1047,34 @@ focus_tree = {
 		relative_position_id = FCF_delayed_impact_of_black_monday
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_production_survey_report }
-		completion_reward = { }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+		}
+		completion_reward = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0.5 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+			custom_effect_tooltip = tooltip_white_line
+
+			set_temp_variable = { coop_production_points_change = 1 }
+			FCF_coop_production_points_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = decisions_will_be_different_due_to_landscape
+			if = {
+				limit = { has_country_flag = PSF_in_gov }
+				unlock_decision_tooltip = FCF_politics_coop_reorg
+			}
+			if = {
+				limit = { FCF_coop_union = yes }
+				unlock_decision_tooltip = FCF_politics_coop_mutual
+			}
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -888,7 +1087,34 @@ focus_tree = {
 		relative_position_id = FCF_delayed_impact_of_black_monday
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_delayed_impact_of_black_monday }
-		completion_reward = { }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+		}
+		completion_reward = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0.5 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+			custom_effect_tooltip = tooltip_white_line
+
+			set_temp_variable = { coop_consumption_points_change = 1 }
+			FCF_coop_consumption_points_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = decisions_will_be_different_due_to_landscape
+			if = {
+				limit = { has_country_flag = PSF_in_gov }
+				unlock_decision_tooltip = FCF_politics_coop_plan
+			}
+			if = {
+				limit = { FCF_coop_union = yes }
+				unlock_decision_tooltip = FCF_politics_coop_raw
+			}
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -902,7 +1128,20 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_consumer_cooperative_network }
 		prerequisite = { focus = FCF_discrepancies_in_the_economic_ledgers }
-		completion_reward = { }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+		}
+		completion_reward = {
+			hidden_effect = { country_event = fcf_economy_events.198 }
+			hidden_effect = {
+				country_event = { id = fcf_economy_events.199 days = 7 }
+				country_event = { id = fcf_economy_events.200 days = 14 }
+				country_event = { id = fcf_economy_events.201 days = 21 }
+				country_event = { id = fcf_economy_events.202 days = 28 }
+				country_event = { id = fcf_economy_events.203 days = 35 }
+				country_event = { id = fcf_economy_events.204 days = 42 }
+			}
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -915,7 +1154,35 @@ focus_tree = {
 		relative_position_id = FCF_discrepancies_in_the_economic_ledgers
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_discrepancies_in_the_economic_ledgers }
-		completion_reward = { }
+		prerequisite = { focus = FCF_consumer_cooperative_network }
+		available = {
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+		}
+		completion_reward = {
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.5 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+			custom_effect_tooltip = tooltip_white_line
+
+			set_temp_variable = { coop_finance_points_change = 1 }
+			FCF_coop_finance_points_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = decisions_will_be_different_due_to_landscape
+			if = {
+				limit = { has_country_flag = PSF_in_gov }
+				unlock_decision_tooltip = FCF_politics_coop_credit
+			}
+			if = {
+				limit = { FCF_coop_union = yes }
+				unlock_decision_tooltip = FCF_politics_coop_guarantee
+			}
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -927,7 +1194,7 @@ focus_tree = {
 		cost = 2
 		relative_position_id = FCF_discrepancies_in_the_economic_ledgers
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available = { always = no } 
+		available = { always = no }
 		completion_reward = {
 			custom_effect_tooltip = unlock_focuses
 		}
@@ -942,9 +1209,66 @@ focus_tree = {
 		cost = 2
 		relative_position_id = FCF_discrepancies_in_the_economic_ledgers
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = FCF_federal_production_standards focus = FCF_optimize_resource_allocation focus = FCF_settle_triangular_debts focus = FCF_regulate_the_financial_system }
+		prerequisite = {
+			focus = FCF_federal_production_standards
+			focus = FCF_optimize_resource_allocation
+			focus = FCF_settle_triangular_debts
+			focus = FCF_regulate_the_financial_system
+		}
 		mutually_exclusive = { focus = FCF_take_the_lead focus = FCF_break_out_of_the_cocoon }
-		completion_reward = { }
+		available = {
+			NOT = { has_country_flag = voting_for_bill }
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+			if = {
+				limit = { has_country_flag = coop_crisis_resolved }
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_28_7
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 27 }
+					NOT = { check_variable = { FCF_coop_production_points < 7 } }
+					NOT = { check_variable = { FCF_coop_consumption_points < 7 } }
+					NOT = { check_variable = { FCF_coop_finance_points < 7 } } }
+			}
+			else = {
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_32_8
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 31 }
+					NOT = { check_variable = { FCF_coop_production_points < 8 } }
+					NOT = { check_variable = { FCF_coop_consumption_points < 8 } }
+					NOT = { check_variable = { FCF_coop_finance_points < 8 } } }
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = FCF_coop_early_settlement_tt
+			custom_effect_tooltip = tooltip_white_line
+
+			set_country_flag = coop_troika_chosen
+			if = {
+				limit = {
+					has_active_mission = FCF_politics_coop_crisis_mission
+					check_variable = { FCF_coop_crisis_severity < 100 }
+				}
+				FCF_coop_settle_crisis = yes
+			}
+			custom_effect_tooltip = { localization_key = society_bill_vote_tt BILL = FCF_society_bill_coop_coordination }
+			set_country_flag = voting_for_bill
+			set_variable = { bill_var = 32 }
+			set_temp_variable = { CNS_bill_support_score = 4 }
+			set_temp_variable = { PSF_bill_support_score = 10 }
+			set_temp_variable = { PPF_bill_support_score = 9 }
+			set_temp_variable = { POU_bill_support_score = 6 }
+			set_temp_variable = { CGT_bill_support_score = 9 }
+			set_temp_variable = { PCOP_bill_support_score = 6 }
+			set_temp_variable = { UA_bill_support_score = 4 }
+			set_temp_variable = { PRS_bill_support_score = 7 }
+			set_temp_variable = { LND_bill_support_score = 5 }
+			set_temp_variable = { PAPF_bill_support_score = 9 }
+			set_temp_variable = { ETC_bill_support_score = 6 }
+			politics_CGF_vote_set = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = if_bill_pass
+			effect_tooltip = { bill_32_pass_effect = yes }
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -956,9 +1280,73 @@ focus_tree = {
 		cost = 2
 		relative_position_id = FCF_discrepancies_in_the_economic_ledgers
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = FCF_federal_production_standards focus = FCF_optimize_resource_allocation focus = FCF_settle_triangular_debts focus = FCF_regulate_the_financial_system }
+		prerequisite = {
+			focus = FCF_federal_production_standards
+			focus = FCF_optimize_resource_allocation
+			focus = FCF_settle_triangular_debts
+			focus = FCF_regulate_the_financial_system
+		}
 		mutually_exclusive = { focus = FCF_the_troika focus = FCF_break_out_of_the_cocoon }
-		completion_reward = { }
+		available = {
+			NOT = { has_country_flag = voting_for_bill }
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+			if = {
+				limit = { has_country_flag = coop_crisis_resolved }
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_28_13
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 27 }
+					OR = {
+						AND = { FCF_coop_leads_P = yes NOT = { check_variable = { FCF_coop_production_points < 13 } } }
+						AND = { FCF_coop_leads_C = yes NOT = { check_variable = { FCF_coop_consumption_points < 13 } } }
+						AND = { FCF_coop_leads_F = yes NOT = { check_variable = { FCF_coop_finance_points < 13 } } } }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_32_15
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 31 }
+					OR = {
+						AND = { FCF_coop_leads_P = yes NOT = { check_variable = { FCF_coop_production_points < 15 } } }
+						AND = { FCF_coop_leads_C = yes NOT = { check_variable = { FCF_coop_consumption_points < 15 } } }
+						AND = { FCF_coop_leads_F = yes NOT = { check_variable = { FCF_coop_finance_points < 15 } } } }
+				}
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = FCF_coop_early_settlement_tt
+			custom_effect_tooltip = tooltip_white_line
+
+			set_country_flag = coop_lead_chosen
+			if = { limit = { has_country_flag = coop_selected_P } set_country_flag = coop_leaderP }
+			if = { limit = { has_country_flag = coop_selected_C } set_country_flag = coop_leaderC }
+			if = { limit = { has_country_flag = coop_selected_F } set_country_flag = coop_leaderF }
+			if = {
+				limit = {
+					has_active_mission = FCF_politics_coop_crisis_mission
+					check_variable = { FCF_coop_crisis_severity < 100 }
+				}
+				FCF_coop_settle_crisis = yes
+			}
+			custom_effect_tooltip = { localization_key = society_bill_vote_tt BILL = FCF_society_bill_coop_leadership }
+			set_country_flag = voting_for_bill
+			set_variable = { bill_var = 33 }
+			set_temp_variable = { CNS_bill_support_score = 5 }
+			set_temp_variable = { PSF_bill_support_score = 10 }
+			set_temp_variable = { PPF_bill_support_score = 9 }
+			set_temp_variable = { POU_bill_support_score = 5 }
+			set_temp_variable = { CGT_bill_support_score = 6 }
+			set_temp_variable = { PCOP_bill_support_score = 5 }
+			set_temp_variable = { UA_bill_support_score = 3 }
+			set_temp_variable = { PRS_bill_support_score = 7 }
+			set_temp_variable = { LND_bill_support_score = 6 }
+			set_temp_variable = { PAPF_bill_support_score = 9 }
+			set_temp_variable = { ETC_bill_support_score = 5 }
+			politics_CGF_vote_set = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = if_bill_pass
+			effect_tooltip = { bill_33_pass_effect = yes }
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -970,10 +1358,41 @@ focus_tree = {
 		cost = 2
 		relative_position_id = FCF_discrepancies_in_the_economic_ledgers
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = FCF_open_the_bank_ledgers }
+		prerequisite = { focus = FCF_open_the_bank_ledgers focus = FCF_restore_depositor_confidence }
+		prerequisite = { focus = FCF_federal_production_standards focus = FCF_optimize_resource_allocation focus = FCF_regulate_the_financial_system }
 		prerequisite = { focus = FCF_economic_scandal }
+		prerequisite = { focus = FCF_settle_triangular_debts }
 		mutually_exclusive = { focus = FCF_the_troika focus = FCF_take_the_lead }
-		completion_reward = { }
+		available = {
+			NOT = { has_country_flag = voting_for_bill }
+			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
+			custom_trigger_tooltip = { tooltip = FCF_coop_gate_30_0
+				check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 29 }
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = { localization_key = society_bill_vote_tt BILL = FCF_society_bill_coop_reconstruction }
+			set_country_flag = voting_for_bill
+			set_variable = { bill_var = 34 }
+			set_temp_variable = { CNS_bill_support_score = 5 }
+			set_temp_variable = { PSF_bill_support_score = 10 }
+			set_temp_variable = { PPF_bill_support_score = 10 }
+			set_temp_variable = { POU_bill_support_score = 3 }
+			set_temp_variable = { CGT_bill_support_score = 3 }
+			set_temp_variable = { PCOP_bill_support_score = 7 }
+			set_temp_variable = { UA_bill_support_score = 2 }
+			set_temp_variable = { PRS_bill_support_score = 6 }
+			set_temp_variable = { LND_bill_support_score = 7 }
+			set_temp_variable = { PAPF_bill_support_score = 9 }
+			set_temp_variable = { ETC_bill_support_score = 5 }
+			politics_CGF_vote_set = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = if_bill_pass
+			effect_tooltip = { bill_34_pass_effect = yes }
+		}
 		ai_will_do = { factor = 1 }
 	}
 
@@ -986,6 +1405,7 @@ focus_tree = {
 		relative_position_id = FCF_break_out_of_the_cocoon
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_break_out_of_the_cocoon }
+		available = { has_idea = FCF_society_bill_coop_reconstruction }
 		completion_reward = { }
 		ai_will_do = { factor = 1 }
 	}
@@ -999,6 +1419,7 @@ focus_tree = {
 		relative_position_id = FCF_break_out_of_the_cocoon
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_break_out_of_the_cocoon }
+		available = { has_idea = FCF_society_bill_coop_reconstruction }
 		completion_reward = { }
 		ai_will_do = { factor = 1 }
 	}
@@ -1012,6 +1433,7 @@ focus_tree = {
 		relative_position_id = FCF_break_out_of_the_cocoon
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_break_out_of_the_cocoon }
+		available = { has_idea = FCF_society_bill_coop_reconstruction }
 		completion_reward = { }
 		ai_will_do = { factor = 1 }
 	}

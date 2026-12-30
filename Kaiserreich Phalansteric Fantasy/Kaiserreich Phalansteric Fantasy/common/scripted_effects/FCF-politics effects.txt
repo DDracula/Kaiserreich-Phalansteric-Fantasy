@@ -2520,15 +2520,316 @@ FCF_coop_check_foreign_events = {
 					USA = { has_war_with = WCA }
 				}
 			}
-			country_event = { id = fcf_economy_events.163 }
+			hidden_effect = { country_event = { id = fcf_economy_events.163 } }
 		}
 		else_if = {
 			limit = {
 				has_global_flag = balkan_war_started
 				NOT = { has_country_flag = coop_balkan_report_sent }
 			}
-			country_event = { id = fcf_economy_events.161 }
+			hidden_effect = { country_event = { id = fcf_economy_events.161 } }
 		}
+	}
+}
+
+# 数值变化。先将变化量限制在可扣余额内，提示显示实际变化，不限制上限。
+FCF_coop_production_points_change = {
+	set_temp_variable = { coop_production_points_floor = { value = 0 subtract = FCF_coop_production_points } }
+	if = {
+		limit = {
+			check_variable = { coop_production_points_change < 0 }
+			check_variable = { coop_production_points_change < coop_production_points_floor }
+		}
+		set_temp_variable = { coop_production_points_change = coop_production_points_floor }
+	}
+	if = {
+		limit = { NOT = { check_variable = { coop_production_points_change = 0 } } }
+		add_to_variable = { FCF_coop_production_points = coop_production_points_change tooltip = FCF_coop_production_points_change_tt }
+	}
+	hidden_effect = { FCF_coop_update_leader = yes }
+}
+
+FCF_coop_consumption_points_change = {
+	set_temp_variable = { coop_consumption_points_floor = { value = 0 subtract = FCF_coop_consumption_points } }
+	if = {
+		limit = {
+			check_variable = { coop_consumption_points_change < 0 }
+			check_variable = { coop_consumption_points_change < coop_consumption_points_floor }
+		}
+		set_temp_variable = { coop_consumption_points_change = coop_consumption_points_floor }
+	}
+	if = {
+		limit = { NOT = { check_variable = { coop_consumption_points_change = 0 } } }
+		add_to_variable = { FCF_coop_consumption_points = coop_consumption_points_change tooltip = FCF_coop_consumption_points_change_tt }
+	}
+	hidden_effect = { FCF_coop_update_leader = yes }
+}
+
+FCF_coop_finance_points_change = {
+	set_temp_variable = { coop_finance_points_floor = { value = 0 subtract = FCF_coop_finance_points } }
+	if = {
+		limit = {
+			check_variable = { coop_finance_points_change < 0 }
+			check_variable = { coop_finance_points_change < coop_finance_points_floor }
+		}
+		set_temp_variable = { coop_finance_points_change = coop_finance_points_floor }
+	}
+	if = {
+		limit = { NOT = { check_variable = { coop_finance_points_change = 0 } } }
+		add_to_variable = { FCF_coop_finance_points = coop_finance_points_change tooltip = FCF_coop_finance_points_change_tt }
+	}
+	hidden_effect = { FCF_coop_update_leader = yes }
+}
+
+FCF_coop_crisis_severity_change = {
+	set_temp_variable = { coop_crisis_severity_floor = { value = 0 subtract = FCF_coop_crisis_severity } }
+	if = {
+		limit = {
+			check_variable = { coop_crisis_severity_change < 0 }
+			check_variable = { coop_crisis_severity_change < coop_crisis_severity_floor }
+		}
+		set_temp_variable = { coop_crisis_severity_change = coop_crisis_severity_floor }
+	}
+	if = {
+		limit = { NOT = { check_variable = { coop_crisis_severity_change = 0 } } }
+		add_to_variable = { FCF_coop_crisis_severity = coop_crisis_severity_change tooltip = FCF_coop_crisis_severity_change_tt }
+	}
+	# 零变化也要检测。任务超时统一走原有 timeout_effect。
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = coop_crisis_initialized
+				has_active_mission = FCF_politics_coop_crisis_mission
+				NOT = { has_country_flag = coop_crisis_resolved }
+				NOT = { has_completed_focus = FCF_economic_scandal }
+			}
+			if = {
+				limit = { NOT = { check_variable = { FCF_coop_crisis_severity < 100 } } }
+				set_temp_variable = { coop_timeout_delta = { value = 0 subtract = days_mission_timeout@FCF_politics_coop_crisis_mission } }
+				add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = coop_timeout_delta }
+			}
+			else_if = {
+				limit = { check_variable = { FCF_coop_crisis_severity = 0 } }
+				FCF_coop_settle_crisis = yes
+			}
+			else_if = {
+				limit = {
+					has_country_flag = coop_bank_crisis_check_enabled
+					NOT = { has_country_flag = coop_bank_crisis_triggered }
+					check_variable = { FCF_coop_crisis_severity > 60 }
+				}
+				if = {
+					limit = { has_country_flag = coop_bank_warned }
+					set_country_flag = coop_bank_crisis_triggered
+					country_event = fcf_economy_events.167
+				}
+				else = {
+					set_country_flag = coop_bank_warned
+					clr_country_flag = coop_bank_crisis_check_enabled
+					country_event = fcf_economy_events.222
+				}
+			}
+		}
+	}
+}
+
+# 基础调查结算
+FCF_coop_settle_production_investigation = {
+	set_temp_variable = { coop_production_points_change = 2 }
+	FCF_coop_production_points_change = yes
+	set_temp_variable = { coop_finance_points_change = -1 }
+	FCF_coop_finance_points_change = yes
+}
+
+FCF_coop_settle_consumption_investigation = {
+	set_temp_variable = { coop_consumption_points_change = 2 }
+	FCF_coop_consumption_points_change = yes
+	set_temp_variable = { coop_production_points_change = -1 }
+	FCF_coop_production_points_change = yes
+}
+
+FCF_coop_settle_finance_investigation = {
+	set_temp_variable = { coop_finance_points_change = 2 }
+	FCF_coop_finance_points_change = yes
+	set_temp_variable = { coop_consumption_points_change = -1 }
+	FCF_coop_consumption_points_change = yes
+}
+
+# 165号事件按当时的经济状况一次性取值。基础值、各档修正和先遣选择都结算后再检测危机。
+FCF_coop_set_base_values = {
+	set_variable = { FCF_coop_production_points = 5 }
+	set_variable = { FCF_coop_consumption_points = 5 }
+	set_variable = { FCF_coop_finance_points = 5 }
+	set_variable = { FCF_coop_crisis_severity = 65 }
+	set_variable = { FCF_coop_deferred_crisis = 0 }
+	set_variable = { FCF_coop_poisson = 0 }
+	set_variable = { FCF_coop_north = 0 }
+
+	# 经济现状。经济发展档（10, 30] 无修正。
+	if = {
+		limit = { check_variable = { economy_values > 50 } }
+		add_to_variable = { FCF_coop_crisis_severity = -10 }
+	}
+	else_if = {
+		limit = { check_variable = { economy_values > 30 } }
+		add_to_variable = { FCF_coop_crisis_severity = -5 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { economy_values > -10 } } }
+		add_to_variable = { FCF_coop_crisis_severity = 10 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { economy_values > 10 } } }
+		add_to_variable = { FCF_coop_crisis_severity = 5 }
+	}
+
+	# 流程标准化
+	if = {
+		limit = { NOT = { check_variable = { economy_industry_process < 40 } } }
+		add_to_variable = { FCF_coop_production_points = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { economy_industry_process < 30 } }
+		add_to_variable = { FCF_coop_production_points = -2 }
+	}
+
+	# 农副产业链
+	if = {
+		limit = { NOT = { check_variable = { economy_agriculture_chain < 20 } } }
+		add_to_variable = { FCF_coop_consumption_points = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { economy_agriculture_chain < 15 } }
+		add_to_variable = { FCF_coop_consumption_points = -2 }
+	}
+
+	# 产业联系
+	if = {
+		limit = { NOT = { check_variable = { economy_society_integration < 30 } } }
+		add_to_variable = { FCF_coop_production_points = 1 }
+		add_to_variable = { FCF_coop_consumption_points = 1 }
+		add_to_variable = { FCF_coop_finance_points = 1 }
+		add_to_variable = { FCF_coop_crisis_severity = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { economy_society_integration < 20 } }
+		add_to_variable = { FCF_coop_production_points = -1 }
+		add_to_variable = { FCF_coop_consumption_points = -1 }
+		add_to_variable = { FCF_coop_finance_points = -1 }
+		add_to_variable = { FCF_coop_crisis_severity = -5 }
+	}
+
+	# 经济主导：行政 / 工会
+	if = {
+		limit = { NOT = { check_variable = { economy_reform_dominance < 2 } } }
+		add_to_variable = { FCF_coop_crisis_severity = -5 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { economy_reform_dominance > -2 } } }
+		add_to_variable = { FCF_coop_production_points = 2 }
+	}
+
+	# 交换手段：实物 / 货币
+	if = {
+		limit = { NOT = { check_variable = { economy_reform_exchange < 2 } } }
+		add_to_variable = { FCF_coop_finance_points = -1 }
+		add_to_variable = { FCF_coop_crisis_severity = -5 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { economy_reform_exchange > -2 } } }
+		add_to_variable = { FCF_coop_finance_points = 2 }
+		add_to_variable = { FCF_coop_crisis_severity = 5 }
+	}
+
+	# 消费模式：内需 / 外贸
+	if = {
+		limit = { NOT = { check_variable = { economy_reform_consumption < 2 } } }
+		add_to_variable = { FCF_coop_consumption_points = 2 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { economy_reform_consumption > -2 } } }
+		add_to_variable = { FCF_coop_crisis_severity = 5 }
+	}
+}
+
+FCF_coop_initialize_crisis = {
+	if = {
+		limit = {
+			has_completed_focus = FCF_discrepancies_in_the_economic_ledgers
+			has_completed_focus = FCF_delayed_impact_of_black_monday
+			NOT = { has_country_flag = coop_crisis_initialized }
+		}
+		if = {
+			limit = { has_country_flag = coop_scandal }
+			set_temp_variable = { coop_saved_severity = FCF_coop_crisis_severity }
+		}
+		FCF_coop_set_base_values = yes
+		# 超时未调查时，后续查账不再改写已结算的损失快照
+		# 先遣只保存选择。与初始危机程度、改革点数一起一次入账。
+		if = {
+			limit = { has_country_flag = coop_pre_403_b }
+			add_to_variable = { FCF_coop_poisson = 1 }
+		}
+		if = {
+			limit = { has_country_flag = coop_pre_404_a }
+			add_to_variable = { FCF_coop_deferred_crisis = 2 }
+		}
+		if = {
+			limit = { has_country_flag = coop_pre_405_a }
+			add_to_variable = { FCF_coop_deferred_crisis = 2 }
+		}
+		if = {
+			limit = { has_country_flag = coop_pre_404_c }
+			set_country_flag = coop_small_deposits_protected
+		}
+		if = {
+			limit = { OR = { has_country_flag = coop_pre_404_d has_country_flag = coop_pre_404_e } }
+			set_country_flag = coop_review
+		}
+		FCF_coop_apply_preliminary_choices = yes
+		# 只结算已经结束的调查。在办项目保留方向槽位，到期后由 remove_effect 结算。
+		if = {
+			limit = { has_country_flag = coop_production_investigated }
+			FCF_coop_settle_production_investigation = yes
+		}
+		if = {
+			limit = { has_country_flag = coop_consumption_investigated }
+			FCF_coop_settle_consumption_investigation = yes
+		}
+		if = {
+			limit = { has_country_flag = coop_finance_investigated }
+			FCF_coop_settle_finance_investigation = yes
+		}
+		clr_country_flag = coop_investigation_busy
+		add_to_variable = { FCF_coop_consumption_points = FCF_coop_consumption_points_pending }
+		clear_variable = FCF_coop_consumption_points_pending
+		clamp_variable = { var = FCF_coop_consumption_points min = 0 }
+		add_to_variable = { FCF_coop_crisis_severity = FCF_coop_crisis_severity_pending }
+		clear_variable = FCF_coop_crisis_severity_pending
+		clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+		add_to_variable = { FCF_coop_deferred_crisis = FCF_coop_deferred_crisis_pending }
+		clear_variable = FCF_coop_deferred_crisis_pending
+		clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+		add_to_variable = { FCF_coop_finance_points = FCF_coop_finance_points_pending }
+		clear_variable = FCF_coop_finance_points_pending
+		clamp_variable = { var = FCF_coop_finance_points min = 0 }
+		add_to_variable = { FCF_coop_north = FCF_coop_north_pending }
+		clear_variable = FCF_coop_north_pending
+		add_to_variable = { FCF_coop_production_points = FCF_coop_production_points_pending }
+		clear_variable = FCF_coop_production_points_pending
+		clamp_variable = { var = FCF_coop_production_points min = 0 }
+		if = {
+			limit = { has_country_flag = coop_scandal }
+			set_variable = { FCF_coop_crisis_severity = coop_saved_severity }
+		}
+		set_country_flag = coop_crisis_initialized
+		FCF_coop_update_leader = yes
+		if = {
+			limit = { NOT = { has_country_flag = coop_crisis_resolved } }
+			hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+		}
+		set_temp_variable = { coop_crisis_severity_change = 0 }
+		FCF_coop_crisis_severity_change = yes
 	}
 }
 
@@ -2542,154 +2843,154 @@ FCF_coop_apply_preliminary_choices = {
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_402_a }
-			add_to_variable = { coop_production_points = 2 }
+			add_to_variable = { FCF_coop_production_points = 2 }
 			clr_country_flag = coop_pre_402_a
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_aid_coordination }
-			add_to_variable = { coop_production_points = 1 }
+			add_to_variable = { FCF_coop_production_points = 1 }
 			clr_country_flag = coop_pre_aid_coordination
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_402_b }
-			add_to_variable = { coop_consumption_points = 2 }
+			add_to_variable = { FCF_coop_consumption_points = 2 }
 			clr_country_flag = coop_pre_402_b
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_402_c }
-			add_to_variable = { coop_production_points = 1 }
-			add_to_variable = { coop_consumption_points = 1 }
-			add_to_variable = { coop_crisis_severity = -1 }
+			add_to_variable = { FCF_coop_production_points = 1 }
+			add_to_variable = { FCF_coop_consumption_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -1 }
 			clr_country_flag = coop_pre_402_c
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_403_a }
-			add_to_variable = { coop_consumption_points = 3 }
+			add_to_variable = { FCF_coop_consumption_points = 3 }
 			clr_country_flag = coop_pre_403_a
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_403_b }
-			add_to_variable = { coop_production_points = 1 }
-			add_to_variable = { coop_consumption_points = 1 }
+			add_to_variable = { FCF_coop_production_points = 1 }
+			add_to_variable = { FCF_coop_consumption_points = 1 }
 			clr_country_flag = coop_pre_403_b
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_403_d }
-			add_to_variable = { coop_consumption_points = 1 }
-			add_to_variable = { coop_crisis_severity = -3 }
+			add_to_variable = { FCF_coop_consumption_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -3 }
 			clr_country_flag = coop_pre_403_d
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_403_e }
-			add_to_variable = { coop_consumption_points = 2 }
-			add_to_variable = { coop_crisis_severity = -1 }
+			add_to_variable = { FCF_coop_consumption_points = 2 }
+			add_to_variable = { FCF_coop_crisis_severity = -1 }
 			clr_country_flag = coop_pre_403_e
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_403_f }
-			add_to_variable = { coop_consumption_points = 3 }
+			add_to_variable = { FCF_coop_consumption_points = 3 }
 			clr_country_flag = coop_pre_403_f
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_404_a }
-			add_to_variable = { coop_finance_points = 3 }
-			add_to_variable = { coop_crisis_severity = 3 }
+			add_to_variable = { FCF_coop_finance_points = 3 }
+			add_to_variable = { FCF_coop_crisis_severity = 3 }
 			clr_country_flag = coop_pre_404_a
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_404_b }
-			add_to_variable = { coop_consumption_points = 1 }
-			add_to_variable = { coop_finance_points = 1 }
-			add_to_variable = { coop_crisis_severity = -1 }
+			add_to_variable = { FCF_coop_consumption_points = 1 }
+			add_to_variable = { FCF_coop_finance_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -1 }
 			clr_country_flag = coop_pre_404_b
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_404_c }
-			add_to_variable = { coop_crisis_severity = -3 }
+			add_to_variable = { FCF_coop_crisis_severity = -3 }
 			clr_country_flag = coop_pre_404_c
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_404_d }
-			add_to_variable = { coop_finance_points = 2 }
-			add_to_variable = { coop_crisis_severity = -2 }
+			add_to_variable = { FCF_coop_finance_points = 2 }
+			add_to_variable = { FCF_coop_crisis_severity = -2 }
 			clr_country_flag = coop_pre_404_d
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_404_e }
-			add_to_variable = { coop_crisis_severity = -5 }
+			add_to_variable = { FCF_coop_crisis_severity = -5 }
 			clr_country_flag = coop_pre_404_e
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_404_f }
-			add_to_variable = { coop_finance_points = 3 }
-			add_to_variable = { coop_crisis_severity = 1 }
+			add_to_variable = { FCF_coop_finance_points = 3 }
+			add_to_variable = { FCF_coop_crisis_severity = 1 }
 			clr_country_flag = coop_pre_404_f
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_405_a }
-			add_to_variable = { coop_finance_points = 2 }
-			add_to_variable = { coop_crisis_severity = 3 }
+			add_to_variable = { FCF_coop_finance_points = 2 }
+			add_to_variable = { FCF_coop_crisis_severity = 3 }
 			clr_country_flag = coop_pre_405_a
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_405_b }
-			add_to_variable = { coop_crisis_severity = -2 }
+			add_to_variable = { FCF_coop_crisis_severity = -2 }
 			clr_country_flag = coop_pre_405_b
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_405_c }
-			add_to_variable = { coop_finance_points = 1 }
-			add_to_variable = { coop_crisis_severity = -3 }
+			add_to_variable = { FCF_coop_finance_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -3 }
 			clr_country_flag = coop_pre_405_c
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_a }
-			add_to_variable = { coop_production_points = 1 }
-			add_to_variable = { coop_crisis_severity = -2 }
+			add_to_variable = { FCF_coop_production_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -2 }
 			clr_country_flag = coop_pre_406_a
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_b }
-			add_to_variable = { coop_production_points = 2 }
-			add_to_variable = { coop_crisis_severity = 1 }
+			add_to_variable = { FCF_coop_production_points = 2 }
+			add_to_variable = { FCF_coop_crisis_severity = 1 }
 			clr_country_flag = coop_pre_406_b
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_c }
-			add_to_variable = { coop_production_points = 1 }
-			add_to_variable = { coop_finance_points = 1 }
-			add_to_variable = { coop_crisis_severity = 3 }
+			add_to_variable = { FCF_coop_production_points = 1 }
+			add_to_variable = { FCF_coop_finance_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = 3 }
 			clr_country_flag = coop_pre_406_c
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_d }
-			add_to_variable = { coop_production_points = 2 }
-			add_to_variable = { coop_crisis_severity = -2 }
+			add_to_variable = { FCF_coop_production_points = 2 }
+			add_to_variable = { FCF_coop_crisis_severity = -2 }
 			clr_country_flag = coop_pre_406_d
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_e }
-			add_to_variable = { coop_production_points = 1 }
-			add_to_variable = { coop_crisis_severity = -3 }
+			add_to_variable = { FCF_coop_production_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -3 }
 			clr_country_flag = coop_pre_406_e
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_f }
-			add_to_variable = { coop_production_points = 3 }
-			add_to_variable = { coop_crisis_severity = 1 }
+			add_to_variable = { FCF_coop_production_points = 3 }
+			add_to_variable = { FCF_coop_crisis_severity = 1 }
 			clr_country_flag = coop_pre_406_f
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_g }
-			add_to_variable = { coop_finance_points = 1 }
-			add_to_variable = { coop_crisis_severity = -2 }
+			add_to_variable = { FCF_coop_finance_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -2 }
 			clr_country_flag = coop_pre_406_g
 		}
 		if = {
 			limit = { has_country_flag = coop_pre_406_h }
-			add_to_variable = { coop_production_points = 1 }
-			add_to_variable = { coop_finance_points = 1 }
-			add_to_variable = { coop_crisis_severity = -3 }
+			add_to_variable = { FCF_coop_production_points = 1 }
+			add_to_variable = { FCF_coop_finance_points = 1 }
+			add_to_variable = { FCF_coop_crisis_severity = -3 }
 			clr_country_flag = coop_pre_406_h
 		}
 	}
@@ -2698,68 +2999,657 @@ FCF_coop_apply_preliminary_choices = {
 ####################
 ### 民族精神更新 ###
 ####################
-	### 作用域：国家；主要作用：依据城乡冲突值切换对应等级的城乡冲突民族精神。
-	FCF_intensified_urban_rural_conflicts_update = {
-		if = {
-			limit = { has_idea = FCF_society_urban_rural_conflict_level_1 }
-			swap_ideas = {
-				remove_idea = FCF_society_urban_rural_conflict_level_1
-				add_idea = FCF_society_urban_rural_conflict_level_2
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_society_urban_rural_conflict_level_2 }
-			swap_ideas = {
-				remove_idea = FCF_society_urban_rural_conflict_level_2
-				add_idea = FCF_society_urban_rural_conflict_level_3
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_society_urban_rural_conflict_level_3 }
-			swap_ideas = {
-				remove_idea = FCF_society_urban_rural_conflict_level_3
-				add_idea = FCF_society_urban_rural_conflict_level_4
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_society_urban_rural_conflict_level_4 }
-			swap_ideas = {
-				remove_idea = FCF_society_urban_rural_conflict_level_4
-				add_idea = FCF_society_urban_rural_conflict_level_5
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_society_urban_rural_conflict_level_5 }
-			remove_ideas = FCF_society_urban_rural_conflict_level_5
+### 作用域：国家；主要作用：依据城乡冲突值切换对应等级的城乡冲突民族精神。
+FCF_intensified_urban_rural_conflicts_update = {
+	if = {
+		limit = { has_idea = FCF_society_urban_rural_conflict_level_1 }
+		swap_ideas = {
+			remove_idea = FCF_society_urban_rural_conflict_level_1
+			add_idea = FCF_society_urban_rural_conflict_level_2
 		}
 	}
+	else_if = {
+		limit = { has_idea = FCF_society_urban_rural_conflict_level_2 }
+		swap_ideas = {
+			remove_idea = FCF_society_urban_rural_conflict_level_2
+			add_idea = FCF_society_urban_rural_conflict_level_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = FCF_society_urban_rural_conflict_level_3 }
+		swap_ideas = {
+			remove_idea = FCF_society_urban_rural_conflict_level_3
+			add_idea = FCF_society_urban_rural_conflict_level_4
+		}
+	}
+	else_if = {
+		limit = { has_idea = FCF_society_urban_rural_conflict_level_4 }
+		swap_ideas = {
+			remove_idea = FCF_society_urban_rural_conflict_level_4
+			add_idea = FCF_society_urban_rural_conflict_level_5
+		}
+	}
+	else_if = {
+		limit = { has_idea = FCF_society_urban_rural_conflict_level_5 }
+		remove_ideas = FCF_society_urban_rural_conflict_level_5
+	}
+}
 
-	### 作用域：国家；主要作用：将中央政府虚弱民族精神改善一级，并保持阶段连续。
-	weak_central_government_improve = {
-		if = {
-			limit = { has_idea = FCF_politics_weak_central_government_level_1 }
-			swap_ideas = {
-				remove_idea = FCF_politics_weak_central_government_level_1
-				add_idea = FCF_politics_weak_central_government_level_2
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_politics_weak_central_government_level_2 }
-			swap_ideas = {
-				remove_idea = FCF_politics_weak_central_government_level_2
-				add_idea = FCF_politics_weak_central_government_level_3
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_politics_weak_central_government_level_3 }
-			swap_ideas = {
-				remove_idea = FCF_politics_weak_central_government_level_3
-				add_idea = FCF_politics_weak_central_government_level_4
-			}
-		}
-		else_if = {
-			limit = { has_idea = FCF_politics_weak_central_government_level_4 }
-			remove_ideas = FCF_politics_weak_central_government_level_4
+### 作用域：国家；主要作用：将中央政府虚弱民族精神改善一级，并保持阶段连续。
+weak_central_government_improve = {
+	if = {
+		limit = { has_idea = FCF_politics_weak_central_government_level_1 }
+		swap_ideas = {
+			remove_idea = FCF_politics_weak_central_government_level_1
+			add_idea = FCF_politics_weak_central_government_level_2
 		}
 	}
+	else_if = {
+		limit = { has_idea = FCF_politics_weak_central_government_level_2 }
+		swap_ideas = {
+			remove_idea = FCF_politics_weak_central_government_level_2
+			add_idea = FCF_politics_weak_central_government_level_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = FCF_politics_weak_central_government_level_3 }
+		swap_ideas = {
+			remove_idea = FCF_politics_weak_central_government_level_3
+			add_idea = FCF_politics_weak_central_government_level_4
+		}
+	}
+	else_if = {
+		limit = { has_idea = FCF_politics_weak_central_government_level_4 }
+		remove_ideas = FCF_politics_weak_central_government_level_4
+	}
+}
 ######
+
+# 先记录结算依据，避免清零后丢失世博会闭幕所需的实际损失
+FCF_coop_settle_crisis = {
+	if = {
+		limit = { NOT = { has_country_flag = coop_crisis_resolved } }
+		set_country_flag = coop_crisis_resolved
+		set_variable = { FCF_coop_loss = FCF_coop_crisis_severity }
+		add_to_variable = { FCF_coop_loss = FCF_coop_deferred_crisis }
+		if = {
+			limit = {
+				NOT = { has_country_flag = coop_scandal }
+				check_variable = { FCF_coop_crisis_severity = 0 }
+			}
+			subtract_from_variable = { FCF_coop_loss = 15 }
+			clamp_variable = { var = FCF_coop_loss min = 0 }
+		}
+		if = {
+			limit = { check_variable = { FCF_coop_loss > 90 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -50
+			add_stability = -0.05
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -2.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -2 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -50 }
+			set_temp_variable = { economy_values_change = -5 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -4 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 80 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -45
+			add_stability = -0.04
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -2.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -2 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -45 }
+			set_temp_variable = { economy_values_change = -4 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -3 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 70 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -40
+			add_stability = -0.03
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -2.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -2 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -40 }
+			set_temp_variable = { economy_values_change = -4 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -3 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 60 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -35
+			add_stability = -0.03
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -2.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -3 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -2 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -2 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -35 }
+			set_temp_variable = { economy_values_change = -3 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -2 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 50 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -30
+			add_stability = -0.02
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -2.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -2 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -2.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -1.5 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -1.5 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -30 }
+			set_temp_variable = { economy_values_change = -3 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -2 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 40 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -25
+			add_stability = -0.02
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -2 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -1.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -2 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -1 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -1 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -25 }
+			set_temp_variable = { economy_values_change = -2 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -2 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 30 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -20
+			add_stability = -0.01
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -1.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -1 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -1.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -0.5 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -1 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -20 }
+			set_temp_variable = { economy_values_change = -2 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -1 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 20 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -15
+			add_stability = -0.01
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -1 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -0.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -1 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = -0.5 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = -0.5 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -15 }
+			set_temp_variable = { economy_values_change = -1 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = -1 }
+			if = { limit = { has_country_flag = coop_troika_chosen OR = { has_country_flag = coop_work_ok has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok } OR = { has_country_flag = coop_network_ok has_country_flag = coop_settle_ok has_country_flag = coop_plan_ok } OR = { has_country_flag = coop_loan_ok has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok } } add_to_temp_variable = { economy_society_integration_change = 1 } }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 10 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -10
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = -0.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderP has_country_flag = coop_wages } add_to_temp_variable = { pop_satisfaction_workers_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_peasants_change = -0.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderC has_country_flag = coop_supply } add_to_temp_variable = { pop_satisfaction_peasants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_merchants_change = -0.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -10 }
+			set_temp_variable = { economy_values_change = -1 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			economy_indicators_change = yes
+		}
+		else_if = {
+			limit = { check_variable = { FCF_coop_loss > 0 } }
+			custom_effect_tooltip = effect_politics
+			add_political_power = -5
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_society
+			set_temp_variable = { pop_satisfaction_workers_change = 0 }
+			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+			set_temp_variable = { pop_satisfaction_merchants_change = -0.5 }
+			if = { limit = { has_country_flag = coop_lead_chosen has_country_flag = coop_leaderF has_country_flag = coop_small_deposits_protected } add_to_temp_variable = { pop_satisfaction_merchants_change = 0.5 } }
+			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+			set_temp_variable = { pop_satisfaction_army_change = 0 }
+			society_pop_satisfaction_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			add_to_variable = { economy_power = -5 tooltip = economy_power_change_tt }
+		}
+
+		if = {
+			limit = { has_country_flag = coop_scandal }
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FCF_coop_scandal_extra_tt
+			custom_effect_tooltip = effect_politics
+			add_political_power = -25
+			add_stability = -0.02
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = effect_economy
+			set_temp_variable = { economy_power_change_input = -25 }
+			set_temp_variable = { economy_values_change = -5 }
+			set_temp_variable = { economy_industry_basic_change = 0 }
+			set_temp_variable = { economy_industry_process_change = 0 }
+			set_temp_variable = { economy_industry_arms_change = 0 }
+			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+			set_temp_variable = { economy_agriculture_chemical_change = 0 }
+			set_temp_variable = { economy_agriculture_chain_change = 0 }
+			set_temp_variable = { economy_society_equality_change = 0 }
+			set_temp_variable = { economy_society_integration_change = 0 }
+			set_temp_variable = { economy_society_innovation_change = 0 }
+			if = {
+				limit = { NOT = { check_variable = { FCF_coop_crisis_severity < 100 } } }
+				add_to_temp_variable = { economy_power_change_input = -10 }
+				add_to_temp_variable = { economy_values_change = -3 }
+			}
+			economy_indicators_change = yes
+			complete_national_focus = FCF_economic_scandal
+			hidden_effect = { country_event = fcf_economy_events.267 }
+		}
+		else = {
+			if = { limit = { check_variable = { FCF_coop_crisis_severity = 0 } } hidden_effect = { country_event = fcf_economy_events.265 } }
+			else = { hidden_effect = { country_event = fcf_economy_events.266 } }
+			set_variable = { FCF_coop_crisis_severity = 0 }
+		}
+	}
+}
+
+bill_32_pass_effect = {
+	if = {
+		limit = { NOT = { has_idea = FCF_society_bill_coop_coordination } }
+		add_ideas = FCF_society_bill_coop_coordination
+		add_to_array = { array = FRA.FCF_social_bills value = 32 }
+		set_country_flag = coop_passed
+		if = {
+			limit = { has_country_flag = coop_compact }
+			hidden_effect = { add_ideas = FCF_coop_clause_3 }
+		}
+		else = {
+			if = {
+				limit = { has_country_flag = coop_mutual_ok }
+				hidden_effect = { add_ideas = FCF_coop_clause_4 }
+			}
+		}
+		hidden_effect = { country_event = { id = fcf_economy_events.268 days = 1 } }
+	}
+}
+
+
+
+bill_33_pass_effect = {
+	if = {
+		limit = { NOT = { has_idea = FCF_society_bill_coop_leadership } }
+		add_ideas = FCF_society_bill_coop_leadership
+		add_to_array = { array = FRA.FCF_social_bills value = 33 }
+		set_country_flag = coop_passed
+		if = {
+			limit = { has_country_flag = coop_leaderP }
+			hidden_effect = { add_ideas = FCF_coop_clause_0 }
+		}
+		if = {
+			limit = { has_country_flag = coop_leaderC }
+			hidden_effect = { add_ideas = FCF_coop_clause_1 }
+		}
+		if = {
+			limit = { has_country_flag = coop_leaderF }
+			hidden_effect = { add_ideas = FCF_coop_clause_2 }
+		}
+		hidden_effect = { country_event = { id = fcf_economy_events.269 days = 1 } }
+	}
+}
+
+bill_34_pass_effect = {
+	if = {
+		limit = { NOT = { has_idea = FCF_society_bill_coop_reconstruction } }
+		add_ideas = FCF_society_bill_coop_reconstruction
+		add_to_array = { array = FRA.FCF_social_bills value = 34 }
+		set_country_flag = coop_passed
+		hidden_effect = { country_event = { id = fcf_economy_events.270 days = 1 } }
+	}
+}
+
+FCF_coop_update_leader = {
+	if = {
+		limit = { AND = { NOT = { focus_progress = { focus = FCF_take_the_lead progress > 0 } } NOT = { has_completed_focus = FCF_take_the_lead } } }
+		if = {
+			limit = { FCF_coop_leads_P = yes }
+			set_country_flag = coop_selected_P
+		}
+		else = {
+			clr_country_flag = coop_selected_P
+		}
+		if = {
+			limit = { FCF_coop_leads_C = yes }
+			set_country_flag = coop_selected_C
+		}
+		else = {
+			clr_country_flag = coop_selected_C
+		}
+		if = {
+			limit = { FCF_coop_leads_F = yes }
+			set_country_flag = coop_selected_F
+		}
+		else = {
+			clr_country_flag = coop_selected_F
+		}
+	}
+}
+
+FCF_coop_schedule_draw = {
+	if = {
+		limit = { has_active_mission = FCF_politics_coop_crisis_mission NOT = { has_country_flag = coop_crisis_resolved } }
+		if = {
+			limit = { check_variable = { FCF_coop_crisis_severity > 80 } }
+			if = {
+				limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
+				hidden_effect = { country_event = { id = fcf_economy_events.223 days = 18 random_days = 7 } }
+			}
+			else = {
+				if = {
+					limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
+					hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 7 } }
+				}
+				else = {
+					if = {
+						limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
+						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 12 random_days = 6 } }
+					}
+					else = {
+						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 10 random_days = 5 } }
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { FCF_coop_crisis_severity > 60 } }
+				if = {
+					limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
+					hidden_effect = { country_event = { id = fcf_economy_events.223 days = 22 random_days = 10 } }
+				}
+				else = {
+					if = {
+						limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
+						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 18 random_days = 10 } }
+					}
+					else = {
+						if = {
+							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
+							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 8 } }
+						}
+						else = {
+							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 12 random_days = 8 } }
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { FCF_coop_crisis_severity > 40 } }
+					if = {
+						limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
+						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 28 random_days = 12 } }
+					}
+					else = {
+						if = {
+							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
+							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+						}
+						else = {
+							if = {
+								limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
+								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 20 random_days = 10 } }
+							}
+							else = {
+								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 10 } }
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { check_variable = { FCF_coop_crisis_severity > 20 } }
+						if = {
+							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
+							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 35 random_days = 10 } }
+						}
+						else = {
+							if = {
+								limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
+								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 30 random_days = 10 } }
+							}
+							else = {
+								if = {
+									limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
+									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+								}
+								else = {
+									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 20 random_days = 10 } }
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
+							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 45 random_days = 15 } }
+						}
+						else = {
+							if = {
+								limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
+								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 40 random_days = 15 } }
+							}
+							else = {
+								if = {
+									limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
+									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 35 random_days = 10 } }
+								}
+								else = {
+									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -2135,7 +2135,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = fcf_politics_events.44.a
-		set_country_flag = landscape_PCOP_demoplanned_eocnomy
+		set_country_flag = landscape_PCOP_demoplanned_economy
 		custom_effect_tooltip = change_landscape_tt
 		ai_chance = { base = 10 }
 	}
@@ -2209,6 +2209,20 @@ country_event = {
 		unlock_decision_tooltip = FCF_politics_midterm_election_economy
 		custom_effect_tooltip = unlock_in_politics
 		ai_chance = { base = 10 }
+	}
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = PSF_renaudel_chain_started } }
+				set_country_flag = PSF_renaudel_chain_started
+				country_event = { id = fcf_politics_events.66 days = 45 random_days = 30 }
+				country_event = { id = fcf_politics_events.67 days = 249 random_days = 25 }
+				country_event = { id = fcf_politics_events.68 days = 380 random_days = 20 }
+				country_event = { id = fcf_politics_events.69 days = 525 random_days = 20 }
+				country_event = { id = fcf_politics_events.70 days = 675 random_days = 20 }
+				country_event = { id = fcf_politics_events.71 days = 780 random_days = 25 }
+			}
+		}
 	}
 }
 
@@ -2874,6 +2888,7 @@ country_event = {
 	}
 }
 
+# PSF-PRS 共和国的老朋友
 country_event = {
 	id = fcf_politics_events.64
 	title = fcf_politics_events.64.title
@@ -2886,6 +2901,7 @@ country_event = {
 	}
 }
 
+# PSF-LND 向教堂伸出的手
 country_event = {
 	id = fcf_politics_events.65
 	title = fcf_politics_events.65.title
@@ -2898,77 +2914,194 @@ country_event = {
 	}
 }
 
+# PSF 一位老社会主义者
 country_event = {
 	id = fcf_politics_events.66
 	title = fcf_politics_events.66.title
 	desc = fcf_politics_events.66.desc
-
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PSF_renaudel_chain_started
+		has_country_flag = PSF_in_gov
+		has_country_leader = { character = FRA_pierre_renaudel }
+		NOT = { has_country_flag = landscape_PSF_renaudel_dead }
+	}
 	option = {
 		name = fcf_politics_events.66.a
 		ai_chance = { base = 10 }
 	}
 }
 
+# PSF 医生的忠告
 country_event = {
 	id = fcf_politics_events.67
 	title = fcf_politics_events.67.title
 	desc = fcf_politics_events.67.desc
-
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PSF_renaudel_chain_started
+		has_country_flag = PSF_in_gov
+		has_country_leader = { character = FRA_pierre_renaudel }
+		NOT = { has_country_flag = landscape_PSF_renaudel_dead }
+	}
 	option = {
 		name = fcf_politics_events.67.a
+		set_country_flag = PSF_1936_deat_party_work
+		set_temp_variable = { target_party_id = 2 }
+		set_temp_variable = { faction_1_change = 2 }
+		set_temp_variable = { faction_2_change = -1 }
+		set_temp_variable = { faction_3_change = -1 }
+		set_temp_variable = { faction_4_change = 0 }
+		politics_party_faction_change = yes
 		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fcf_politics_events.67.b
+		clr_country_flag = PSF_1936_deat_party_work
+		set_temp_variable = { target_party_id = 2 }
+		set_temp_variable = { faction_1_change = -2 }
+		set_temp_variable = { faction_2_change = 1 }
+		set_temp_variable = { faction_3_change = 1 }
+		set_temp_variable = { faction_4_change = 0 }
+		politics_party_faction_change = yes
+		ai_chance = { base = 10 }
+	}
+	after = {
+		hidden_effect = {
+			set_country_flag = landscape_PSF_renaudel_ill
+		}
 	}
 }
 
+# PSF 缺席的议长
 country_event = {
 	id = fcf_politics_events.68
 	title = fcf_politics_events.68.title
 	desc = fcf_politics_events.68.desc
-
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PSF_renaudel_chain_started
+		has_country_flag = PSF_in_gov
+		has_country_leader = { character = FRA_pierre_renaudel }
+		NOT = { has_country_flag = landscape_PSF_renaudel_dead }
+	}
 	option = {
 		name = fcf_politics_events.68.a
 		ai_chance = { base = 10 }
 	}
 }
 
+# PSF 归来的人
 country_event = {
 	id = fcf_politics_events.69
 	title = fcf_politics_events.69.title
 	desc = fcf_politics_events.69.desc
-
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PSF_renaudel_chain_started
+		has_country_flag = PSF_in_gov
+		has_country_leader = { character = FRA_pierre_renaudel }
+		NOT = { has_country_flag = landscape_PSF_renaudel_dead }
+	}
 	option = {
 		name = fcf_politics_events.69.a
 		ai_chance = { base = 10 }
-
+	}
+	after = {
+		hidden_effect = {
+			clr_country_flag = landscape_PSF_renaudel_ill
+		}
 	}
 }
 
+# PSF 未能出席的会议
 country_event = {
 	id = fcf_politics_events.70
 	title = fcf_politics_events.70.title
 	desc = fcf_politics_events.70.desc
-
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PSF_renaudel_chain_started
+		has_country_flag = PSF_in_gov
+		has_country_leader = { character = FRA_pierre_renaudel }
+		NOT = { has_country_flag = landscape_PSF_renaudel_dead }
+	}
 	option = {
 		name = fcf_politics_events.70.a
+		set_country_flag = PSF_1938_party_work_deat
+		set_temp_variable = { target_party_id = 2 }
+		set_temp_variable = { faction_1_change = 4 }
+		set_temp_variable = { faction_2_change = -2 }
+		set_temp_variable = { faction_3_change = -2 }
+		set_temp_variable = { faction_4_change = 0 }
+		politics_party_faction_change = yes
 		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fcf_politics_events.70.b
+		trigger = { check_variable = { current_PCSP = 4 } }
+		set_country_flag = PSF_1938_party_work_marquet
+		set_temp_variable = { target_party_id = 2 }
+		set_temp_variable = { faction_1_change = -2 }
+		set_temp_variable = { faction_2_change = 4 }
+		set_temp_variable = { faction_3_change = -2 }
+		set_temp_variable = { faction_4_change = 0 }
+		politics_party_faction_change = yes
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fcf_politics_events.70.c
+		trigger = { check_variable = { current_PCSP = 9 } }
+		set_country_flag = PSF_1938_party_work_ramadier
+		set_temp_variable = { target_party_id = 2 }
+		set_temp_variable = { faction_1_change = -2 }
+		set_temp_variable = { faction_2_change = -2 }
+		set_temp_variable = { faction_3_change = 4 }
+		set_temp_variable = { faction_4_change = 0 }
+		politics_party_faction_change = yes
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fcf_politics_events.70.d
+		set_country_flag = PSF_1938_party_work_collective
+		set_temp_variable = { target_party_id = 2 }
+		set_temp_variable = { faction_1_change = -4 }
+		set_temp_variable = { faction_2_change = 2 }
+		set_temp_variable = { faction_3_change = 2 }
+		set_temp_variable = { faction_4_change = 0 }
+		politics_party_faction_change = yes
+		ai_chance = { base = 10 }
+	}
+	after = {
+		hidden_effect = {
+			set_country_flag = landscape_PSF_renaudel_ill
+		}
 	}
 }
 
+# PSF 皮埃尔·雷诺德尔逝世
 country_event = {
 	id = fcf_politics_events.71
 	title = fcf_politics_events.71.title
 	desc = fcf_politics_events.71.desc
-
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PSF_renaudel_chain_started
+		has_country_flag = PSF_in_gov
+		has_country_leader = { character = FRA_pierre_renaudel }
+		NOT = { has_country_flag = landscape_PSF_renaudel_dead }
+	}
 	option = {
 		name = fcf_politics_events.71.a
-		ai_chance = { base = 10 }
+		clr_country_flag = landscape_PSF_renaudel_ill
+		set_country_flag = landscape_PSF_renaudel_dead
+		set_country_flag = PSF_succession_pending
+		# 戴亚暂代议长，党魁及正式议长人选待定。
+		promote_character = { character = FRA_marcel_deat ideology = totalist_subtype }
+		FRA_pierre_renaudel = { kill_character = yes }
+		custom_effect_tooltip = PSF_acting_chairman_tt
 
+		ai_chance = { base = 10 }
 	}
 }
 
