@@ -750,6 +750,14 @@ on_actions = {
 			fcf_society_events.17
 		}
 		effect = {
+			if = {
+				limit = {
+					FCF_coop_pool_running = yes
+					NOR = { has_country_flag = coop_draw_watch has_country_flag = coop_draw_pending has_country_flag = coop_stop_open }
+				}
+				set_country_flag = { flag = coop_draw_watch days = 2 }
+				country_event = fcf_economy_events.223
+			}
 		#csp换人cd
 			if = {
 				limit = { has_country_flag = CSP_member_change_cd }

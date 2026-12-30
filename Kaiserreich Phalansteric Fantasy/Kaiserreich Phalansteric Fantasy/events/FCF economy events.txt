@@ -13236,6 +13236,7 @@ country_event = {
 			society_pop_satisfaction_change = yes
 		}
 		trigger = { NOT = { has_country_flag = coop_paid }  NOT = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers } NOT = { check_variable = { economy_power < 10 } } }
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
 		ai_chance = { base = 30 }
 		custom_effect_tooltip = effect_economy
 		add_to_variable = { economy_power = -10 tooltip = economy_power_tt }
@@ -13248,6 +13249,7 @@ country_event = {
 	option = {
 		name = fcf_economy_events.162.b
 		trigger = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_wood_due }  NOT = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers } }
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
 		ai_chance = { base = 35 }
 		custom_effect_tooltip = fcf_economy_events.162.b_tt
 		hidden_effect = {
@@ -13260,6 +13262,7 @@ country_event = {
 	option = {
 		name = fcf_economy_events.162.c
 		trigger = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_wood_due }  NOT = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers } }
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
 		ai_chance = { base = 25 }
 		custom_effect_tooltip = fcf_economy_events.162.c_tt
 		hidden_effect = {
@@ -13272,6 +13275,7 @@ country_event = {
 	option = {
 		name = fcf_economy_events.162.d
 		trigger = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_wood_due }  NOT = { has_completed_focus = FCF_discrepancies_in_the_economic_ledgers } has_country_flag = CGT_investment_fund NOT = { has_completed_focus = FCF_pass_the_martin_act } }
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
 		ai_chance = { base = 50 }
 		custom_effect_tooltip = fcf_economy_events.162.d_tt
 		hidden_effect = {
@@ -13284,6 +13288,7 @@ country_event = {
 	option = {
 		name = fcf_economy_events.162.e
 		trigger = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_wood_due }  has_completed_focus = FCF_discrepancies_in_the_economic_ledgers }
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
 		ai_chance = { base = 40 }
 		custom_effect_tooltip = fcf_economy_events.162.e_tt
 		hidden_effect = {
@@ -13437,7 +13442,7 @@ country_event = {
 	option = {
 		name = fcf_economy_events.166.b
 		trigger = {
-			has_country_flag = coop_district_authorized
+			has_country_flag = coop_district_authorized NOR = { has_country_flag = coop_district_spent has_country_flag = coop_cash_committed has_country_flag = coop_audit_cash_used }
 		}
 		hidden_effect = { add_to_variable = { FCF_coop_deferred_crisis = 4 } }
 		set_temp_variable = { coop_crisis_severity_change = -10 }
@@ -13449,7 +13454,6 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.166.c
-		if = { limit = { has_country_flag = coop_deposits_retained } set_country_flag = coop_only_existing_reserves }
 		trigger = { FCF_coop_fund_uncommitted = yes 
 			has_country_flag = coop_fund_deposited
 			has_country_flag = CGT_investment_fund
@@ -13507,6 +13511,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.166.g
+		custom_effect_tooltip = fcf_economy_events.166.g_consequence
 		ai_chance = { base = 10 }
 	}
 	after = {
@@ -13765,11 +13770,13 @@ country_event = {
 				OR = { has_country_flag = coop_production_investigated has_country_flag = coop_books has_country_flag = coop_borrower }
 			}
 		}
+		hidden_effect = { set_country_flag = coop_account_source }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_personal
 	}
 	option = {
 		name = fcf_economy_events.170.c
+		custom_effect_tooltip = fcf_economy_events.170.c_consequence
 		ai_chance = { base = 10 }
 	}
 	after = {
@@ -13826,7 +13833,7 @@ country_event = {
 		set_temp_variable = { coop_finance_points_change = 1 }
 		FCF_coop_finance_points_change = yes
 		hidden_effect = {
-			if = { limit = { NOT = { has_country_flag = coop_commercial_split } } set_country_flag = coop_commercial_split add_to_variable = { FCF_coop_poisson = 1 } }
+			if = { limit = { NOT = { has_country_flag = coop_commercial_split } } set_country_flag = coop_commercial_split if = { limit = { NOR = { has_country_flag = coop_purchase_reserve } } add_to_variable = { FCF_coop_poisson = 1 } } }
 		}
 	}
 	option = {
@@ -13920,7 +13927,7 @@ country_event = {
 		name = fcf_economy_events.172.c
 		custom_effect_tooltip = fcf_economy_events.172.c_consequence
 		trigger = { NOR = { has_country_flag = coop_handover } }
-		hidden_effect = { if = { limit = { NOT = { has_country_flag = coop_commercial_split } } set_country_flag = coop_commercial_split add_to_variable = { FCF_coop_poisson = 1 } } }
+		hidden_effect = { if = { limit = { NOT = { has_country_flag = coop_commercial_split } } set_country_flag = coop_commercial_split if = { limit = { NOR = { has_country_flag = coop_purchase_reserve } } add_to_variable = { FCF_coop_poisson = 1 } } } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_handover
 		if = {
@@ -13949,6 +13956,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.172.verify
+		custom_effect_tooltip = fcf_economy_events.172.verify_consequence
 		trigger = { has_country_flag = coop_handover }
 		ai_chance = { base = 10 }
 		clr_country_flag = coop_postpone
@@ -14018,6 +14026,7 @@ country_event = {
 				}
 			}
 		}
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_paid
 		FCF_coop_clear_wood_due = yes
@@ -14058,8 +14067,9 @@ country_event = {
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
 		ai_chance = { base = 10 }
-		set_country_flag = coop_term
+		set_country_flag = coop_term set_country_flag = coop_wood_terms
 		FCF_coop_clear_wood_due = yes
 		set_country_flag = coop_wood_due
 		set_variable = { FCF_coop_wood_due = 2 }
@@ -14101,6 +14111,8 @@ country_event = {
 		name = fcf_economy_events.174.c
 		custom_effect_tooltip = fcf_economy_events.174.c_consequence
 		set_country_flag = coop_wood_overdraft
+		hidden_effect = { set_country_flag = coop_account_source }
+		hidden_effect = { set_country_flag = coop_wood_ledger }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_ledger
 	}
@@ -14249,6 +14261,7 @@ country_event = {
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
+		hidden_effect = { set_country_flag = { flag = coop_recent_auto days = 90 } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_carry
 		FCF_coop_clear_auto_due = yes
@@ -14290,6 +14303,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.175.e
+		custom_effect_tooltip = fcf_economy_events.175.e_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_estimate
 	}
@@ -14305,6 +14319,7 @@ country_event = {
 		custom_effect_tooltip = fcf_economy_events.176.a_consequence
 		trigger = { NOT = { has_country_flag = coop_sold }  NOT = { has_country_flag = coop_written } }
 		ai_chance = { base = 10 }
+		FCF_coop_clear_security_due = yes
 		set_country_flag = coop_sold
 
 		custom_effect_tooltip = tooltip_white_line
@@ -14362,7 +14377,7 @@ country_event = {
 		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.176.c_consequence }
 		trigger = { NOT = { has_country_flag = coop_published }  FCF_coop_connected = yes }
 		ai_chance = { base = 10 }
-		set_country_flag = coop_limited
+		set_country_flag = coop_limited set_country_flag = coop_security_report
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized }
 			hidden_effect = {
@@ -14380,6 +14395,7 @@ country_event = {
 		custom_effect_tooltip = fcf_economy_events.176.d_consequence
 		set_country_flag = coop_investment_records
 		set_country_flag = coop_security_checked
+		hidden_effect = { set_country_flag = coop_account_source }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_ledger
 	}
@@ -14404,17 +14420,6 @@ country_event = {
 		}
 		ai_chance = { base = 10 }
 		set_country_flag = coop_term
-		if = {
-			limit = { has_country_flag = coop_crisis_initialized }
-			hidden_effect = {
-				add_to_variable = { FCF_coop_north = 1 }
-			}
-		}
-		else = {
-			hidden_effect = {
-				add_to_variable = { FCF_coop_north_pending = 1 }
-			}
-		}
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized }
 			set_temp_variable = { coop_finance_points_change = 1 }
@@ -14453,7 +14458,7 @@ country_event = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
 		ai_chance = { base = 10 }
-		set_country_flag = coop_advance
+		set_country_flag = coop_advance set_country_flag = { flag = coop_recent_stock days = 90 }
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized }
 			if = {
@@ -14559,6 +14564,7 @@ country_event = {
 			}
 		}
 		ai_chance = { base = 10 }
+		FCF_coop_clear_security_due = yes
 		set_country_flag = coop_written
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized }
@@ -14593,8 +14599,24 @@ country_event = {
 	option = {
 		name = fcf_economy_events.177.e
 		custom_effect_tooltip = fcf_economy_events.177.e_consequence
+		hidden_effect = { set_country_flag = coop_account_source }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_ledger
+		if = {
+			limit = { OR = { has_country_flag = coop_records has_country_flag = coop_finance_investigated has_country_flag = coop_review has_country_flag = coop_security_checked } FCF_coop_connected = yes NOR = { has_country_flag = coop_evidence_delivered } }
+			set_country_flag = coop_evidence_delivered
+			if = {
+				limit = { has_country_flag = coop_crisis_initialized }
+				hidden_effect = {
+					add_to_variable = { FCF_coop_north = 1 }
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_to_variable = { FCF_coop_north_pending = 1 }
+				}
+			}
+		}
 	}
 }
 
@@ -14826,6 +14848,7 @@ country_event = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
 		if = { limit = { NOR = { has_country_flag = coop_bank_crisis_triggered } } set_country_flag = coop_payroll_booked }
+		hidden_effect = { set_country_flag = { flag = coop_recent_glass days = 90 } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_wages
 		FCF_coop_clear_glass_due = yes
@@ -14930,6 +14953,7 @@ country_event = {
 	desc = fcf_economy_events.183.desc
 	option = {
 		name = fcf_economy_events.183.a
+		custom_effect_tooltip = fcf_economy_events.183.a_consequence
 		trigger = { FCF_coop_union = yes }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_witness
@@ -14950,6 +14974,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.183.d
+		custom_effect_tooltip = fcf_economy_events.183.d_consequence
 		ai_chance = { base = 10 }
 	}
 }
@@ -15099,6 +15124,7 @@ country_event = {
 		name = fcf_economy_events.185.c
 		custom_effect_tooltip = fcf_economy_events.185.c_consequence
 		trigger = { OR = { has_country_flag = coop_production_investigated has_country_flag = coop_books has_country_flag = coop_borrower } }
+		hidden_effect = { set_country_flag = coop_account_source }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_ledger
 	}
@@ -15112,13 +15138,15 @@ country_event = {
 	option = {
 		name = fcf_economy_events.186.a
 		custom_effect_tooltip = fcf_economy_events.186.a_consequence
-		trigger = { NOT = { check_variable = { economy_power < 10 } } NOT = { OR = { has_country_flag = coop_paid has_country_flag = coop_advance } } }
+		trigger = { NOT = { check_variable = { economy_power < 10 } } NOT = { OR = { has_country_flag = coop_paid has_country_flag = coop_wood_bridge } } }
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
 		set_country_flag = coop_wood_bridge
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
+		hidden_effect = { set_country_flag = coop_wood_ledger }
 		ai_chance = { base = 10 }
-		set_country_flag = coop_advance
+		
 		FCF_coop_clear_wood_due = yes
 		set_country_flag = coop_wood_due
 		set_variable = { FCF_coop_wood_due = 2 }
@@ -15147,6 +15175,8 @@ country_event = {
 	option = {
 		name = fcf_economy_events.186.b
 		custom_effect_tooltip = fcf_economy_events.186.b_consequence
+		hidden_effect = { set_country_flag = { flag = coop_recent_wood days = 90 } }
+		hidden_effect = { set_country_flag = coop_wood_ledger }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_wood_priority
 	}
@@ -15218,6 +15248,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.187.d
+		custom_effect_tooltip = fcf_economy_events.187.d_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_estimate
 	}
@@ -15317,7 +15348,7 @@ country_event = {
 
 		ai_chance = { base = 10 }
 		set_country_flag = coop_halt
-		FCF_coop_clear_glass_due = yes
+		FCF_coop_clear_glass_due = yes clr_country_flag = coop_assume_wages
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_society
@@ -15462,9 +15493,10 @@ country_event = {
 	desc = fcf_economy_events.192.desc
 	option = {
 		name = fcf_economy_events.192.a
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.192.a_consequence }
+		custom_effect_tooltip = fcf_economy_events.192.a_consequence
 		ai_chance = { base = 10 }
-		set_country_flag = coop_cash
+		set_country_flag = coop_district_authorized
+		set_country_flag = coop_central_call
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_society
@@ -15476,12 +15508,13 @@ country_event = {
 		set_temp_variable = { pop_satisfaction_army_change = 0 }
 		society_pop_satisfaction_change = yes
 		hidden_effect = {
-			add_to_variable = { FCF_coop_north = 1 }
+			add_to_variable = { FCF_coop_poisson = 1 }
+			add_to_variable = { FCF_coop_north = -1 }
 		}
 	}
 	option = {
 		name = fcf_economy_events.192.b
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.192.b_consequence }
+		custom_effect_tooltip = fcf_economy_events.192.b_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_local
 
@@ -15495,7 +15528,7 @@ country_event = {
 		set_temp_variable = { pop_satisfaction_army_change = 0 }
 		society_pop_satisfaction_change = yes
 		hidden_effect = {
-			add_to_variable = { FCF_coop_poisson = 1 }
+			add_to_variable = { FCF_coop_north = 1 }
 		}
 	}
 	option = {
@@ -15512,16 +15545,18 @@ country_event = {
 		ai_chance = { base = 10 }
 		set_country_flag = coop_cash
 		hidden_effect = {
-			add_to_variable = { FCF_coop_poisson = 1 }
+			if = { limit = { NOR = { has_country_flag = coop_commercial_split } } add_to_variable = { FCF_coop_poisson = 1 } }
 		}
 	}
 	option = {
 		name = fcf_economy_events.192.d
+		custom_effect_tooltip = fcf_economy_events.192.d_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_draft
 	}
 	option = {
 		name = fcf_economy_events.192.ringfence
+		custom_effect_tooltip = fcf_economy_events.192.ringfence_consequence
 		trigger = { has_country_flag = coop_district }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_small_deposits_protected
@@ -15539,9 +15574,10 @@ country_event = {
 	desc = { trigger = { NOT = { has_country_flag = coop_rural } } text = fcf_economy_events.193.desc }
 	option = {
 		name = fcf_economy_events.193.a
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.193.a_consequence }
+		custom_effect_tooltip = fcf_economy_events.193.a_consequence
 		if = { limit = { has_country_flag = coop_rural } set_country_flag = coop_by_size }
 		set_country_flag = coop_shoe_order
+		hidden_effect = { set_country_flag = { flag = coop_recent_stock days = 90 } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_orders
 		set_country_flag = coop_purchase_done
@@ -15556,7 +15592,7 @@ country_event = {
 		set_temp_variable = { pop_satisfaction_army_change = 0 }
 		society_pop_satisfaction_change = yes
 		hidden_effect = {
-			add_to_variable = { FCF_coop_poisson = 1 }
+			if = { limit = { FCF_coop_shoe_demand = yes FCF_coop_purchase_funded = yes } add_to_variable = { FCF_coop_poisson = 1 } }
 		}
 		set_temp_variable = { coop_consumption_points_change = 1 }
 		FCF_coop_consumption_points_change = yes
@@ -15567,6 +15603,8 @@ country_event = {
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
+		trigger = { FCF_coop_shoe_demand = yes FCF_coop_purchase_funded = yes }
+		hidden_effect = { set_country_flag = { flag = coop_recent_stock days = 90 } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_buyout
 		FCF_coop_clear_stock_due = yes
@@ -15605,9 +15643,8 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.193.c
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.193.c_consequence }
+		custom_effect_tooltip = fcf_economy_events.193.c_consequence
 		ai_chance = { base = 10 }
-		set_country_flag = coop_local
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_society
@@ -15619,7 +15656,7 @@ country_event = {
 		set_temp_variable = { pop_satisfaction_army_change = 0 }
 		society_pop_satisfaction_change = yes
 		hidden_effect = {
-			add_to_variable = { FCF_coop_north = 1 }
+			if = { limit = { NOR = { has_country_flag = coop_local } } set_country_flag = coop_local add_to_variable = { FCF_coop_north = 1 } }
 		}
 	}
 	option = {
@@ -15637,9 +15674,8 @@ country_event = {
 	desc = fcf_economy_events.194.desc
 	option = {
 		name = fcf_economy_events.194.a
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.194.a_consequence }
+		custom_effect_tooltip = fcf_economy_events.194.a_consequence
 		ai_chance = { base = 10 }
-		set_country_flag = coop_access
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_society
@@ -15651,15 +15687,15 @@ country_event = {
 		set_temp_variable = { pop_satisfaction_army_change = 0 }
 		society_pop_satisfaction_change = yes
 		hidden_effect = {
-			add_to_variable = { FCF_coop_north = 1 }
+			if = { limit = { NOR = { has_country_flag = coop_access } } set_country_flag = coop_access add_to_variable = { FCF_coop_north = 1 } }
 		}
 	}
 	option = {
 		name = fcf_economy_events.194.b
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.194.b_consequence }
+		custom_effect_tooltip = fcf_economy_events.194.b_consequence
 		trigger = { NOR = { has_country_flag = coop_regional_review }  NOT = { has_country_flag = coop_independent }  NOT = { check_variable = { economy_power < 10 } } }
 		ai_chance = { base = 10 }
-		set_country_flag = coop_access
+		hidden_effect = { if = { limit = { NOR = { has_country_flag = coop_access } } set_country_flag = coop_access add_to_variable = { FCF_coop_north = 1 } } }
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_society
@@ -15680,14 +15716,11 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.194.c
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.194.c_consequence }
+		custom_effect_tooltip = fcf_economy_events.194.c_consequence
 		ai_chance = { base = 10 }
-		set_country_flag = coop_access
+		set_country_flag = coop_purchase_recusal
 		hidden_effect = {
 			add_to_variable = { FCF_coop_poisson = -1 }
-		}
-		hidden_effect = {
-			add_to_variable = { FCF_coop_north = 1 }
 		}
 	}
 	option = {
@@ -15706,9 +15739,9 @@ country_event = {
 	desc = fcf_economy_events.195.desc
 	option = {
 		name = fcf_economy_events.195.a
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.195.a_consequence }
-		set_country_flag = coop_local_exit
+		custom_effect_tooltip = fcf_economy_events.195.a_consequence
 		ai_chance = { base = 10 }
+		set_country_flag = copp_local_exit
 		set_country_flag = coop_local
 
 		custom_effect_tooltip = tooltip_white_line
@@ -15721,7 +15754,7 @@ country_event = {
 		set_temp_variable = { pop_satisfaction_army_change = 0 }
 		society_pop_satisfaction_change = yes
 		hidden_effect = {
-			add_to_variable = { FCF_coop_north = 1 }
+			if = { limit = { NOR = { has_country_flag = coop_local } } set_country_flag = coop_local add_to_variable = { FCF_coop_north = 1 } }
 		}
 	}
 	option = {
@@ -15730,9 +15763,6 @@ country_event = {
 		set_country_flag = coop_queued_creditors
 		ai_chance = { base = 10 }
 		set_country_flag = coop_favored
-		hidden_effect = {
-			add_to_variable = { FCF_coop_north = 1 }
-		}
 		if = {
 			limit = { NOT = { has_country_flag = coop_crisis_resolved } }
 			set_temp_variable = { coop_crisis_severity_change = -2 }
@@ -15747,7 +15777,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.195.c
-		if = { limit = { FCF_coop_connected = yes } custom_effect_tooltip = fcf_economy_events.195.c_consequence }
+		custom_effect_tooltip = fcf_economy_events.195.c_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_rule
 
@@ -15760,19 +15790,17 @@ country_event = {
 		set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.5 }
 		set_temp_variable = { pop_satisfaction_army_change = 0 }
 		society_pop_satisfaction_change = yes
-		hidden_effect = {
-			add_to_variable = { FCF_coop_poisson = 1 }
-		}
 	}
 	option = {
 		name = fcf_economy_events.195.d
 		custom_effect_tooltip = fcf_economy_events.195.d_consequence
 		trigger = { NOT = { has_country_flag = coop_purchase_done } }
 		set_country_flag = coop_purchase_batch
+		hidden_effect = { set_country_flag = { flag = coop_recent_stock days = 90 } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_purchase_done
 		hidden_effect = {
-			add_to_variable = { FCF_coop_poisson = 1 }
+			if = { limit = { has_country_flag = coop_district FCF_coop_purchase_funded = yes NOR = { has_country_flag = coop_override } } set_country_flag = coop_district_purchase_support add_to_variable = { FCF_coop_poisson = 1 } }
 		}
 		set_temp_variable = { coop_consumption_points_change = 1 }
 		FCF_coop_consumption_points_change = yes
@@ -15782,11 +15810,9 @@ country_event = {
 		custom_effect_tooltip = fcf_economy_events.195.e_consequence
 		trigger = { has_country_flag = coop_purchase_done }
 		set_country_flag = coop_station_arrival
+		hidden_effect = { set_country_flag = { flag = coop_recent_stock days = 90 } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_shoe_order
-		hidden_effect = {
-			add_to_variable = { FCF_coop_poisson = 1 }
-		}
 	}
 }
 
@@ -15842,6 +15868,7 @@ country_event = {
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
+		clr_country_flag = coop_district_authorized
 		set_country_flag = coop_district_spent
 		set_country_flag = coop_member_funds_used
 		ai_chance = { base = 10 }
@@ -15876,7 +15903,7 @@ country_event = {
 		name = fcf_economy_events.196.c
 		custom_effect_tooltip = fcf_economy_events.196.c_consequence
 		set_country_flag = coop_signed_guarantee
-		trigger = { FCF_coop_offer_c = yes }
+		trigger = { NOR = { has_country_flag = coop_stock_loss has_country_flag = coop_stock_settled }  FCF_coop_offer_c = yes }
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
@@ -16018,6 +16045,7 @@ country_event = {
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
+		clr_country_flag = coop_district_authorized
 		set_country_flag = coop_district_spent
 		set_country_flag = coop_member_funds_used
 		ai_chance = { base = 10 }
@@ -16052,7 +16080,7 @@ country_event = {
 		name = fcf_economy_events.197.c
 		custom_effect_tooltip = fcf_economy_events.197.c_consequence
 		set_country_flag = coop_signed_guarantee
-		trigger = { has_country_flag = coop_defer FCF_coop_offer_c = yes }
+		trigger = { NOR = { has_country_flag = coop_stock_loss has_country_flag = coop_stock_settled }  has_country_flag = coop_defer FCF_coop_offer_c = yes }
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
@@ -16180,6 +16208,7 @@ country_event = {
 		trigger = { has_country_flag = coop_compact FCF_coop_delivery_pending = yes FCF_coop_delivery_channel = no }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_breach
+		hidden_effect = { if = { limit = { has_country_flag = coop_member_funds_used } add_to_variable = { FCF_coop_poisson = -1 } } }
 
 		custom_effect_tooltip = tooltip_white_line
 		custom_effect_tooltip = effect_society
@@ -16193,6 +16222,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.197.i
+		custom_effect_tooltip = fcf_economy_events.197.i_consequence
 		trigger = { NOR = { has_country_flag = coop_compact has_country_flag = coop_limited_aid } }
 		ai_chance = { base = 10 }
 	}
@@ -16225,7 +16255,7 @@ country_event = {
 		custom_effect_tooltip = fcf_economy_events.198.b_consequence
 		set_country_flag = coop_audit_narrow
 		ai_chance = { base = 10 }
-		set_country_flag = coop_recent
+		# 按各笔业务的90日记录限定范围
 	}
 	option = {
 		name = fcf_economy_events.198.c
@@ -16246,31 +16276,15 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.199
 	is_triggered_only = yes
-	trigger = { OR = { has_country_flag = coop_wood_due has_country_flag = coop_paid has_country_flag = coop_wood_bridge has_country_flag = coop_wood_priority has_country_flag = coop_wood_overdraft }  }
+	trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } OR = { has_country_flag = coop_recent_wood } }  OR = { has_country_flag = coop_wood_due has_country_flag = coop_paid has_country_flag = coop_wood_bridge has_country_flag = coop_wood_priority has_country_flag = coop_wood_overdraft }  }
 	title = fcf_economy_events.199.title
 	desc = fcf_economy_events.199.desc
 	option = {
 		name = fcf_economy_events.199.a
-		trigger = { OR = { has_country_flag = coop_wood_due has_country_flag = coop_wood_bridge } NOR = { has_country_flag = coop_wood_loss }  OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep has_country_flag = coop_ledger }
-			AND = {
-				NOT = { has_country_flag = coop_paid }
-				OR = {
-					OR = { has_country_flag = coop_production_investigated has_country_flag = coop_books has_country_flag = coop_borrower }
-					has_country_flag = coop_deep
-				}
-			}
-		}
+		trigger = { has_country_flag = coop_wood_due has_country_flag = coop_wood_ledger OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_wood_priority has_country_flag = coop_wood_overdraft } OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep has_country_flag = coop_recent_wood } NOR = { has_country_flag = coop_paid has_country_flag = coop_wood_loss } OR = { AND = { NOR = { has_country_flag = coop_bank_crisis_triggered } } AND = { OR = { has_country_flag = coop_direct has_country_flag = coop_direct_payment has_country_flag = coop_settle_ok } } } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_wood } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { OR = { has_country_flag = coop_wood_due has_country_flag = coop_wood_bridge } NOR = { has_country_flag = coop_wood_loss }  OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep has_country_flag = coop_ledger }
-				AND = {
-					NOT = { has_country_flag = coop_paid }
-					OR = {
-						OR = { has_country_flag = coop_production_investigated has_country_flag = coop_books has_country_flag = coop_borrower }
-						has_country_flag = coop_deep
-					}
-				}
-			}
+			limit = { has_country_flag = coop_wood_due has_country_flag = coop_wood_ledger OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_wood_priority has_country_flag = coop_wood_overdraft } OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep has_country_flag = coop_recent_wood } NOR = { has_country_flag = coop_paid has_country_flag = coop_wood_loss } OR = { AND = { NOR = { has_country_flag = coop_bank_crisis_triggered } } AND = { OR = { has_country_flag = coop_direct has_country_flag = coop_direct_payment has_country_flag = coop_settle_ok } } } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_wood } }
 			custom_effect_tooltip = fcf_economy_events.199.a_consequence
 			set_country_flag = coop_paid
 			FCF_coop_clear_wood_due = yes
@@ -16290,15 +16304,15 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.199.b
-		trigger = { has_country_flag = coop_wood_due NOR = { has_country_flag = coop_wood_loss has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood }  AND = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_loan_ok } } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_wood } has_country_flag = coop_wood_due NOR = { has_country_flag = coop_wood_loss has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood }  AND = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_loan_ok } } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_wood_due NOR = { has_country_flag = coop_wood_loss has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood }  AND = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_loan_ok } } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_wood } has_country_flag = coop_wood_due NOR = { has_country_flag = coop_wood_loss has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood }  AND = { NOT = { has_country_flag = coop_paid } NOT = { has_country_flag = coop_loan_ok } } }
 			custom_effect_tooltip = fcf_economy_events.199.b_consequence
 			if = {
 				limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 			}
-			set_country_flag = coop_term
+			set_country_flag = coop_term set_country_flag = coop_wood_terms
 			FCF_coop_clear_wood_due = yes
 			set_country_flag = coop_wood_due
 			set_variable = { FCF_coop_wood_due = 2 }
@@ -16324,6 +16338,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.199.c
+		custom_effect_tooltip = fcf_economy_events.199.c_consequence
 		ai_chance = { base = 10 }
 	}
 }
@@ -16331,37 +16346,35 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.200
 	is_triggered_only = yes
-	trigger = { OR = { has_country_flag = coop_stock_due has_country_flag = coop_stock has_country_flag = coop_purchase_done has_country_flag = coop_buyout has_country_flag = coop_shoe_order }  }
+	trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } OR = { has_country_flag = coop_recent_stock } }  OR = { has_country_flag = coop_stock_due has_country_flag = coop_stock has_country_flag = coop_purchase_done has_country_flag = coop_buyout has_country_flag = coop_shoe_order }  }
 	title = fcf_economy_events.200.title
 	desc = fcf_economy_events.200.desc
 	option = {
 		name = fcf_economy_events.200.a
-		trigger = { has_country_flag = coop_sale
-			AND = { FCF_coop_demand_proven = yes has_country_flag = coop_stock_due }
-		}
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_sale
+			AND = { FCF_coop_demand_proven = yes has_country_flag = coop_stock_due } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_sale
-				AND = { FCF_coop_demand_proven = yes has_country_flag = coop_stock_due }
-			}
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_sale
+			AND = { FCF_coop_demand_proven = yes has_country_flag = coop_stock_due } }
 			custom_effect_tooltip = fcf_economy_events.200.a_consequence
 			set_country_flag = coop_stock_settled
 			set_country_flag = coop_sale
-			FCF_coop_clear_stock_due = yes
+			FCF_coop_clear_stock_due = yes clr_country_flag = coop_assume_purchase
 		}
 		else = { custom_effect_tooltip = FCF_coop_audit_changed_tt }
 	}
 	option = {
 		name = fcf_economy_events.200.b
-		trigger = { NOR = { has_country_flag = coop_stock_consent has_country_flag = coop_hold_batch has_country_flag = coop_stock_renew }  has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled }  OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep has_country_flag = coop_purchase }  NOT = { has_country_flag = coop_settle_ok } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } NOR = { has_country_flag = coop_stock_consent has_country_flag = coop_hold_batch has_country_flag = coop_stock_renew }  has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled }  OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep has_country_flag = coop_purchase }  NOT = { has_country_flag = coop_settle_ok } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { NOR = { has_country_flag = coop_stock_consent has_country_flag = coop_hold_batch has_country_flag = coop_stock_renew }  has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled }  OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep has_country_flag = coop_purchase }  NOT = { has_country_flag = coop_settle_ok } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } NOR = { has_country_flag = coop_stock_consent has_country_flag = coop_hold_batch has_country_flag = coop_stock_renew }  has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled }  OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep has_country_flag = coop_purchase }  NOT = { has_country_flag = coop_settle_ok } }
 			custom_effect_tooltip = fcf_economy_events.200.b_consequence
 			if = {
 				limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 			}
-			set_country_flag = coop_delayed
+			set_country_flag = coop_delayed set_country_flag = coop_stock_ledger
 			FCF_coop_clear_stock_due = yes
 			set_country_flag = coop_stock_due
 			set_variable = { FCF_coop_stock_due = 2 }
@@ -16387,18 +16400,19 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.200.c
+		custom_effect_tooltip = fcf_economy_events.200.c_consequence
 		set_country_flag = coop_stock_checked
 		ai_chance = { base = 10 }
-		set_country_flag = coop_ledger
+		set_country_flag = coop_stock_ledger
 	}
 	option = {
 		name = fcf_economy_events.200.reconcile
-		trigger = { has_country_flag = coop_stock_due has_country_flag = coop_buyout has_country_flag = coop_settle_ok OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep } NOR = { has_country_flag = coop_stock_settled } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_stock_due has_country_flag = coop_buyout has_country_flag = coop_settle_ok OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep } NOR = { has_country_flag = coop_stock_settled } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_stock_due has_country_flag = coop_buyout has_country_flag = coop_settle_ok OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep } NOR = { has_country_flag = coop_stock_settled } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_stock_due has_country_flag = coop_buyout has_country_flag = coop_settle_ok OR = { has_country_flag = coop_audit_goods has_country_flag = coop_deep } NOR = { has_country_flag = coop_stock_settled } }
 			set_country_flag = coop_reconcile_requested
-			set_country_flag = coop_ledger
+			set_country_flag = coop_stock_ledger
 			custom_effect_tooltip = FCF_coop_choice_200_reconcile
 		}
 		else = { custom_effect_tooltip = FCF_coop_audit_changed_tt }
@@ -16408,22 +16422,22 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.201
 	is_triggered_only = yes
-	trigger = { OR = { has_country_flag = coop_guarantee_due has_country_flag = coop_guarantee_signed has_country_flag = coop_open_guarantee }  }
+	trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } OR = { has_country_flag = coop_recent_guarantee } }  OR = { has_country_flag = coop_guarantee_due has_country_flag = coop_guarantee_signed has_country_flag = coop_open_guarantee }  }
 	title = fcf_economy_events.201.title
 	desc = fcf_economy_events.201.desc
 	option = {
 		name = fcf_economy_events.201.a
-		trigger = { NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff }  has_country_flag = coop_guarantee_due }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff }  has_country_flag = coop_guarantee_due }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff }  has_country_flag = coop_guarantee_due }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff }  has_country_flag = coop_guarantee_due }
 			set_country_flag = coop_honored
 			clr_country_flag = coop_open_guarantee
 			set_country_flag = coop_recourse_due
 			FCF_coop_clear_guarantee_due = yes
-			set_variable = { FCF_coop_shock = 2 }
 			if = {
 				limit = { NOR = { has_country_flag = coop_guarantee_postponed } }
+				add_to_variable = { FCF_coop_shock = 2 }
 				if = {
 					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
 					set_temp_variable = { coop_crisis_severity_change = 2 }
@@ -16441,10 +16455,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.201.b
-		trigger = { has_country_flag = coop_guarantee_due  NOT = { has_country_flag = coop_writeoff }  OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep }  NOT = { has_country_flag = coop_honored } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } has_country_flag = coop_guarantee_due  NOT = { has_country_flag = coop_writeoff }  OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep }  NOT = { has_country_flag = coop_honored } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_guarantee_due  NOT = { has_country_flag = coop_writeoff }  OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep }  NOT = { has_country_flag = coop_honored } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } has_country_flag = coop_guarantee_due  NOT = { has_country_flag = coop_writeoff }  OR = { has_country_flag = coop_audit_fund has_country_flag = coop_deep }  NOT = { has_country_flag = coop_honored } }
 			custom_effect_tooltip = fcf_economy_events.201.b_consequence
 			if = {
 				limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
@@ -16473,17 +16487,17 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.202
 	is_triggered_only = yes
-	trigger = { OR = { has_country_flag = coop_wages has_country_flag = coop_guarantee_due has_country_flag = coop_buyout has_country_flag = coop_favored has_country_flag = coop_advance }  }
+	trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } OR = { has_country_flag = coop_recent_stock has_country_flag = coop_recent_glass has_country_flag = coop_recent_guarantee } }  OR = { has_country_flag = coop_glass_due has_country_flag = coop_stock_due has_country_flag = coop_guarantee_due has_country_flag = coop_buyout has_country_flag = coop_favored has_country_flag = coop_advance }  }
 	title = { trigger = { has_country_flag = coop_levi_out } text = fcf_economy_events.202.alternate }
 	title = { trigger = { NOT = { has_country_flag = coop_levi_out } } text = fcf_economy_events.202.title }
 	desc = { trigger = { has_country_flag = coop_levi_out } text = fcf_economy_events.202.other }
 	desc = { trigger = { NOT = { has_country_flag = coop_levi_out } } text = fcf_economy_events.202.desc }
 	option = {
 		name = fcf_economy_events.202.a
-		trigger = { AND = { FCF_coop_union = yes has_country_flag = coop_wages } }
+		trigger = { has_country_flag = coop_glass_jobs has_country_flag = coop_glass_due NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid has_country_flag = coop_wage_help has_country_flag = coop_payroll_advanced has_country_flag = coop_assume_wages } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_glass } AND = { FCF_coop_union = yes has_country_flag = coop_wages } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { AND = { FCF_coop_union = yes has_country_flag = coop_wages } }
+			limit = { has_country_flag = coop_glass_jobs has_country_flag = coop_glass_due NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid has_country_flag = coop_wage_help has_country_flag = coop_payroll_advanced has_country_flag = coop_assume_wages } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_glass } AND = { FCF_coop_union = yes has_country_flag = coop_wages } }
 			custom_effect_tooltip = fcf_economy_events.202.a_consequence
 			set_country_flag = coop_assume
 			set_country_flag = coop_assume_wages
@@ -16492,10 +16506,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.202.b
-		trigger = { has_country_flag = coop_purchase_done }
+		trigger = { OR = { has_country_flag = coop_purchase_done has_country_flag = coop_buyout } has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_loss has_country_flag = coop_assume_purchase } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_purchase_done }
+			limit = { OR = { has_country_flag = coop_purchase_done has_country_flag = coop_buyout } has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_loss has_country_flag = coop_assume_purchase } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } }
 			custom_effect_tooltip = fcf_economy_events.202.b_consequence
 			set_country_flag = coop_assume
 			set_country_flag = coop_assume_purchase
@@ -16510,10 +16524,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.202.countersign
-		trigger = { has_country_flag = coop_reconcile_requested has_country_flag = coop_stock_due has_country_flag = coop_purchase_done has_country_flag = coop_revised NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_override } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_reconcile_requested has_country_flag = coop_stock_due has_country_flag = coop_purchase_done has_country_flag = coop_revised NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_override } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_reconcile_requested has_country_flag = coop_stock_due has_country_flag = coop_purchase_done has_country_flag = coop_revised NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_override } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_reconcile_requested has_country_flag = coop_stock_due has_country_flag = coop_purchase_done has_country_flag = coop_revised NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_override } }
 			set_country_flag = coop_stock_consent
 			custom_effect_tooltip = FCF_coop_choice_202_countersign
 		}
@@ -16524,15 +16538,15 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.203
 	is_triggered_only = yes
-	trigger = { OR = { has_country_flag = coop_limited has_country_flag = coop_concealed has_country_flag = coop_personal } NOT = { has_country_flag = coop_published } }
+	trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } OR = { has_country_flag = coop_recent_wood has_country_flag = coop_recent_stock has_country_flag = coop_recent_glass has_country_flag = coop_recent_auto has_country_flag = coop_recent_guarantee } }  OR = { has_country_flag = coop_security_report has_country_flag = coop_concealed has_country_flag = coop_personal has_country_flag = coop_override has_country_flag = coop_breach } FCF_coop_audit_proof = yes NOT = { has_country_flag = coop_published } }
 	title = fcf_economy_events.203.title
 	desc = fcf_economy_events.203.desc
 	option = {
 		name = fcf_economy_events.203.a
-		trigger = { OR = { has_country_flag = coop_old_copy has_country_flag = coop_audit_fund has_country_flag = coop_audit_goods has_country_flag = coop_records has_country_flag = coop_ledger has_country_flag = coop_independent }  OR = { has_country_flag = coop_deep has_country_flag = coop_renew has_country_flag = coop_delayed } }
+		trigger = { FCF_coop_audit_proof = yes OR = { has_country_flag = coop_old_copy has_country_flag = coop_audit_fund has_country_flag = coop_audit_goods has_country_flag = coop_records has_country_flag = coop_account_source has_country_flag = coop_independent }  OR = { has_country_flag = coop_deep has_country_flag = coop_renew has_country_flag = coop_delayed } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { OR = { has_country_flag = coop_old_copy has_country_flag = coop_audit_fund has_country_flag = coop_audit_goods has_country_flag = coop_records has_country_flag = coop_ledger has_country_flag = coop_independent }  OR = { has_country_flag = coop_deep has_country_flag = coop_renew has_country_flag = coop_delayed } }
+			limit = { FCF_coop_audit_proof = yes OR = { has_country_flag = coop_old_copy has_country_flag = coop_audit_fund has_country_flag = coop_audit_goods has_country_flag = coop_records has_country_flag = coop_account_source has_country_flag = coop_independent }  OR = { has_country_flag = coop_deep has_country_flag = coop_renew has_country_flag = coop_delayed } }
 			custom_effect_tooltip = fcf_economy_events.203.a_consequence
 			set_country_flag = coop_public_evidence
 			set_country_flag = coop_published
@@ -16546,7 +16560,8 @@ country_event = {
 			set_temp_variable = { pop_satisfaction_army_change = 0 }
 			society_pop_satisfaction_change = yes
 			hidden_effect = {
-				add_to_variable = { FCF_coop_north = -1 }
+				if = { limit = { has_country_flag = coop_override NOR = { has_country_flag = coop_breach } has_country_flag = coop_member_funds_used } add_to_variable = { FCF_coop_poisson = -1 } }
+				else_if = { limit = { has_country_flag = coop_regional_review has_country_flag = coop_concealed } add_to_variable = { FCF_coop_north = -1 } }
 			}
 		}
 		else = { custom_effect_tooltip = FCF_coop_audit_changed_tt }
@@ -16555,14 +16570,14 @@ country_event = {
 		name = fcf_economy_events.203.b
 		custom_effect_tooltip = fcf_economy_events.203.b_consequence
 		ai_chance = { base = 10 }
-		set_country_flag = coop_limited
+		set_country_flag = coop_appendix_restricted
 	}
 	option = {
 		name = fcf_economy_events.203.c
-		trigger = { FCF_coop_connected = yes  NOT = { has_country_flag = coop_bank_crisis_triggered } }
+		trigger = { FCF_coop_audit_proof = yes OR = { has_country_flag = coop_old_copy has_country_flag = coop_evidence_delivered } NOR = { has_country_flag = coop_concealed } FCF_coop_connected = yes  NOT = { has_country_flag = coop_bank_crisis_triggered } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { FCF_coop_connected = yes  NOT = { has_country_flag = coop_bank_crisis_triggered } }
+			limit = { FCF_coop_audit_proof = yes OR = { has_country_flag = coop_old_copy has_country_flag = coop_evidence_delivered } NOR = { has_country_flag = coop_concealed } FCF_coop_connected = yes  NOT = { has_country_flag = coop_bank_crisis_triggered } }
 			custom_effect_tooltip = fcf_economy_events.203.c_consequence
 			set_country_flag = coop_concealed
 		}
@@ -16579,17 +16594,17 @@ country_event = {
 	desc = { trigger = { NOT = { FCF_coop_audit_open = no } } text = fcf_economy_events.204.desc }
 	option = {
 		name = fcf_economy_events.204.a
-		trigger = { NOR = { has_country_flag = coop_writeoff } OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund has_country_flag = coop_ledger } OR = { AND = { has_country_flag = coop_honored OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_records has_country_flag = coop_old_copy } } AND = { has_country_flag = coop_guarantee_due has_country_flag = coop_open_guarantee has_country_flag = coop_deep OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_records has_country_flag = coop_old_copy } } } }
+		trigger = { OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_guarantee_priority has_country_flag = coop_renew } OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } NOR = { has_country_flag = coop_writeoff } OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund } OR = { AND = { has_country_flag = coop_honored OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_guarantee_priority has_country_flag = coop_old_copy } } AND = { has_country_flag = coop_guarantee_due has_country_flag = coop_open_guarantee has_country_flag = coop_deep OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_guarantee_priority has_country_flag = coop_old_copy } } } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { NOR = { has_country_flag = coop_writeoff } OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund has_country_flag = coop_ledger } OR = { AND = { has_country_flag = coop_honored OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_records has_country_flag = coop_old_copy } } AND = { has_country_flag = coop_guarantee_due has_country_flag = coop_open_guarantee has_country_flag = coop_deep OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_records has_country_flag = coop_old_copy } } } }
+			limit = { OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_guarantee_priority has_country_flag = coop_renew } OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund } OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } NOR = { has_country_flag = coop_writeoff } OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund } OR = { AND = { has_country_flag = coop_honored OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_guarantee_priority has_country_flag = coop_old_copy } } AND = { has_country_flag = coop_guarantee_due has_country_flag = coop_open_guarantee has_country_flag = coop_deep OR = { has_country_flag = coop_guarantee_checked has_country_flag = coop_guarantee_postponed has_country_flag = coop_guarantee_priority has_country_flag = coop_old_copy } } } }
 			custom_effect_tooltip = fcf_economy_events.204.a_consequence
 			set_country_flag = coop_writeoff
 			clr_country_flag = coop_open_guarantee
 			if = { limit = { has_country_flag = coop_honored } clr_country_flag = coop_recourse_due set_country_flag = coop_recourse_retained }
 			FCF_coop_clear_guarantee_due = yes
 			if = {
-				limit = { NOR = { has_country_flag = coop_guarantee_postponed } NOT = { AND = { has_country_flag = coop_guarantee_checked has_country_flag = coop_honored } } }
+				limit = { check_variable = { FCF_coop_shock < 4 } NOR = { has_country_flag = coop_guarantee_postponed } NOT = { AND = { has_country_flag = coop_guarantee_checked has_country_flag = coop_honored } } }
 				if = {
 					limit = { OR = { AND = { has_country_flag = coop_honored check_variable = { FCF_coop_shock = 2 } } AND = { has_country_flag = coop_guarantee_checked } } }
 					if = {
@@ -16623,10 +16638,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.b
-		trigger = { NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff has_country_flag = coop_crisis_resolved } has_country_flag = coop_guarantee_due OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund has_country_flag = coop_ledger } OR = { has_country_flag = coop_term has_country_flag = coop_renew has_country_flag = coop_guarantee_priority } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff has_country_flag = coop_crisis_resolved } has_country_flag = coop_guarantee_due OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund has_country_flag = coop_ledger } OR = { has_country_flag = coop_renew has_country_flag = coop_guarantee_priority has_country_flag = coop_guarantee_checked } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff has_country_flag = coop_crisis_resolved } has_country_flag = coop_guarantee_due OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund has_country_flag = coop_ledger } OR = { has_country_flag = coop_term has_country_flag = coop_renew has_country_flag = coop_guarantee_priority } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff has_country_flag = coop_crisis_resolved } has_country_flag = coop_guarantee_due OR = { has_country_flag = coop_deep has_country_flag = coop_audit_fund has_country_flag = coop_ledger } OR = { has_country_flag = coop_renew has_country_flag = coop_guarantee_priority has_country_flag = coop_guarantee_checked } }
 			custom_effect_tooltip = fcf_economy_events.204.b_consequence
 			if = {
 				limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
@@ -16657,10 +16672,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.wood_loss
-		trigger = { has_country_flag = coop_wood_due has_country_flag = coop_deep OR = { has_country_flag = coop_ledger has_country_flag = coop_wood_priority has_country_flag = coop_wood_bridge } has_country_flag = coop_collection_called has_country_flag = coop_call_wood has_country_flag = coop_collection_wood }
+		trigger = { has_country_flag = coop_wood_due has_country_flag = coop_deep has_country_flag = coop_wood_ledger OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_wood_overdraft } OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_wood } AND = { has_country_flag = coop_wood_terms has_country_flag = coop_wood_priority } } NOR = { has_country_flag = coop_paid } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_wood_due has_country_flag = coop_deep OR = { has_country_flag = coop_ledger has_country_flag = coop_wood_priority has_country_flag = coop_wood_bridge } has_country_flag = coop_collection_called has_country_flag = coop_call_wood has_country_flag = coop_collection_wood }
+			limit = { has_country_flag = coop_wood_due has_country_flag = coop_deep has_country_flag = coop_wood_ledger OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_wood_overdraft } OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_wood } AND = { has_country_flag = coop_wood_terms has_country_flag = coop_wood_priority } } NOR = { has_country_flag = coop_paid } }
 			FCF_coop_clear_wood_due = yes
 			set_country_flag = coop_wood_loss
 			if = { limit = { NOR = { has_country_flag = coop_crisis_resolved } NOT = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_wood } } }
@@ -16672,10 +16687,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.wood_renew
-		trigger = { has_country_flag = coop_wood_due has_country_flag = coop_deep has_country_flag = coop_term OR = { has_country_flag = coop_ledger has_country_flag = coop_wood_priority has_country_flag = coop_wood_bridge } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood has_country_flag = coop_loan_ok has_country_flag = coop_paid } }
+		trigger = { has_country_flag = coop_wood_due has_country_flag = coop_deep OR = { has_country_flag = coop_wood_terms has_country_flag = coop_wood_priority } OR = { has_country_flag = coop_wood_ledger has_country_flag = coop_wood_priority has_country_flag = coop_wood_bridge } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood has_country_flag = coop_loan_ok has_country_flag = coop_paid } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_wood_due has_country_flag = coop_deep has_country_flag = coop_term OR = { has_country_flag = coop_ledger has_country_flag = coop_wood_priority has_country_flag = coop_wood_bridge } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood has_country_flag = coop_loan_ok has_country_flag = coop_paid } }
+			limit = { has_country_flag = coop_wood_due has_country_flag = coop_deep OR = { has_country_flag = coop_wood_terms has_country_flag = coop_wood_priority } OR = { has_country_flag = coop_wood_ledger has_country_flag = coop_wood_priority has_country_flag = coop_wood_bridge } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_wood_renew has_country_flag = coop_collection_wood has_country_flag = coop_loan_ok has_country_flag = coop_paid } }
 			FCF_coop_clear_wood_due = yes
 			set_country_flag = coop_wood_renew
 			set_country_flag = coop_wood_due
@@ -16691,11 +16706,11 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.stock_loss
-		trigger = { has_country_flag = coop_delayed has_country_flag = coop_buyout NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_sale } OR = { has_country_flag = coop_audit_goods has_country_flag = coop_stock_checked has_country_flag = coop_reconcile_requested }  NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_audit_goods has_country_flag = coop_purchase } has_country_flag = coop_deep }
+		trigger = { has_country_flag = coop_stock_due has_country_flag = coop_delayed has_country_flag = coop_buyout has_country_flag = coop_deep OR = { has_country_flag = coop_stock_reconciled has_country_flag = coop_returns_checked has_country_flag = coop_stock_checked has_country_flag = coop_shop_inspection } NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent has_country_flag = coop_stock_settled has_country_flag = coop_sale } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_delayed has_country_flag = coop_buyout NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_sale } OR = { has_country_flag = coop_audit_goods has_country_flag = coop_stock_checked has_country_flag = coop_reconcile_requested }  NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_audit_goods has_country_flag = coop_purchase } has_country_flag = coop_deep }
-			FCF_coop_clear_stock_due = yes
+			limit = { has_country_flag = coop_stock_due has_country_flag = coop_delayed has_country_flag = coop_buyout has_country_flag = coop_deep OR = { has_country_flag = coop_stock_reconciled has_country_flag = coop_returns_checked has_country_flag = coop_stock_checked has_country_flag = coop_shop_inspection } NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent has_country_flag = coop_stock_settled has_country_flag = coop_sale } }
+			FCF_coop_clear_stock_due = yes clr_country_flag = coop_assume_purchase
 			set_country_flag = coop_stock_loss
 			if = { limit = { NOT = { has_country_flag = coop_crisis_resolved } }
 				set_temp_variable = { coop_crisis_severity_change = 4 }
@@ -16706,10 +16721,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.stock_renew
-		trigger = { NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_renew }  NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_audit_goods has_country_flag = coop_purchase } has_country_flag = coop_deep has_country_flag = coop_term NOT = { has_country_flag = coop_crisis_resolved } }
+		trigger = { NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_renew }  NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_stock_ledger has_country_flag = coop_stock_reconciled has_country_flag = coop_purchase has_country_flag = coop_delayed } has_country_flag = coop_deep OR = { has_country_flag = coop_delayed has_country_flag = coop_revised has_country_flag = coop_assume_purchase } NOT = { has_country_flag = coop_crisis_resolved } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_renew }  NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_audit_goods has_country_flag = coop_purchase } has_country_flag = coop_deep has_country_flag = coop_term NOT = { has_country_flag = coop_crisis_resolved } }
+			limit = { NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_renew }  NOR = { has_country_flag = coop_hold_batch has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_stock_ledger has_country_flag = coop_stock_reconciled has_country_flag = coop_purchase has_country_flag = coop_delayed } has_country_flag = coop_deep OR = { has_country_flag = coop_delayed has_country_flag = coop_revised has_country_flag = coop_assume_purchase } NOT = { has_country_flag = coop_crisis_resolved } }
 			FCF_coop_clear_stock_due = yes
 			set_country_flag = coop_stock_renew
 			set_country_flag = coop_stock_due
@@ -16725,10 +16740,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.auto_loss
-		trigger = { has_country_flag = coop_auto_due has_country_flag = coop_deep OR = { has_country_flag = coop_estimate has_country_flag = coop_tech_archive } has_country_flag = coop_collection_called has_country_flag = coop_call_trial has_country_flag = coop_collection_trial }
+		trigger = { has_country_flag = coop_auto_due has_country_flag = coop_deep OR = { has_country_flag = coop_tech_archive has_country_flag = coop_verified } OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_trial } AND = { has_country_flag = coop_trial_term_handled has_country_flag = coop_freeze } } NOR = { has_country_flag = coop_tract_paid has_country_flag = coop_license_income } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_auto_due has_country_flag = coop_deep OR = { has_country_flag = coop_estimate has_country_flag = coop_tech_archive } has_country_flag = coop_collection_called has_country_flag = coop_call_trial has_country_flag = coop_collection_trial }
+			limit = { has_country_flag = coop_auto_due has_country_flag = coop_deep OR = { has_country_flag = coop_tech_archive has_country_flag = coop_verified } OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_trial } AND = { has_country_flag = coop_trial_term_handled has_country_flag = coop_freeze } } NOR = { has_country_flag = coop_tract_paid has_country_flag = coop_license_income } }
 			FCF_coop_clear_auto_due = yes
 			set_country_flag = coop_auto_loss
 			if = { limit = { NOR = { has_country_flag = coop_crisis_resolved } NOT = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_trial } } }
@@ -16740,10 +16755,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.auto_renew
-		trigger = { has_country_flag = coop_auto_due has_country_flag = coop_deep has_country_flag = coop_term OR = { has_country_flag = coop_estimate has_country_flag = coop_tech_archive } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_auto_renew has_country_flag = coop_collection_trial has_country_flag = coop_trial_term_handled has_country_flag = coop_trial_closed } }
+		trigger = { has_country_flag = coop_auto_due has_country_flag = coop_deep OR = { has_country_flag = coop_carry has_country_flag = coop_matched } OR = { has_country_flag = coop_tech_archive has_country_flag = coop_verified } OR = { has_country_flag = coop_estimate has_country_flag = coop_tech_archive } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_auto_renew has_country_flag = coop_collection_trial has_country_flag = coop_trial_term_handled has_country_flag = coop_trial_closed } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_auto_due has_country_flag = coop_deep has_country_flag = coop_term OR = { has_country_flag = coop_estimate has_country_flag = coop_tech_archive } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_auto_renew has_country_flag = coop_collection_trial has_country_flag = coop_trial_term_handled has_country_flag = coop_trial_closed } }
+			limit = { has_country_flag = coop_auto_due has_country_flag = coop_deep OR = { has_country_flag = coop_carry has_country_flag = coop_matched } OR = { has_country_flag = coop_tech_archive has_country_flag = coop_verified } OR = { has_country_flag = coop_estimate has_country_flag = coop_tech_archive } NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_auto_renew has_country_flag = coop_collection_trial has_country_flag = coop_trial_term_handled has_country_flag = coop_trial_closed } }
 			FCF_coop_clear_auto_due = yes
 			set_country_flag = coop_auto_renew
 			set_country_flag = coop_auto_due
@@ -16759,11 +16774,11 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.glass_loss
-		trigger = { has_country_flag = coop_glass_due has_country_flag = coop_deep has_country_flag = coop_glass_jobs OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_glass has_country_flag = coop_collection_glass } AND = { has_country_flag = coop_wage_claim NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid } } } }
+		trigger = { NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid has_country_flag = coop_payroll_advanced has_country_flag = coop_frozen_payroll_paid } has_country_flag = coop_glass_due has_country_flag = coop_deep has_country_flag = coop_glass_jobs OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_glass has_country_flag = coop_collection_glass } AND = { has_country_flag = coop_wage_claim NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid } } } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_glass_due has_country_flag = coop_deep has_country_flag = coop_glass_jobs OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_glass has_country_flag = coop_collection_glass } AND = { has_country_flag = coop_wage_claim NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid } } } }
-			FCF_coop_clear_glass_due = yes
+			limit = { NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid has_country_flag = coop_payroll_advanced has_country_flag = coop_frozen_payroll_paid } has_country_flag = coop_glass_due has_country_flag = coop_deep has_country_flag = coop_glass_jobs OR = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_glass has_country_flag = coop_collection_glass } AND = { has_country_flag = coop_wage_claim NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_glass_aid } } } }
+			FCF_coop_clear_glass_due = yes clr_country_flag = coop_assume_wages
 			set_country_flag = coop_glass_loss
 			if = { limit = { NOR = { has_country_flag = coop_crisis_resolved } NOT = { AND = { has_country_flag = coop_collection_called has_country_flag = coop_call_glass } } }
 				set_temp_variable = { coop_crisis_severity_change = 4 }
@@ -16774,10 +16789,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.glass_renew
-		trigger = { has_country_flag = coop_glass_due has_country_flag = coop_deep has_country_flag = coop_term has_country_flag = coop_glass_jobs NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_glass_renew has_country_flag = coop_collection_glass } }
+		trigger = { has_country_flag = coop_glass_due has_country_flag = coop_deep OR = { has_country_flag = coop_assume_wages has_country_flag = coop_wage_claim } has_country_flag = coop_glass_jobs NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_glass_renew has_country_flag = coop_collection_glass } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_glass_due has_country_flag = coop_deep has_country_flag = coop_term has_country_flag = coop_glass_jobs NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_glass_renew has_country_flag = coop_collection_glass } }
+			limit = { has_country_flag = coop_glass_due has_country_flag = coop_deep OR = { has_country_flag = coop_assume_wages has_country_flag = coop_wage_claim } has_country_flag = coop_glass_jobs NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_glass_renew has_country_flag = coop_collection_glass } }
 			FCF_coop_clear_glass_due = yes
 			set_country_flag = coop_glass_renew
 			set_country_flag = coop_glass_due
@@ -16793,10 +16808,10 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.pay_wood
-		trigger = { has_country_flag = coop_wood_due OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_ledger has_country_flag = coop_wood_priority } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_paid } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_wood } has_country_flag = coop_wood_due OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_wood_ledger has_country_flag = coop_wood_priority } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_paid } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_wood_due OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_ledger has_country_flag = coop_wood_priority } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_paid } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_wood } has_country_flag = coop_wood_due OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_wood_ledger has_country_flag = coop_wood_priority } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_paid } }
 			set_country_flag = coop_audit_cash_used
 			set_country_flag = coop_paid
 			clr_country_flag = coop_cash
@@ -16807,15 +16822,15 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.pay_stock
-		trigger = { NOR = { has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_sale } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_stock_settled } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } NOR = { has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_sale } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_stock_settled } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { NOR = { has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_sale } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_stock_settled } }
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } NOR = { has_country_flag = coop_stock_consent }  has_country_flag = coop_stock_due OR = { has_country_flag = coop_sale } FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized has_country_flag = coop_compact NOR = { has_country_flag = coop_crisis_resolved has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_audit_cash_used has_country_flag = coop_stock_settled } }
 			set_country_flag = coop_audit_cash_used
 			set_country_flag = coop_stock_settled
 			clr_country_flag = coop_cash
 			clr_country_flag = coop_district_authorized
-			FCF_coop_clear_stock_due = yes
+			FCF_coop_clear_stock_due = yes clr_country_flag = coop_assume_purchase
 		}
 		else = { custom_effect_tooltip = FCF_coop_audit_changed_tt }
 	}
@@ -16832,16 +16847,17 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.204.c
+		custom_effect_tooltip = fcf_economy_events.204.c_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_filed
 	}
 	option = {
 		name = fcf_economy_events.204.offset
-		trigger = { has_country_flag = coop_stock_consent has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_loss has_country_flag = coop_stock_renew } }
+		trigger = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_stock_consent has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_loss has_country_flag = coop_stock_renew } }
 		ai_chance = { base = 10 }
 		if = {
-			limit = { has_country_flag = coop_stock_consent has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_loss has_country_flag = coop_stock_renew } }
-			FCF_coop_clear_stock_due = yes
+			limit = { OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_stock_consent has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled has_country_flag = coop_stock_loss has_country_flag = coop_stock_renew } }
+			FCF_coop_clear_stock_due = yes clr_country_flag = coop_assume_purchase
 			set_country_flag = coop_stock_settled
 			set_country_flag = coop_stock_offset
 			custom_effect_tooltip = FCF_coop_choice_204_offset
@@ -16890,6 +16906,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.205.d
+		custom_effect_tooltip = fcf_economy_events.205.d_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -16956,6 +16973,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.206.d
+		custom_effect_tooltip = fcf_economy_events.206.d_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -17015,6 +17033,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.207.e
+		custom_effect_tooltip = fcf_economy_events.207.e_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -17036,6 +17055,7 @@ country_event = {
 	trigger = { has_country_flag = coop_mutual_active }
 	option = {
 		name = fcf_economy_events.208.a
+		custom_effect_tooltip = fcf_economy_events.208.a_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_mutual_resource
 	}
@@ -17059,6 +17079,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.208.d
+		custom_effect_tooltip = fcf_economy_events.208.d_consequence
 		ai_chance = { base = 1 }
 	}
 }
@@ -17111,10 +17132,12 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.209.d
+		custom_effect_tooltip = fcf_economy_events.209.d_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
 		name = fcf_economy_events.209.e
+		custom_effect_tooltip = fcf_economy_events.209.e_consequence
 		trigger = { FCF_coop_mutual_backed = yes  OR = { has_country_flag = coop_glass_jobs has_country_flag = coop_halt has_country_flag = coop_shift has_country_flag = coop_glass_aid }  OR = { has_country_flag = coop_glass_aid has_country_flag = coop_glass_wage_paid has_country_flag = coop_payroll_help } has_country_flag = coop_transfer }
 		set_country_flag = coop_mutual_signed
 		set_country_flag = coop_glass_transfer
@@ -17140,6 +17163,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.209.placement
+		custom_effect_tooltip = fcf_economy_events.209.placement_consequence
 		trigger = { has_country_flag = coop_reorg_partial has_country_flag = coop_transfer FCF_coop_mutual_backed = yes NOR = { has_country_flag = coop_glass_transfer } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_mutual_signed
@@ -17188,6 +17212,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.210.d
+		custom_effect_tooltip = fcf_economy_events.210.d_consequence
 		set_country_flag = coop_survey_head
 		ai_chance = { base = 1 }
 	}
@@ -17233,6 +17258,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.211.d
+		custom_effect_tooltip = fcf_economy_events.211.d_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -17306,6 +17332,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.212.d
+		custom_effect_tooltip = fcf_economy_events.212.d_consequence
 		set_country_flag = coop_keep_terms
 		ai_chance = { base = 1 }
 	}
@@ -17358,6 +17385,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.213.c
+		custom_effect_tooltip = fcf_economy_events.213.c_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -17397,11 +17425,13 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.214.c
+		custom_effect_tooltip = fcf_economy_events.214.c_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_archive
 	}
 	option = {
 		name = fcf_economy_events.214.d
+		custom_effect_tooltip = fcf_economy_events.214.d_consequence
 		ai_chance = { base = 1 }
 	}
 }
@@ -17460,11 +17490,13 @@ country_event = {
 		name = fcf_economy_events.215.buyer
 		trigger = { NOR = { has_country_flag = coop_raw_once }  has_country_flag = coop_memo FCF_coop_firm_order = yes OR = { FCF_coop_spendable_cash = yes has_country_flag = coop_direct } NOR = { has_country_flag = coop_raw_signed has_country_flag = coop_archive } }
 		ai_chance = { base = 10 }
+		set_country_flag = coop_buyer_credit_checked
 		set_country_flag = coop_verified
 		add_to_variable = { FCF_coop_finance_success = 2 tooltip = FCF_coop_project_success_change_tt }
 	}
 	option = {
 		name = fcf_economy_events.215.d
+		custom_effect_tooltip = fcf_economy_events.215.d_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -17553,6 +17585,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.216.d
+		custom_effect_tooltip = fcf_economy_events.216.d_consequence
 		ai_chance = { base = 1 }
 	}
 	after = { if = { limit = { has_country_flag = coop_matched }
@@ -17582,7 +17615,7 @@ country_event = {
 	option = {
 		name = fcf_economy_events.217.b
 		custom_effect_tooltip = fcf_economy_events.217.b_consequence
-		trigger = { NOR = { has_country_flag = coop_postpone has_country_flag = coop_dual has_country_flag = coop_independent has_country_flag = coop_regional_review has_country_flag = coop_bank_crisis_triggered } OR = { NOT = { has_country_flag = coop_levi_out } has_country_flag = coop_handover }  NOR = { has_country_flag = coop_aid_excluded has_country_flag = coop_borrowed_excluded has_country_flag = coop_single_exposure } }
+		trigger = { NOT = { AND = { has_country_flag = coop_buyer_credit_checked has_country_flag = coop_purchase_recusal } }  NOR = { has_country_flag = coop_postpone has_country_flag = coop_dual has_country_flag = coop_independent has_country_flag = coop_regional_review has_country_flag = coop_bank_crisis_triggered } OR = { NOT = { has_country_flag = coop_levi_out } has_country_flag = coop_handover }  NOR = { has_country_flag = coop_aid_excluded has_country_flag = coop_borrowed_excluded has_country_flag = coop_single_exposure } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_sole
 		add_to_variable = { FCF_coop_finance_success = 1 tooltip = FCF_coop_project_success_change_tt }
@@ -17630,11 +17663,13 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.218.b
+		custom_effect_tooltip = fcf_economy_events.218.b_consequence
 		ai_chance = { base = 10 }
 		set_country_flag = coop_stock_checked
 	}
 	option = {
 		name = fcf_economy_events.218.c
+		custom_effect_tooltip = fcf_economy_events.218.c_consequence
 		set_country_flag = coop_stock_reserved
 		ai_chance = { base = 1 }
 	}
@@ -17655,6 +17690,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.218.pledge
+		custom_effect_tooltip = fcf_economy_events.218.pledge_consequence
 		trigger = { has_country_flag = coop_credit_partial has_country_flag = coop_verified OR = { has_country_flag = coop_books has_country_flag = coop_ledger has_country_flag = coop_registered } NOR = { has_country_flag = coop_halt } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_raw_resource
@@ -17700,6 +17736,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.219.d
+		custom_effect_tooltip = fcf_economy_events.219.d_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -17713,6 +17750,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.219.loan
+		custom_effect_tooltip = fcf_economy_events.219.loan_consequence
 		trigger = { OR = { has_country_flag = coop_stock_checked has_country_flag = coop_raw_resource } OR = { has_country_flag = coop_scrap has_country_flag = coop_free_stock has_country_flag = coop_classified } NOR = { has_country_flag = coop_stock_reserved has_country_flag = coop_halt } }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_raw_once
@@ -17746,6 +17784,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.220.c
+		custom_effect_tooltip = fcf_economy_events.220.c_consequence
 		ai_chance = { base = 1 }
 	}
 }
@@ -17771,6 +17810,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.221.b
+		custom_effect_tooltip = fcf_economy_events.221.b_consequence
 		trigger = { NOR = { has_country_flag = coop_raw_once has_country_flag = coop_raw_signed has_country_flag = coop_stock_reserved }  NOR = { has_country_flag = coop_stock_settled } OR = { has_country_flag = coop_shoe_order has_country_flag = coop_purchase_batch has_country_flag = coop_subcontract }  FCF_coop_firm_order = yes }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_guarantee_once
@@ -17792,7 +17832,9 @@ country_event = {
 		if = {
 			limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 		}
-		trigger = { FCF_coop_guarantee_backed = no  NOR = { has_country_flag = coop_guarantee_due has_country_flag = coop_open_guarantee } }
+		trigger = { NOR = { has_country_flag = coop_recourse_due }  FCF_coop_guarantee_backed = no  NOR = { has_country_flag = coop_guarantee_due has_country_flag = coop_open_guarantee } }
+		hidden_effect = { set_country_flag = { flag = coop_recent_guarantee days = 90 } }
+		hidden_effect = { clr_country_flag = coop_honored clr_country_flag = coop_writeoff clr_country_flag = coop_guarantee_postponed clr_country_flag = coop_guarantee_checked clr_country_flag = coop_guarantee_priority clr_country_flag = coop_renew clear_variable = FCF_coop_shock }
 		ai_chance = { base = 10 }
 		set_country_flag = coop_guarantee_once
 		set_country_flag = coop_guarantee_due
@@ -17807,6 +17849,7 @@ country_event = {
 	}
 	option = {
 		name = fcf_economy_events.221.e
+		custom_effect_tooltip = fcf_economy_events.221.e_consequence
 		ai_chance = { base = 1 }
 	}
 	option = {
@@ -17835,13 +17878,10 @@ country_event = {
 		custom_effect_tooltip = effect_politics
 		add_stability = -0.01
 		if = {
-			limit = { NOT = { has_country_flag = coop_only_existing_reserves } }
-			if = {
-				limit = { has_country_flag = coop_liquidity_secured }
-				add_to_variable = { FCF_coop_deferred_crisis = 4 }
-			}
-			else = { add_to_variable = { FCF_coop_deferred_crisis = 8 } }
+			limit = { has_country_flag = coop_liquidity_secured }
+			add_to_variable = { FCF_coop_deferred_crisis = 4 }
 		}
+		else = { add_to_variable = { FCF_coop_deferred_crisis = 8 } }
 		set_temp_variable = { coop_crisis_severity_change = -15 }
 		FCF_coop_crisis_severity_change = yes
 	}
@@ -17877,73 +17917,76 @@ country_event = {
 		else = {
 			# 先按抽取日状态排定下轮，空抽也只排一次。
 			FCF_coop_schedule_draw = yes
+			add_to_variable = { FCF_coop_draw_attempts = 1 }
 			random_list = {
 				1 = {
+					modifier = { factor = 0 FCF_coop_draw_available = yes OR = { NOR = { has_country_flag = coop_draw_hit } has_country_flag = coop_draw_blank } }
 					modifier = { factor = 40 check_variable = { FCF_coop_crisis_severity < 21 } }
 					modifier = { factor = 20 check_variable = { FCF_coop_crisis_severity > 20 } check_variable = { FCF_coop_crisis_severity < 41 } }
 					modifier = { factor = 10 check_variable = { FCF_coop_crisis_severity > 40 } check_variable = { FCF_coop_crisis_severity < 61 } }
+					set_country_flag = coop_draw_blank
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw1 FCF_coop_pool_case_1 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } } }
-					set_country_flag = coop_draw1 hidden_effect = { country_event = fcf_economy_events.233 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw1 hidden_effect = { country_event = fcf_economy_events.233 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw2 FCF_coop_pool_case_2 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } } }
 					modifier = { factor = 0.5 has_country_flag = coop_raw_ok has_country_flag = coop_raw_dispatched NOR = { has_country_flag = coop_floor_reserved has_country_flag = coop_stock_reserved has_country_flag = coop_raw_assumed } }
-					set_country_flag = coop_draw2 hidden_effect = { country_event = fcf_economy_events.234 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw2 hidden_effect = { country_event = fcf_economy_events.234 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw3 FCF_coop_pool_case_3 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } } }
-					set_country_flag = coop_draw3 hidden_effect = { country_event = fcf_economy_events.235 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw3 hidden_effect = { country_event = fcf_economy_events.235 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw4 FCF_coop_pool_case_4 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } } }
-					set_country_flag = coop_draw4 hidden_effect = { country_event = fcf_economy_events.236 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw4 hidden_effect = { country_event = fcf_economy_events.236 }
 				}
 				5 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw5 FCF_coop_pool_case_5 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_production_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_production_points greater_than = 7 } } } }
-					set_country_flag = coop_draw5 hidden_effect = { country_event = fcf_economy_events.237 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw5 hidden_effect = { country_event = fcf_economy_events.237 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw6 FCF_coop_pool_case_6 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } } }
-					set_country_flag = coop_draw6 hidden_effect = { country_event = fcf_economy_events.238 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw6 hidden_effect = { country_event = fcf_economy_events.238 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw7 FCF_coop_pool_case_7 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } } }
 					modifier = { factor = 0.5 has_country_flag = coop_network_ok OR = { has_country_flag = coop_regional has_country_flag = coop_size_transfer } }
-					set_country_flag = coop_draw7 hidden_effect = { country_event = fcf_economy_events.239 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw7 hidden_effect = { country_event = fcf_economy_events.239 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw8 FCF_coop_pool_case_8 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } } }
-					set_country_flag = coop_draw8 hidden_effect = { country_event = fcf_economy_events.240 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw8 hidden_effect = { country_event = fcf_economy_events.240 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw9 FCF_coop_pool_case_9 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } } }
-					set_country_flag = coop_draw9 hidden_effect = { country_event = fcf_economy_events.241 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw9 hidden_effect = { country_event = fcf_economy_events.241 }
 				}
 				5 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw10 FCF_coop_pool_case_10 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 3 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_consumption_points greater_than = 7 } check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 7 } } } }
-					set_country_flag = coop_draw10 hidden_effect = { country_event = fcf_economy_events.242 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw10 hidden_effect = { country_event = fcf_economy_events.242 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw11 FCF_coop_pool_case_11 = no } }
@@ -17953,114 +17996,114 @@ country_event = {
 					if = { limit = { FCF_coop_works_due = yes } set_country_flag = coop_call_wood }
 					else_if = { limit = { FCF_coop_glass_balance = yes } set_country_flag = coop_call_glass }
 					else = { set_country_flag = coop_call_trial }
-					set_country_flag = coop_draw11 hidden_effect = { country_event = fcf_economy_events.243 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw11 hidden_effect = { country_event = fcf_economy_events.243 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw12 FCF_coop_pool_case_12 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 3 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } } }
-					set_country_flag = coop_draw12 hidden_effect = { country_event = fcf_economy_events.244 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw12 hidden_effect = { country_event = fcf_economy_events.244 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw13 FCF_coop_pool_case_13 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 3 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } } }
-					set_country_flag = coop_draw13 hidden_effect = { country_event = fcf_economy_events.245 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw13 hidden_effect = { country_event = fcf_economy_events.245 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw14 FCF_coop_pool_case_14 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 3 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } } }
 					modifier = { factor = 0.5 FCF_coop_live_guarantee = yes }
-					set_country_flag = coop_draw14 hidden_effect = { country_event = fcf_economy_events.246 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw14 hidden_effect = { country_event = fcf_economy_events.246 }
 				}
 				5 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw15 FCF_coop_pool_case_15 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 3 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } } }
-					set_country_flag = coop_draw15 hidden_effect = { country_event = fcf_economy_events.247 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw15 hidden_effect = { country_event = fcf_economy_events.247 }
 				}
 				5 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw16 FCF_coop_pool_case_16 = no } }
 					modifier = { factor = 2 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } }
 					modifier = { factor = 1.5 OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 3 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 3 } } NOT = { OR = { check_expr = { value = FCF_coop_production_points subtract = FCF_coop_finance_points greater_than = 7 } check_expr = { value = FCF_coop_consumption_points subtract = FCF_coop_finance_points greater_than = 7 } } } }
-					set_country_flag = coop_draw16 hidden_effect = { country_event = fcf_economy_events.248 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw16 hidden_effect = { country_event = fcf_economy_events.248 }
 				}
 				8 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw17 FCF_coop_pool_case_17 = no } }
-					set_country_flag = coop_draw17 hidden_effect = { country_event = fcf_economy_events.249 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw17 hidden_effect = { country_event = fcf_economy_events.249 }
 				}
 				6 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw18 FCF_coop_pool_case_18 = no } }
-					set_country_flag = coop_draw18 hidden_effect = { country_event = fcf_economy_events.250 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw18 hidden_effect = { country_event = fcf_economy_events.250 }
 				}
 				8 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw19 FCF_coop_pool_case_19 = no } }
-					set_country_flag = coop_draw19 hidden_effect = { country_event = fcf_economy_events.251 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw19 hidden_effect = { country_event = fcf_economy_events.251 }
 				}
 				5 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw20 FCF_coop_pool_case_20 = no } }
-					set_country_flag = coop_draw20 hidden_effect = { country_event = fcf_economy_events.252 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw20 hidden_effect = { country_event = fcf_economy_events.252 }
 				}
 				15 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw21 FCF_coop_pool_case_21 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw21 hidden_effect = { country_event = fcf_economy_events.253 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw21 hidden_effect = { country_event = fcf_economy_events.253 }
 				}
 				15 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw22 FCF_coop_pool_case_22 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw22 hidden_effect = { country_event = fcf_economy_events.254 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw22 hidden_effect = { country_event = fcf_economy_events.254 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw23 FCF_coop_pool_case_23 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw23 hidden_effect = { country_event = fcf_economy_events.255 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw23 hidden_effect = { country_event = fcf_economy_events.255 }
 				}
 				5 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw24 FCF_coop_pool_case_24 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw24 hidden_effect = { country_event = fcf_economy_events.256 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw24 hidden_effect = { country_event = fcf_economy_events.256 }
 				}
 				15 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw25 FCF_coop_pool_case_25 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw25 hidden_effect = { country_event = fcf_economy_events.257 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw25 hidden_effect = { country_event = fcf_economy_events.257 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw26 FCF_coop_pool_case_26 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw26 hidden_effect = { country_event = fcf_economy_events.258 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw26 hidden_effect = { country_event = fcf_economy_events.258 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw27 FCF_coop_pool_case_27 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw27 hidden_effect = { country_event = fcf_economy_events.259 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw27 hidden_effect = { country_event = fcf_economy_events.259 }
 				}
 				8 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw28 FCF_coop_pool_case_28 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw28 hidden_effect = { country_event = fcf_economy_events.260 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw28 hidden_effect = { country_event = fcf_economy_events.260 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw29 FCF_coop_pool_case_29 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw29 hidden_effect = { country_event = fcf_economy_events.261 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw29 hidden_effect = { country_event = fcf_economy_events.261 }
 				}
 				8 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw30 FCF_coop_pool_case_30 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw30 hidden_effect = { country_event = fcf_economy_events.262 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw30 hidden_effect = { country_event = fcf_economy_events.262 }
 				}
 				10 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw31 FCF_coop_pool_case_31 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw31 hidden_effect = { country_event = fcf_economy_events.263 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw31 hidden_effect = { country_event = fcf_economy_events.263 }
 				}
 				5 = {
 					modifier = { factor = 0 OR = { has_country_flag = coop_draw32 FCF_coop_pool_case_32 = no } }
 					modifier = { factor = 2 has_country_flag = coop_recent_bank }
-					set_country_flag = coop_draw32 hidden_effect = { country_event = fcf_economy_events.264 }
+					set_country_flag = coop_draw_hit clr_country_flag = coop_draw_blank add_to_variable = { FCF_coop_draw_hits = 1 } set_country_flag = coop_draw32 hidden_effect = { country_event = fcf_economy_events.264 }
 				}
 			}
 		}
@@ -18215,7 +18258,7 @@ country_event = {
 		custom_effect_tooltip = FCF_coop_deposit_risk
 		set_country_flag = coop_fund_deposited
 	}
-	option = { name = fcf_economy_events.232.b }
+	option = { name = fcf_economy_events.232.b custom_effect_tooltip = fcf_economy_events.232.b_consequence }
 }
 
 country_event = {
@@ -18817,7 +18860,7 @@ country_event = {
 		if = {
 			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_8 = yes }
 			custom_effect_tooltip = fcf_economy_events.240.a_consequence
-			set_country_flag = coop_access
+			set_country_flag = coop_shop_inspection
 
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = effect_society
@@ -18989,7 +19032,7 @@ country_event = {
 		ai_chance = { base = 10 }
 		if = {
 			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_10 = yes has_country_flag = coop_stock_due NOR = { has_country_flag = coop_stock_settled } }
-			FCF_coop_clear_stock_due = yes
+			FCF_coop_clear_stock_due = yes clr_country_flag = coop_assume_purchase
 			if = {
 				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
 				set_temp_variable = { coop_crisis_severity_change = -5 }
@@ -19162,7 +19205,7 @@ country_event = {
 			if = {
 				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
 				hidden_effect = {
-					add_to_variable = { FCF_coop_deferred_crisis = 2 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+					set_country_flag = coop_withdrawal_due set_variable = { FCF_coop_withdrawal_due = 2 } add_to_variable = { FCF_coop_deferred_crisis = 2 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
 				}
 			}
 			if = {
@@ -19174,6 +19217,27 @@ country_event = {
 				if = {
 					limit = { has_country_flag = coop_scandal }
 					add_to_variable = { FCF_coop_crisis_severity = 2 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+				}
+			}
+		}
+		else = { custom_effect_tooltip = FCF_coop_pool_changed_tt }
+	}
+	option = {
+		name = fcf_economy_events.244.wait
+		ai_chance = { base = 1 }
+		if = {
+			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_12 = yes }
+			set_country_flag = coop_queued_creditors
+			custom_effect_tooltip = fcf_economy_events.244.wait_consequence
+			if = {
+				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
+				set_temp_variable = { coop_crisis_severity_change = 4 }
+				FCF_coop_crisis_severity_change = yes
+			}
+			else = {
+				if = {
+					limit = { has_country_flag = coop_scandal }
+					add_to_variable = { FCF_coop_crisis_severity = 4 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
 				}
 			}
 		}
@@ -19208,7 +19272,8 @@ country_event = {
 		if = {
 			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_13 = yes }
 			custom_effect_tooltip = fcf_economy_events.245.a_consequence
-			set_country_flag = coop_sold
+			FCF_coop_clear_security_due = yes
+		set_country_flag = coop_sold
 
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = effect_economy
@@ -19244,7 +19309,8 @@ country_event = {
 		if = {
 			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_13 = yes }
 			custom_effect_tooltip = fcf_economy_events.245.b_consequence
-			set_country_flag = coop_written
+			FCF_coop_clear_security_due = yes
+		set_country_flag = coop_written
 			if = {
 				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
 				set_temp_variable = { coop_crisis_severity_change = 4 }
@@ -19270,7 +19336,7 @@ country_event = {
 			if = {
 				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
 				hidden_effect = {
-					add_to_variable = { FCF_coop_deferred_crisis = 3 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+					set_country_flag = coop_security_due set_variable = { FCF_coop_security_due = 3 } add_to_variable = { FCF_coop_deferred_crisis = 3 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
 				}
 			}
 			if = {
@@ -19306,7 +19372,7 @@ country_event = {
 		ai_chance = { base = 10 }
 		if = {
 			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_14 = yes has_country_flag = coop_crisis_initialized NOT = { check_variable = { FCF_coop_finance_points < 1 } } }
-			set_country_flag = coop_guarantee_checked
+			set_country_flag = { flag = coop_recent_guarantee days = 90 } set_country_flag = coop_guarantee_checked set_variable = { FCF_coop_shock = 2 }
 			set_temp_variable = { coop_finance_points_change = -1 }
 			FCF_coop_finance_points_change = yes
 			if = {
@@ -19339,7 +19405,7 @@ country_event = {
 		ai_chance = { base = 10 }
 		if = {
 			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_14 = yes }
-			set_country_flag = coop_guarantee_postponed
+			set_country_flag = { flag = coop_recent_guarantee days = 90 } set_country_flag = coop_guarantee_postponed set_variable = { FCF_coop_shock = 4 }
 			if = {
 				limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } } custom_effect_tooltip = FCF_coop_risk
 			}
@@ -20096,7 +20162,7 @@ country_event = {
 		if = {
 			limit = { FCF_coop_pool_running = yes FCF_coop_pool_case_24 = yes FCF_coop_counter_savings = yes }
 			custom_effect_tooltip = fcf_economy_events.256.a_consequence
-			set_country_flag = coop_savings_reopened
+			FCF_coop_clear_withdrawal_due = yes set_country_flag = coop_savings_reopened
 			set_country_flag = coop_small_deposits_protected
 			if = {
 				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
@@ -20851,10 +20917,13 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.268
 	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_idea = FCF_society_bill_coop_coordination }
 	title = fcf_economy_events.268.title
 	desc = fcf_economy_events.268.desc
 	option = {
 		name = fcf_economy_events.268.a
+		custom_effect_tooltip = fcf_economy_events.268.a_consequence
 		ai_chance = { base = 10 }
 	}
 }
@@ -20862,10 +20931,13 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.269
 	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_idea = FCF_society_bill_coop_leadership }
 	title = fcf_economy_events.269.title
 	desc = fcf_economy_events.269.desc
 	option = {
 		name = fcf_economy_events.269.a
+		custom_effect_tooltip = fcf_economy_events.269.a_consequence
 		ai_chance = { base = 10 }
 	}
 }
@@ -20873,10 +20945,13 @@ country_event = {
 country_event = {
 	id = fcf_economy_events.270
 	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_idea = FCF_society_bill_coop_reconstruction }
 	title = fcf_economy_events.270.title
 	desc = fcf_economy_events.270.desc
 	option = {
 		name = fcf_economy_events.270.a
+		custom_effect_tooltip = fcf_economy_events.270.a_consequence
 		ai_chance = { base = 10 }
 	}
 }

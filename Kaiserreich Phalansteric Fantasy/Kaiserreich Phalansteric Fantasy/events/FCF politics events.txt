@@ -83,6 +83,19 @@ country_event = {
 			clr_country_flag = CGT_against_processing
 			clr_country_flag = CGT_against_bill_pending
 		}
+		# 仅记录合作社法案的否决，不变更既有合同和危机结算。
+		if = {
+			limit = {
+				has_country_flag = coop_bill_filed
+				NOR = { has_country_flag = voting_for_change_csp has_country_flag = coop_passed }
+				OR = {
+					check_variable = { bill_var = 32 }
+					check_variable = { bill_var = 33 }
+					check_variable = { bill_var = 34 }
+				}
+			}
+			set_country_flag = coop_bill_rejected
+		}
 		set_variable = { bill_var = 0 }
 		clr_country_flag = voting_for_bill
 		clr_country_flag = voting_for_change_csp

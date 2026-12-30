@@ -2826,7 +2826,7 @@ FCF_coop_initialize_crisis = {
 		FCF_coop_update_leader = yes
 		if = {
 			limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-			hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+			set_country_flag = { flag = coop_draw_watch days = 37 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
 		}
 		set_temp_variable = { coop_crisis_severity_change = 0 }
 		FCF_coop_crisis_severity_change = yes
@@ -3072,6 +3072,15 @@ FCF_coop_settle_crisis = {
 		# 到期与达到100优先于归零、国策。锁定本次账面，丑闻后的重组另计。
 		if = { limit = { FCF_coop_crisis_failed = yes } set_country_flag = coop_scandal }
 		set_country_flag = coop_crisis_resolved
+		if = {
+			limit = {
+				has_country_flag = coop_scandal
+				NOT = { has_country_flag = coop_bank_crisis_triggered }
+			}
+			set_country_flag = coop_bank_crisis_triggered
+			set_country_flag = coop_stop_open
+			country_event = fcf_economy_events.167
+		}
 		set_variable = { FCF_coop_final_d = FCF_coop_crisis_severity }
 		set_variable = { FCF_coop_final_h = FCF_coop_deferred_crisis }
 		if = {
@@ -3468,43 +3477,40 @@ FCF_coop_settle_crisis = {
 }
 
 bill_32_pass_effect = {
+	add_ideas = FCF_society_bill_coop_coordination
+	add_to_array = { array = FRA.FCF_social_bills value = 32 }
+	set_country_flag = coop_passed
 	if = {
-		limit = { NOT = { has_idea = FCF_society_bill_coop_coordination } }
-		add_ideas = FCF_society_bill_coop_coordination
-		add_to_array = { array = FRA.FCF_social_bills value = 32 }
-		set_country_flag = coop_passed
-		if = {
-			limit = { has_country_flag = coop_compact }
-			hidden_effect = { add_ideas = FCF_coop_clause_3 }
-		}
-		else = {
-			if = {
-				limit = { has_country_flag = coop_mutual_ok }
-				hidden_effect = { add_ideas = FCF_coop_clause_4 }
-			}
-		}
-		hidden_effect = { country_event = { id = fcf_economy_events.268 days = 1 } }
+		limit = { FCF_coop_proposal_compact = yes }
+		hidden_effect = { add_ideas = FCF_coop_clause_3 }
 	}
+	else = {
+		if = {
+			limit = { FCF_coop_proposal_mutual = yes }
+			hidden_effect = { add_ideas = FCF_coop_clause_4 }
+		}
+	}
+	hidden_effect = { country_event = { id = fcf_economy_events.268 days = 1 } }
 }
 
 
 
 bill_33_pass_effect = {
 	if = {
-		limit = { NOT = { has_idea = FCF_society_bill_coop_leadership } }
+		limit = { NOR = { has_country_flag = coop_passed has_country_flag = coop_bill_rejected } NOT = { has_idea = FCF_society_bill_coop_leadership } }
 		add_ideas = FCF_society_bill_coop_leadership
 		add_to_array = { array = FRA.FCF_social_bills value = 33 }
 		set_country_flag = coop_passed
 		if = {
-			limit = { has_country_flag = coop_leaderP }
+			limit = { FCF_coop_proposal_leader_P = yes }
 			hidden_effect = { add_ideas = FCF_coop_clause_0 }
 		}
-		if = {
-			limit = { has_country_flag = coop_leaderC }
+		else_if = {
+			limit = { FCF_coop_proposal_leader_C = yes }
 			hidden_effect = { add_ideas = FCF_coop_clause_1 }
 		}
-		if = {
-			limit = { has_country_flag = coop_leaderF }
+		else_if = {
+			limit = { FCF_coop_proposal_leader_F = yes }
 			hidden_effect = { add_ideas = FCF_coop_clause_2 }
 		}
 		hidden_effect = { country_event = { id = fcf_economy_events.269 days = 1 } }
@@ -3513,7 +3519,7 @@ bill_33_pass_effect = {
 
 bill_34_pass_effect = {
 	if = {
-		limit = { NOT = { has_idea = FCF_society_bill_coop_reconstruction } }
+		limit = { NOR = { has_country_flag = coop_passed has_country_flag = coop_bill_rejected } NOT = { has_idea = FCF_society_bill_coop_reconstruction } }
 		add_ideas = FCF_society_bill_coop_reconstruction
 		add_to_array = { array = FRA.FCF_social_bills value = 34 }
 		set_country_flag = coop_passed
@@ -3555,20 +3561,20 @@ FCF_coop_schedule_draw = {
 			limit = { check_variable = { FCF_coop_crisis_severity > 80 } }
 			if = {
 				limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
-				hidden_effect = { country_event = { id = fcf_economy_events.223 days = 18 random_days = 7 } }
+				set_country_flag = { flag = coop_draw_watch days = 27 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 18 random_days = 7 } }
 			}
 			else = {
 				if = {
 					limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
-					hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 7 } }
+					set_country_flag = { flag = coop_draw_watch days = 24 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 7 } }
 				}
 				else = {
 					if = {
 						limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
-						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 12 random_days = 6 } }
+						set_country_flag = { flag = coop_draw_watch days = 20 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 12 random_days = 6 } }
 					}
 					else = {
-						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 10 random_days = 5 } }
+						set_country_flag = { flag = coop_draw_watch days = 17 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 10 random_days = 5 } }
 					}
 				}
 			}
@@ -3578,20 +3584,20 @@ FCF_coop_schedule_draw = {
 				limit = { check_variable = { FCF_coop_crisis_severity > 60 } }
 				if = {
 					limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
-					hidden_effect = { country_event = { id = fcf_economy_events.223 days = 22 random_days = 10 } }
+					set_country_flag = { flag = coop_draw_watch days = 34 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 22 random_days = 10 } }
 				}
 				else = {
 					if = {
 						limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
-						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 18 random_days = 10 } }
+						set_country_flag = { flag = coop_draw_watch days = 30 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 18 random_days = 10 } }
 					}
 					else = {
 						if = {
 							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
-							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 8 } }
+							set_country_flag = { flag = coop_draw_watch days = 25 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 8 } }
 						}
 						else = {
-							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 12 random_days = 8 } }
+							set_country_flag = { flag = coop_draw_watch days = 22 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 12 random_days = 8 } }
 						}
 					}
 				}
@@ -3601,20 +3607,20 @@ FCF_coop_schedule_draw = {
 					limit = { check_variable = { FCF_coop_crisis_severity > 40 } }
 					if = {
 						limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
-						hidden_effect = { country_event = { id = fcf_economy_events.223 days = 28 random_days = 12 } }
+						set_country_flag = { flag = coop_draw_watch days = 42 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 28 random_days = 12 } }
 					}
 					else = {
 						if = {
 							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
-							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+							set_country_flag = { flag = coop_draw_watch days = 37 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
 						}
 						else = {
 							if = {
 								limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
-								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 20 random_days = 10 } }
+								set_country_flag = { flag = coop_draw_watch days = 32 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 20 random_days = 10 } }
 							}
 							else = {
-								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 10 } }
+								set_country_flag = { flag = coop_draw_watch days = 27 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 15 random_days = 10 } }
 							}
 						}
 					}
@@ -3624,20 +3630,20 @@ FCF_coop_schedule_draw = {
 						limit = { check_variable = { FCF_coop_crisis_severity > 20 } }
 						if = {
 							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
-							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 35 random_days = 10 } }
+							set_country_flag = { flag = coop_draw_watch days = 47 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 35 random_days = 10 } }
 						}
 						else = {
 							if = {
 								limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
-								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 30 random_days = 10 } }
+								set_country_flag = { flag = coop_draw_watch days = 42 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 30 random_days = 10 } }
 							}
 							else = {
 								if = {
 									limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
-									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+									set_country_flag = { flag = coop_draw_watch days = 37 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
 								}
 								else = {
-									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 20 random_days = 10 } }
+									set_country_flag = { flag = coop_draw_watch days = 32 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 20 random_days = 10 } }
 								}
 							}
 						}
@@ -3645,20 +3651,20 @@ FCF_coop_schedule_draw = {
 					else = {
 						if = {
 							limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 180 } }
-							hidden_effect = { country_event = { id = fcf_economy_events.223 days = 45 random_days = 15 } }
+							set_country_flag = { flag = coop_draw_watch days = 62 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 45 random_days = 15 } }
 						}
 						else = {
 							if = {
 								limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 90 } }
-								hidden_effect = { country_event = { id = fcf_economy_events.223 days = 40 random_days = 15 } }
+								set_country_flag = { flag = coop_draw_watch days = 57 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 40 random_days = 15 } }
 							}
 							else = {
 								if = {
 									limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission > 30 } }
-									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 35 random_days = 10 } }
+									set_country_flag = { flag = coop_draw_watch days = 47 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 35 random_days = 10 } }
 								}
 								else = {
-									hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
+									set_country_flag = { flag = coop_draw_watch days = 37 } hidden_effect = { country_event = { id = fcf_economy_events.223 days = 25 random_days = 10 } }
 								}
 							}
 						}
@@ -3828,5 +3834,50 @@ FCF_coop_clear_guarantee_due = {
 		}
 		clr_country_flag = coop_guarantee_due
 		clear_variable = FCF_coop_guarantee_due
+	}
+}
+FCF_coop_clear_security_due = {
+	if = {
+		limit = { has_country_flag = coop_security_due }
+		if = {
+			limit = {
+				NOT = { has_country_flag = coop_crisis_resolved }
+				check_variable = { FCF_coop_security_due > 0 }
+			}
+			if = {
+				limit = { has_country_flag = coop_crisis_initialized }
+				subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_security_due }
+				clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+			}
+			else = {
+				subtract_from_variable = { FCF_coop_deferred_crisis_pending = FCF_coop_security_due }
+				clamp_variable = { var = FCF_coop_deferred_crisis_pending min = 0 }
+			}
+		}
+		clr_country_flag = coop_security_due
+		clear_variable = FCF_coop_security_due
+	}
+}
+
+FCF_coop_clear_withdrawal_due = {
+	if = {
+		limit = { has_country_flag = coop_withdrawal_due }
+		if = {
+			limit = {
+				NOT = { has_country_flag = coop_crisis_resolved }
+				check_variable = { FCF_coop_withdrawal_due > 0 }
+			}
+			if = {
+				limit = { has_country_flag = coop_crisis_initialized }
+				subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_withdrawal_due }
+				clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+			}
+			else = {
+				subtract_from_variable = { FCF_coop_deferred_crisis_pending = FCF_coop_withdrawal_due }
+				clamp_variable = { var = FCF_coop_deferred_crisis_pending min = 0 }
+			}
+		}
+		clr_country_flag = coop_withdrawal_due
+		clear_variable = FCF_coop_withdrawal_due
 	}
 }

@@ -2108,7 +2108,7 @@ FCF_politics_category = {
 			if = {
 				limit = { has_country_flag = coop_crisis_initialized }
 				OR = {
-					has_country_flag = coop_crisis_resolved
+					hidden_trigger = { has_country_flag = coop_crisis_resolved }
 					has_completed_focus = FCF_take_the_lead
 					has_completed_focus = FCF_the_troika
 					custom_trigger_tooltip = {
@@ -2232,16 +2232,13 @@ FCF_politics_category = {
 		available = {
 			FCF_coop_finance_available = yes
 			custom_trigger_tooltip = {
-				tooltip = cost_ep_10_tooltip
-				custom_trigger_tooltip = {
-					tooltip = {
-						localization_key = var_judge_num
-						TAGVAR = economy_power
-						JUDGE = more_than_or_equal_to
-						TAGNUM = "10"
-					}
-					NOT = { check_variable = { economy_power < 10 } }
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = economy_power
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "10"
 				}
+				NOT = { check_variable = { economy_power < 10 } }
 			}
 		}
 		fire_only_once = yes
@@ -2347,6 +2344,7 @@ FCF_politics_category = {
 			if = {
 				limit = { FCF_coop_can_loan = yes }
 				set_country_flag = coop_loan_ok
+				set_country_flag = { flag = coop_recent_wood days = 90 }
 				if = { limit = { has_country_flag = coop_paid }
 					FCF_coop_clear_wood_due = yes
 					set_temp_variable = { coop_production_points_change = 1 }
@@ -2367,7 +2365,7 @@ FCF_politics_category = {
 				}
 				else = {
 					if = {
-						limit = { has_country_flag = coop_term }
+						limit = { has_country_flag = coop_wood_terms }
 						FCF_coop_clear_wood_due = yes
 						set_country_flag = coop_wood_due
 						set_variable = {
@@ -2493,7 +2491,15 @@ FCF_politics_category = {
 		cost = 25
 		available = {
 			FCF_coop_production_available = yes
-			has_country_flag = coop_crisis_initialized NOT = { check_variable = { FCF_coop_consumption_points < 1 } }
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = FCF_coop_consumption_points
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "1"
+				}
+				NOT = { check_variable = { FCF_coop_consumption_points < 1 } }
+			}
 			if = {
 				limit = { has_country_flag = coop_scandal }
 				has_political_power > 29
@@ -2646,7 +2652,15 @@ FCF_politics_category = {
 		cost = 25
 		available = {
 			FCF_coop_consumption_available = yes
-			has_country_flag = coop_crisis_initialized NOT = { check_variable = { FCF_coop_production_points < 1 } }
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = FCF_coop_production_points
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "1"
+				}
+				NOT = { check_variable = { FCF_coop_production_points < 1 } }
+			}
 			if = {
 				limit = { has_country_flag = coop_scandal }
 				has_political_power > 29
@@ -2688,6 +2702,7 @@ FCF_politics_category = {
 			if = {
 				limit = { FCF_coop_can_network = yes }
 				set_country_flag = coop_network_ok
+				set_country_flag = { flag = coop_recent_stock days = 90 }
 				if = {
 					limit = { FCF_coop_demand_proven = yes }
 					set_country_flag = coop_network_delivered
@@ -2858,8 +2873,9 @@ FCF_politics_category = {
 			if = {
 				limit = { FCF_coop_can_settle = yes }
 				set_country_flag = coop_settle_ok
+				set_country_flag = { flag = coop_recent_stock days = 90 }
 				if = { limit = { has_country_flag = coop_sale }
-					FCF_coop_clear_stock_due = yes
+					FCF_coop_clear_stock_due = yes clr_country_flag = coop_assume_purchase
 					set_temp_variable = { coop_consumption_points_change = 2 }
 					FCF_coop_consumption_points_change = yes
 					set_temp_variable = { coop_finance_points_change = 1 }
@@ -2978,7 +2994,16 @@ FCF_politics_category = {
 	FCF_politics_coop_reorg = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
-		visible = { has_country_flag = coop_crisis_initialized has_completed_focus = FCF_federal_production_standards has_country_flag = PSF_in_gov }
+		visible = {
+			OR = {
+				has_country_flag = coop_reorg_active
+				AND = {
+					has_country_flag = coop_crisis_initialized
+					has_completed_focus = FCF_federal_production_standards
+					has_country_flag = PSF_in_gov
+				}
+			}
+		}
 		fire_only_once = yes
 		cost = 35
 		available = {
@@ -3192,7 +3217,16 @@ FCF_politics_category = {
 	FCF_politics_coop_mutual = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
-		visible = { has_country_flag = coop_crisis_initialized has_completed_focus = FCF_federal_production_standards FCF_coop_union = yes }
+		visible = {
+			OR = {
+				has_country_flag = coop_mutual_active
+				AND = {
+					has_country_flag = coop_crisis_initialized
+					has_completed_focus = FCF_federal_production_standards
+					FCF_coop_union = yes
+				}
+			}
+		}
 		fire_only_once = yes
 		cost = 25
 		available = {
@@ -3388,7 +3422,16 @@ FCF_politics_category = {
 	FCF_politics_coop_plan = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
-		visible = { has_country_flag = coop_crisis_initialized has_completed_focus = FCF_optimize_resource_allocation has_country_flag = PSF_in_gov }
+		visible = {
+			OR = {
+				has_country_flag = coop_plan_active
+				AND = {
+					has_country_flag = coop_crisis_initialized
+					has_completed_focus = FCF_optimize_resource_allocation
+					has_country_flag = PSF_in_gov
+				}
+			}
+		}
 		fire_only_once = yes
 		cost = 25
 		available = {
@@ -3397,20 +3440,20 @@ FCF_politics_category = {
 			custom_trigger_tooltip = {
 				tooltip = {
 					localization_key = var_judge_num
-					TAGVAR = FCF_coop_consumption_points
-					JUDGE = more_than_or_equal_to
-					TAGNUM = "2"
-				}
-				NOT = { check_variable = { FCF_coop_consumption_points < 2 } }
-			}
-			custom_trigger_tooltip = {
-				tooltip = {
-					localization_key = var_judge_num
 					TAGVAR = FCF_coop_production_points
 					JUDGE = more_than_or_equal_to
 					TAGNUM = "1"
 				}
 				NOT = { check_variable = { FCF_coop_production_points < 1 } }
+			}
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = FCF_coop_consumption_points
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "2"
+				}
+				NOT = { check_variable = { FCF_coop_consumption_points < 2 } }
 			}
 			if = {
 				limit = { has_country_flag = coop_scandal }
@@ -3597,7 +3640,16 @@ FCF_politics_category = {
 	FCF_politics_coop_raw = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
-		visible = { has_country_flag = coop_crisis_initialized has_completed_focus = FCF_optimize_resource_allocation FCF_coop_union = yes }
+		visible = {
+			OR = {
+				has_country_flag = coop_raw_active
+				AND = {
+					has_country_flag = coop_crisis_initialized
+					has_completed_focus = FCF_optimize_resource_allocation
+					FCF_coop_union = yes
+				}
+			}
+		}
 		fire_only_once = yes
 		cost = 20
 		available = {
@@ -3800,20 +3852,20 @@ FCF_politics_category = {
 	FCF_politics_coop_credit = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
-		visible = { has_country_flag = coop_crisis_initialized has_completed_focus = FCF_regulate_the_financial_system has_country_flag = PSF_in_gov }
+		visible = {
+			OR = {
+				has_country_flag = coop_credit_active
+				AND = {
+					has_country_flag = coop_crisis_initialized
+					has_completed_focus = FCF_regulate_the_financial_system
+					has_country_flag = PSF_in_gov
+				}
+			}
+		}
 		fire_only_once = yes
 		cost = 30
 		available = {
 			FCF_coop_finance_available = yes
-			custom_trigger_tooltip = {
-				tooltip = {
-					localization_key = var_judge_num
-					TAGVAR = FCF_coop_finance_points
-					JUDGE = more_than_or_equal_to
-					TAGNUM = "2"
-				}
-				NOT = { check_variable = { FCF_coop_finance_points < 2 } }
-			}
 			custom_trigger_tooltip = {
 				tooltip = {
 					localization_key = var_judge_num
@@ -3822,6 +3874,15 @@ FCF_politics_category = {
 					TAGNUM = "1"
 				}
 				NOT = { check_variable = { FCF_coop_consumption_points < 1 } }
+			}
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = FCF_coop_finance_points
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "2"
+				}
+				NOT = { check_variable = { FCF_coop_finance_points < 2 } }
 			}
 			if = {
 				limit = { has_country_flag = coop_scandal }
@@ -4011,7 +4072,16 @@ FCF_politics_category = {
 	FCF_politics_coop_guarantee = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
-		visible = { has_country_flag = coop_crisis_initialized has_completed_focus = FCF_regulate_the_financial_system FCF_coop_union = yes }
+		visible = {
+			OR = {
+				has_country_flag = coop_guarantee_active
+				AND = {
+					has_country_flag = coop_crisis_initialized
+					has_completed_focus = FCF_regulate_the_financial_system
+					FCF_coop_union = yes
+				}
+			}
+		}
 		fire_only_once = yes
 		cost = 20
 		available = {
@@ -4297,7 +4367,7 @@ FCF_politics_category = {
 		remove_effect = {
 			clr_country_flag = coop_finance_busy
 
-			set_country_flag = coop_restore_ok
+			FCF_coop_clear_withdrawal_due = yes set_country_flag = coop_restore_ok
 			set_country_flag = coop_small_deposits_protected
 
 			custom_effect_tooltip = tooltip_white_line
@@ -4443,6 +4513,7 @@ FCF_politics_category = {
 			clr_country_flag = coop_finance_busy
 
 			set_country_flag = coop_assets_ok
+				if = { limit = { has_country_flag = coop_security_due } set_country_flag = coop_written FCF_coop_clear_security_due = yes }
 			custom_effect_tooltip = FCF_coop_assets_scope
 
 			custom_effect_tooltip = tooltip_white_line
@@ -4506,18 +4577,22 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
-			FCF_coop_need_relief = yes
-			has_country_flag = coop_crisis_initialized
-			has_country_flag = coop_relief_open
-			has_country_flag = coop_crisis_initialized
-			NOT = { has_country_flag = coop_crisis_resolved }
-			has_active_mission = FCF_politics_coop_crisis_mission
+			OR = {
+				has_country_flag = coop_relief_processing
+				AND = {
+					FCF_coop_need_relief = yes
+					has_country_flag = coop_crisis_initialized
+					has_country_flag = coop_relief_open
+					NOT = { has_country_flag = coop_crisis_resolved }
+					has_active_mission = FCF_politics_coop_crisis_mission
+				}
+			}
 		}
 		fire_only_once = yes
 		custom_cost_trigger = { NOT = { check_variable = { economy_power < 15 } } }
 		custom_cost_text = cost_ep_15
 		available = {
-			FCF_coop_need_relief = yes
+			custom_trigger_tooltip = { tooltip = FCF_coop_need_relief_tt FCF_coop_need_relief = yes }
 			FCF_coop_production_available = yes
 			custom_trigger_tooltip = {
 				tooltip = {
@@ -4543,6 +4618,7 @@ FCF_politics_category = {
 		}
 		days_remove = 14
 		complete_effect = {
+			hidden_effect = { set_country_flag = coop_relief_processing }
 			hidden_effect = {
 				if = { limit = { FCF_coop_help_wage = yes } set_country_flag = coop_help_wage_active }
 				if = { limit = { FCF_coop_help_input = yes } set_country_flag = coop_help_input_active }
@@ -4570,6 +4646,7 @@ FCF_politics_category = {
 
 		}
 		remove_effect = {
+			hidden_effect = { clr_country_flag = coop_relief_processing }
 			clr_country_flag = coop_production_busy
 
 			if = {
@@ -4615,19 +4692,31 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
-			FCF_coop_need_supply = yes
-			has_country_flag = coop_crisis_initialized
-			has_country_flag = coop_supply_open
-			has_country_flag = coop_crisis_initialized
-			NOT = { has_country_flag = coop_crisis_resolved }
-			has_active_mission = FCF_politics_coop_crisis_mission
+			OR = {
+				has_country_flag = coop_supply_processing
+				AND = {
+					FCF_coop_need_supply = yes
+					has_country_flag = coop_crisis_initialized
+					has_country_flag = coop_supply_open
+					NOT = { has_country_flag = coop_crisis_resolved }
+					has_active_mission = FCF_politics_coop_crisis_mission
+				}
+			}
 		}
 		fire_only_once = yes
 		cost = 15
 		available = {
-			FCF_coop_need_supply = yes
+			custom_trigger_tooltip = { tooltip = FCF_coop_need_supply_tt FCF_coop_need_supply = yes }
 			FCF_coop_consumption_available = yes
-			has_country_flag = coop_crisis_initialized NOT = { check_variable = { FCF_coop_consumption_points < 2 } }
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = FCF_coop_consumption_points
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "2"
+				}
+				NOT = { check_variable = { FCF_coop_consumption_points < 2 } }
+			}
 			if = {
 				limit = { has_country_flag = coop_scandal }
 				has_political_power > 19
@@ -4635,6 +4724,7 @@ FCF_politics_category = {
 		}
 		days_remove = 14
 		complete_effect = {
+			hidden_effect = { set_country_flag = coop_supply_processing }
 			hidden_effect = {
 				if = { limit = { FCF_coop_help_stock = yes } set_country_flag = coop_help_stock_active }
 				if = { limit = { FCF_coop_help_shelf = yes } set_country_flag = coop_help_shelf_active }
@@ -4659,6 +4749,7 @@ FCF_politics_category = {
 
 		}
 		remove_effect = {
+			hidden_effect = { clr_country_flag = coop_supply_processing }
 			clr_country_flag = coop_consumption_busy
 
 			if = {
@@ -4711,19 +4802,31 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
-			FCF_coop_need_reschedule = yes
-			has_country_flag = coop_crisis_initialized
-			has_country_flag = coop_reschedule_open
-			has_country_flag = coop_crisis_initialized
-			NOT = { has_country_flag = coop_crisis_resolved }
-			has_active_mission = FCF_politics_coop_crisis_mission
+			OR = {
+				has_country_flag = coop_reschedule_processing
+				AND = {
+					FCF_coop_need_reschedule = yes
+					has_country_flag = coop_crisis_initialized
+					has_country_flag = coop_reschedule_open
+					NOT = { has_country_flag = coop_crisis_resolved }
+					has_active_mission = FCF_politics_coop_crisis_mission
+				}
+			}
 		}
 		fire_only_once = yes
 		cost = 15
 		available = {
-			FCF_coop_need_reschedule = yes
+			custom_trigger_tooltip = { tooltip = FCF_coop_need_reschedule_tt FCF_coop_need_reschedule = yes }
 			FCF_coop_finance_available = yes
-			has_country_flag = coop_crisis_initialized NOT = { check_variable = { FCF_coop_finance_points < 2 } }
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = var_judge_num
+					TAGVAR = FCF_coop_finance_points
+					JUDGE = more_than_or_equal_to
+					TAGNUM = "2"
+				}
+				NOT = { check_variable = { FCF_coop_finance_points < 2 } }
+			}
 			if = {
 				limit = { has_country_flag = coop_scandal }
 				has_political_power > 19
@@ -4731,6 +4834,7 @@ FCF_politics_category = {
 		}
 		days_remove = 14
 		complete_effect = {
+			hidden_effect = { set_country_flag = coop_reschedule_processing }
 			hidden_effect = {
 				if = { limit = { FCF_coop_help_term = yes } set_country_flag = coop_help_term_active }
 				if = { limit = { FCF_coop_help_securities = yes } set_country_flag = coop_help_securities_active }
@@ -4755,6 +4859,7 @@ FCF_politics_category = {
 
 		}
 		remove_effect = {
+			hidden_effect = { clr_country_flag = coop_reschedule_processing }
 			clr_country_flag = coop_finance_busy
 
 			if = {
@@ -4796,18 +4901,22 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
-			FCF_coop_need_cashout = yes
-			has_country_flag = coop_crisis_initialized
-			has_country_flag = coop_cashout_open
-			has_country_flag = coop_crisis_initialized
-			NOT = { has_country_flag = coop_crisis_resolved }
-			has_active_mission = FCF_politics_coop_crisis_mission
+			OR = {
+				has_country_flag = coop_cashout_processing
+				AND = {
+					FCF_coop_need_cashout = yes
+					has_country_flag = coop_crisis_initialized
+					has_country_flag = coop_cashout_open
+					NOT = { has_country_flag = coop_crisis_resolved }
+					has_active_mission = FCF_politics_coop_crisis_mission
+				}
+			}
 		}
 		fire_only_once = yes
 		custom_cost_trigger = { NOT = { check_variable = { economy_power < 20 } } }
 		custom_cost_text = cost_ep_20
 		available = {
-			FCF_coop_need_cashout = yes
+			custom_trigger_tooltip = { tooltip = FCF_coop_need_cashout_tt FCF_coop_need_cashout = yes }
 			FCF_coop_finance_available = yes
 			custom_trigger_tooltip = {
 				tooltip = {
@@ -4842,6 +4951,7 @@ FCF_politics_category = {
 		}
 		days_remove = 21
 		complete_effect = {
+			hidden_effect = { set_country_flag = coop_cashout_processing }
 			hidden_effect = {
 				if = { limit = { FCF_coop_help_deposit = yes } set_country_flag = coop_help_deposit_active }
 				if = { limit = { FCF_coop_help_credit = yes } set_country_flag = coop_help_credit_active }
@@ -4871,12 +4981,13 @@ FCF_politics_category = {
 
 		}
 		remove_effect = {
+			hidden_effect = { clr_country_flag = coop_cashout_processing }
 			clr_country_flag = coop_finance_busy
 
 			if = {
 				limit = { FCF_coop_pending_cashout = yes }
 				hidden_effect = {
-					if = { limit = { has_country_flag = coop_help_deposit_active FCF_coop_help_deposit = yes } set_country_flag = coop_deposit_help set_country_flag = coop_savings_advanced }
+					if = { limit = { has_country_flag = coop_help_deposit_active FCF_coop_help_deposit = yes } FCF_coop_clear_withdrawal_due = yes set_country_flag = coop_deposit_help set_country_flag = coop_savings_advanced }
 					if = { limit = { has_country_flag = coop_help_credit_active FCF_coop_help_credit = yes } set_country_flag = coop_credit_help set_country_flag = coop_purchase_cleared }
 					if = { limit = { has_country_flag = coop_help_payroll_active FCF_coop_help_payroll = yes } set_country_flag = coop_payroll_help set_country_flag = coop_frozen_payroll_paid set_country_flag = coop_wages }
 				}

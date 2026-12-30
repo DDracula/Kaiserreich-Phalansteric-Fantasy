@@ -789,7 +789,7 @@ defined_text = {
 
 defined_text = {
 	name = FCF_coop_poisson_attitude
-	text = { trigger = { NOT = { FCF_coop_connected = yes } } localization_key = FCF_coop_poisson_attitude_0 }
+	text = { trigger = { FCF_coop_connected = no } localization_key = FCF_coop_poisson_attitude_0 }
 	text = { trigger = { check_variable = { FCF_coop_poisson > 2 } } localization_key = FCF_coop_poisson_attitude_1 }
 	text = { trigger = { check_variable = { FCF_coop_poisson > 0 } } localization_key = FCF_coop_poisson_attitude_2 }
 	text = { trigger = { check_variable = { FCF_coop_poisson = 0 } } localization_key = FCF_coop_poisson_attitude_3 }
@@ -799,7 +799,7 @@ defined_text = {
 
 defined_text = {
 	name = FCF_coop_north_attitude
-	text = { trigger = { NOT = { FCF_coop_connected = yes } } localization_key = FCF_coop_north_attitude_0 }
+	text = { trigger = { FCF_coop_connected = no } localization_key = FCF_coop_north_attitude_0 }
 	text = { trigger = { check_variable = { FCF_coop_north > 2 } } localization_key = FCF_coop_north_attitude_1 }
 	text = { trigger = { check_variable = { FCF_coop_north > 0 } } localization_key = FCF_coop_north_attitude_2 }
 	text = { trigger = { check_variable = { FCF_coop_north = 0 } } localization_key = FCF_coop_north_attitude_3 }
@@ -813,7 +813,7 @@ defined_text = {
 		trigger = {
 			OR = {
 				has_idea = FCF_coop_clause_3
-				AND = { NOT = { has_idea = FCF_society_bill_coop_coordination } has_country_flag = coop_compact }
+				AND = { NOT = { has_idea = FCF_society_bill_coop_coordination } NOR = { has_country_flag = coop_bill_rejected } FCF_coop_proposal_compact = yes }
 			}
 		}
 		localization_key = idea_desc|FCF_coop_clause_3
@@ -822,12 +822,11 @@ defined_text = {
 		trigger = {
 			OR = {
 				has_idea = FCF_coop_clause_4
-				AND = { NOT = { has_idea = FCF_society_bill_coop_coordination } has_country_flag = coop_mutual_ok }
+				AND = { NOT = { has_idea = FCF_society_bill_coop_coordination } NOR = { has_country_flag = coop_bill_rejected } FCF_coop_proposal_mutual = yes }
 			}
 		}
 		localization_key = idea_desc|FCF_coop_clause_4
 	}
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -836,7 +835,7 @@ defined_text = {
 		trigger = {
 			OR = {
 				has_idea = FCF_coop_clause_0
-				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } has_country_flag = coop_leaderP }
+				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } NOR = { has_country_flag = coop_bill_rejected } FCF_coop_proposal_leader_P = yes }
 			}
 		}
 		localization_key = idea_desc|FCF_coop_clause_0
@@ -845,7 +844,7 @@ defined_text = {
 		trigger = {
 			OR = {
 				has_idea = FCF_coop_clause_1
-				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } has_country_flag = coop_leaderC }
+				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } NOR = { has_country_flag = coop_bill_rejected } FCF_coop_proposal_leader_C = yes }
 			}
 		}
 		localization_key = idea_desc|FCF_coop_clause_1
@@ -854,24 +853,22 @@ defined_text = {
 		trigger = {
 			OR = {
 				has_idea = FCF_coop_clause_2
-				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } has_country_flag = coop_leaderF }
+				AND = { NOT = { has_idea = FCF_society_bill_coop_leadership } NOR = { has_country_flag = coop_bill_rejected } FCF_coop_proposal_leader_F = yes }
 			}
 		}
 		localization_key = idea_desc|FCF_coop_clause_2
 	}
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_bank_monitor
-	text = { trigger = { has_country_flag = coop_bank_crisis_triggered } localization_key = FCF_coop_empty }
-	text = { trigger = { has_country_flag = coop_grace } localization_key = FCF_coop_monitor_grace }
-	text = { trigger = { has_country_flag = coop_bank_warned } localization_key = FCF_coop_monitor_last }
-	text = { localization_key = FCF_coop_empty }
+	text = { trigger = { NOR = { has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_crisis_resolved } has_country_flag = coop_grace } localization_key = FCF_coop_monitor_grace }
+	text = { trigger = { NOR = { has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_crisis_resolved } has_country_flag = coop_bank_warned } localization_key = FCF_coop_monitor_last }
 }
 defined_text = {
 	name = FCF_coop_expo_grade
-	text = { trigger = { NOT = { check_variable = { FCF_coop_expo_result < 100 } } } localization_key = FCF_coop_expo_grade_0 }
+	text = { trigger = { NOT = { check_variable = { FCF_coop_expo_result < 100 } } has_country_flag = coop_scandal } localization_key = FCF_coop_expo_grade_0 }
+	text = { trigger = { NOT = { check_variable = { FCF_coop_expo_result < 100 } } } localization_key = FCF_coop_expo_grade_heavy }
 	text = { trigger = { NOT = { check_variable = { FCF_coop_expo_result < 61 } } } localization_key = FCF_coop_expo_grade_1 }
 	text = { trigger = { NOT = { check_variable = { FCF_coop_expo_result < 46 } } } localization_key = FCF_coop_expo_grade_2 }
 	text = { trigger = { NOT = { check_variable = { FCF_coop_expo_result < 31 } } } localization_key = FCF_coop_expo_grade_3 }
@@ -915,13 +912,11 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_expo_case_wood_ok } localization_key = FCF_coop_expo_case_wood_0 }
 	text = { trigger = { has_country_flag = coop_expo_wood_advance } localization_key = FCF_coop_expo_case_wood_advance }
 	text = { trigger = { has_country_flag = coop_expo_case_wood } localization_key = FCF_coop_expo_case_wood_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_return_wood
 	text = { trigger = { has_country_flag = coop_expo_case_wood } localization_key = FCF_coop_return_wood_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -930,13 +925,11 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_expo_parts_adopt } localization_key = FCF_coop_expo_case_parts_adopt }
 	text = { trigger = { has_country_flag = coop_expo_parts_trial } localization_key = FCF_coop_expo_case_parts_trial }
 	text = { trigger = { has_country_flag = coop_expo_case_parts } localization_key = FCF_coop_expo_case_parts_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_return_parts
 	text = { trigger = { has_country_flag = coop_expo_case_parts } localization_key = FCF_coop_return_parts_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -945,13 +938,11 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_expo_sale_clear } localization_key = FCF_coop_expo_case_sale_clear }
 	text = { trigger = { has_country_flag = coop_expo_sale_sizes } localization_key = FCF_coop_expo_case_sale_sizes }
 	text = { trigger = { has_country_flag = coop_expo_case_sale } localization_key = FCF_coop_expo_case_sale_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_return_sale
 	text = { trigger = { has_country_flag = coop_expo_case_sale } localization_key = FCF_coop_return_sale_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -960,13 +951,11 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_expo_machine_modern } localization_key = FCF_coop_expo_case_machine_modern }
 	text = { trigger = { has_country_flag = coop_expo_case_machine_ok } localization_key = FCF_coop_expo_case_machine_0 }
 	text = { trigger = { has_country_flag = coop_expo_case_machine } localization_key = FCF_coop_expo_case_machine_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_return_machine
 	text = { trigger = { has_country_flag = coop_expo_case_machine } localization_key = FCF_coop_return_machine_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -994,47 +983,40 @@ defined_text = {
 	name = FCF_coop_audit_return_wood
 	text = { trigger = { has_country_flag = coop_wood_loss } localization_key = FCF_coop_audit_return_wood_0 }
 	text = { trigger = { has_country_flag = coop_wood_renew } localization_key = FCF_coop_audit_return_wood_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_audit_return_auto
 	text = { trigger = { has_country_flag = coop_auto_loss } localization_key = FCF_coop_audit_return_auto_0 }
 	text = { trigger = { has_country_flag = coop_auto_renew } localization_key = FCF_coop_audit_return_auto_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_audit_return_stock
 	text = { trigger = { has_country_flag = coop_stock_loss } localization_key = FCF_coop_audit_return_stock_0 }
 	text = { trigger = { has_country_flag = coop_stock_renew } localization_key = FCF_coop_audit_return_stock_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_audit_return_glass
 	text = { trigger = { has_country_flag = coop_glass_loss } localization_key = FCF_coop_audit_return_glass_0 }
 	text = { trigger = { has_country_flag = coop_glass_renew } localization_key = FCF_coop_audit_return_glass_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 defined_text = {
 	name = FCF_coop_stock_scope
 	text = { trigger = { has_country_flag = coop_old_copy } localization_key = FCF_coop_stock_scope_0 }
 	text = { trigger = { has_country_flag = coop_replaced_terms } localization_key = FCF_coop_stock_scope_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_reconcile_note
 	text = { trigger = { has_country_flag = coop_reconcile_requested } localization_key = FCF_coop_reconcile_note_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_offset_note
 	text = { trigger = { has_country_flag = coop_stock_consent has_country_flag = coop_stock_due } localization_key = FCF_coop_offset_note_0 }
 	text = { trigger = { has_country_flag = coop_hold_batch } localization_key = FCF_coop_offset_note_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1043,7 +1025,6 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_wood_overdraft check_variable = { economy_values < 10 } } localization_key = FCF_coop_follow_works_1 }
 	text = { trigger = { has_country_flag = coop_paid has_country_flag = coop_loan_ok } localization_key = FCF_coop_follow_works_2 }
 	text = { trigger = { has_country_flag = coop_wood_priority NOR = { has_country_flag = coop_paid } } localization_key = FCF_coop_follow_works_3 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1052,7 +1033,6 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_tract_shared } localization_key = FCF_coop_follow_drive_1 }
 	text = { trigger = { has_country_flag = coop_tract_tools NOT = { check_variable = { economy_industry_process < 40 } } } localization_key = FCF_coop_follow_drive_2 }
 	text = { trigger = { has_country_flag = coop_license_contract NOR = { has_country_flag = coop_license_income } } localization_key = FCF_coop_follow_drive_3 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1062,7 +1042,6 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_buyout NOR = { has_country_flag = coop_stock_settled } } localization_key = FCF_coop_follow_footwear_2 }
 	text = { trigger = { has_country_flag = coop_limited_batch } localization_key = FCF_coop_follow_footwear_3 }
 	text = { trigger = { has_country_flag = coop_repeat_order check_variable = { economy_values > 30 } } localization_key = FCF_coop_follow_footwear_4 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1072,7 +1051,6 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_glass_aid } localization_key = FCF_coop_follow_glass_2 }
 	text = { trigger = { has_country_flag = coop_shift NOR = { has_country_flag = coop_halt } } localization_key = FCF_coop_follow_glass_3 }
 	text = { trigger = { has_country_flag = coop_machine check_variable = { economy_industry_process < 30 } } localization_key = FCF_coop_follow_glass_4 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1098,32 +1076,27 @@ defined_text = {
 	name = FCF_coop_review_context
 	text = { trigger = { has_country_flag = coop_contract has_country_flag = coop_shoe_order } localization_key = FCF_coop_review_context_0 }
 	text = { trigger = { has_country_flag = coop_credit_signed } localization_key = FCF_coop_review_context_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_loaned_context
 	text = { trigger = { has_country_flag = coop_raw_signed } localization_key = FCF_coop_loaned_context_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_payroll_context
 	text = { trigger = { has_country_flag = coop_relief_ok } localization_key = FCF_coop_payroll_context_0 }
 	text = { trigger = { has_country_flag = coop_reorg_ok has_country_flag = coop_transfer } localization_key = FCF_coop_payroll_context_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_minimum_context
 	text = { trigger = { OR = { has_country_flag = coop_limited_batch has_country_flag = coop_buyout has_country_flag = coop_protect_order } } localization_key = FCF_coop_minimum_context_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_guarantee_context
 	text = { trigger = { has_country_flag = coop_buyout has_country_flag = coop_stock_due } localization_key = FCF_coop_guarantee_context_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1131,7 +1104,6 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_aid_excluded } localization_key = FCF_coop_credit_earlier_0 }
 	text = { trigger = { has_country_flag = coop_buyer_only } localization_key = FCF_coop_credit_earlier_1 }
 	text = { trigger = { has_country_flag = coop_credit_restricted } localization_key = FCF_coop_credit_earlier_2 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1139,7 +1111,6 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_prior_terms } localization_key = FCF_coop_prior_batch_0 }
 	text = { trigger = { has_country_flag = coop_trial_sale } localization_key = FCF_coop_prior_batch_1 }
 	text = { trigger = { has_country_flag = coop_keep_terms } localization_key = FCF_coop_prior_batch_2 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1147,88 +1118,74 @@ defined_text = {
 	text = { trigger = { has_country_flag = coop_floor_reserved } localization_key = FCF_coop_scope_0 }
 	text = { trigger = { has_country_flag = coop_raw_assumed } localization_key = FCF_coop_scope_1 }
 	text = { trigger = { has_country_flag = coop_free_stock } localization_key = FCF_coop_scope_2 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_audit_sources
 	text = { trigger = { has_country_flag = coop_audit_narrow } localization_key = FCF_coop_audit_sources_0 }
 	text = { trigger = { has_country_flag = coop_stock_checked } localization_key = FCF_coop_audit_sources_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_voucher_status
 	text = { trigger = { has_country_flag = coop_voucher_redeemed } localization_key = FCF_coop_voucher_status_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_terms
 	text = { trigger = { has_country_flag = coop_raw_assumed } localization_key = FCF_coop_terms_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_partial_credit
 	text = { trigger = { has_country_flag = coop_credit_partial } localization_key = FCF_coop_partial_credit_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_partial_reorg
 	text = { trigger = { has_country_flag = coop_reorg_partial } localization_key = FCF_coop_partial_reorg_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_partial_plan
 	text = { trigger = { has_country_flag = coop_plan_partial } localization_key = FCF_coop_partial_plan_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_partial_guarantee
 	text = { trigger = { has_country_flag = coop_guarantee_partial } localization_key = FCF_coop_partial_guarantee_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_partial_raw
 	text = { trigger = { has_country_flag = coop_raw_partial } localization_key = FCF_coop_partial_raw_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_partial_mutual
 	text = { trigger = { has_country_flag = coop_mutual_partial } localization_key = FCF_coop_partial_mutual_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 defined_text = {
 	name = FCF_coop_contract_status
 	text = { trigger = { has_country_flag = coop_bank_crisis_triggered } localization_key = FCF_coop_contract_status_0 }
 	text = { trigger = { has_country_flag = coop_defer } localization_key = FCF_coop_contract_status_1 }
 	text = { trigger = { has_country_flag = coop_limited_aid } localization_key = FCF_coop_contract_status_2 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
 	name = FCF_coop_depositor_claim
 	text = { trigger = { OR = { has_country_flag = coop_deposit_help has_country_flag = coop_savings_advanced } } localization_key = FCF_coop_depositor_claim_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 defined_text = {
 	name = FCF_coop_credit_scope
 	text = { trigger = { has_country_flag = coop_borrowed_excluded } localization_key = FCF_coop_credit_scope_0 }
 	text = { trigger = { has_country_flag = coop_single_exposure } localization_key = FCF_coop_credit_scope_1 }
-	text = { localization_key = FCF_coop_empty }
 }
 defined_text = {
 	name = FCF_coop_audit_parties
-	text = { trigger = { has_country_flag = coop_recourse_due } localization_key = FCF_coop_audit_parties_0 }
-	text = { trigger = { has_country_flag = coop_assume_wages } localization_key = FCF_coop_audit_parties_1 }
-	text = { trigger = { has_country_flag = coop_assume_purchase } localization_key = FCF_coop_audit_parties_2 }
-	text = { localization_key = FCF_coop_empty }
+	text = { trigger = { has_country_flag = coop_recourse_due OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_guarantee } } localization_key = FCF_coop_audit_parties_0 }
+	text = { trigger = { has_country_flag = coop_assume_wages OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_glass } has_country_flag = coop_glass_due } localization_key = FCF_coop_audit_parties_1 }
+	text = { trigger = { has_country_flag = coop_assume_purchase OR = { NOR = { has_country_flag = coop_audit_narrow } has_country_flag = coop_recent_stock } has_country_flag = coop_stock_due } localization_key = FCF_coop_audit_parties_2 }
 }
 
 defined_text = {
@@ -1240,7 +1197,6 @@ defined_text = {
 defined_text = {
 	name = FCF_coop_final_bank
 	text = { trigger = { has_country_flag = coop_bank_crisis_triggered } localization_key = FCF_coop_final_bank_0 }
-	text = { localization_key = FCF_coop_empty }
 }
 
 defined_text = {
@@ -1252,5 +1208,16 @@ defined_text = {
 	name = FCF_coop_final_recourse
 	text = { trigger = { has_country_flag = coop_recourse_retained } localization_key = FCF_coop_final_recourse_0 }
 	text = { trigger = { has_country_flag = coop_recourse_due } localization_key = FCF_coop_final_recourse_1 }
-	text = { localization_key = FCF_coop_empty }
+}
+defined_text = {
+	name = FCF_coop_enacted_268
+	text = { trigger = { has_idea = FCF_coop_clause_3 } localization_key = FCF_coop_enacted_268_3 }
+	text = { trigger = { has_idea = FCF_coop_clause_4 } localization_key = FCF_coop_enacted_268_4 }
+}
+
+defined_text = {
+	name = FCF_coop_enacted_269
+	text = { trigger = { has_idea = FCF_coop_clause_0 } localization_key = FCF_coop_enacted_269_0 }
+	text = { trigger = { has_idea = FCF_coop_clause_1 } localization_key = FCF_coop_enacted_269_1 }
+	text = { trigger = { has_idea = FCF_coop_clause_2 } localization_key = FCF_coop_enacted_269_2 }
 }

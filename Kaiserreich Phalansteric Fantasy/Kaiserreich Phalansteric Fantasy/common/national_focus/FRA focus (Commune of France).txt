@@ -832,6 +832,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FCF_confirm_CGT_reforms focus = FCF_establish_national_labour_coordination focus = FCF_pass_the_martin_act }
 		completion_reward = {
+			custom_effect_tooltip = FCF_coop_discrepancies_in_the_economic_ledgers_brief
+			custom_effect_tooltip = tooltip_white_line
+
 			hidden_effect = { country_event = fcf_economy_events.164 }
 			if = {
 				limit = { has_completed_focus = FCF_delayed_impact_of_black_monday }
@@ -857,8 +860,17 @@ focus_tree = {
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 		}
 		completion_reward = {
+			custom_effect_tooltip = FCF_coop_production_survey_report_brief
+			custom_effect_tooltip = tooltip_white_line
+
+			if = {
+				limit = { has_active_mission = FCF_politics_coop_crisis_mission NOR = { has_country_flag = coop_crisis_resolved } FCF_coop_crisis_failed = no }
+				add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 14 }
+			}
 			unlock_decision_tooltip = FCF_politics_coop_loan
 			unlock_decision_tooltip = FCF_politics_coop_work
+			custom_effect_tooltip = unlock_in_politics
+
 			if = {
 				limit = { has_country_flag = coop_bank_crisis_triggered }
 				hidden_effect = { country_event = fcf_economy_events.185 }
@@ -891,12 +903,17 @@ focus_tree = {
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 		}
 		completion_reward = {
-			unlock_decision_tooltip = FCF_politics_coop_network
-			unlock_decision_tooltip = FCF_politics_coop_settle
+			custom_effect_tooltip = FCF_coop_consumer_cooperative_network_brief
+			custom_effect_tooltip = tooltip_white_line
+
+			if = {
+				limit = { has_active_mission = FCF_politics_coop_crisis_mission NOR = { has_country_flag = coop_crisis_resolved } FCF_coop_crisis_failed = no }
+				add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 14 }
+			}
 			if = {
 				limit = { FCF_coop_connected = yes }
-				hidden_effect = { country_event = fcf_economy_events.191 }
 				hidden_effect = {
+					country_event = fcf_economy_events.191
 					country_event = { id = fcf_economy_events.192 days = 6 }
 					country_event = { id = fcf_economy_events.193 days = 18 }
 					country_event = { id = fcf_economy_events.194 days = 23 }
@@ -909,6 +926,11 @@ focus_tree = {
 				set_temp_variable = { coop_consumption_points_change = 1 }
 				FCF_coop_consumption_points_change = yes
 			}
+
+			custom_effect_tooltip = tooltip_white_line
+			unlock_decision_tooltip = FCF_politics_coop_network
+			unlock_decision_tooltip = FCF_politics_coop_settle
+			custom_effect_tooltip = unlock_in_politics
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1010,6 +1032,9 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = FCF_coop_open_the_bank_ledgers_brief
+			custom_effect_tooltip = tooltip_white_line
+
 			if = {
 				limit = { has_country_flag = coop_bank_crisis_triggered }
 				set_country_flag = coop_assets_open
@@ -1051,6 +1076,10 @@ focus_tree = {
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 		}
 		completion_reward = {
+			set_temp_variable = { coop_production_points_change = 1 }
+			FCF_coop_production_points_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = effect_society
 			set_temp_variable = { pop_satisfaction_workers_change = 0 }
 			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
@@ -1059,10 +1088,6 @@ focus_tree = {
 			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
 			set_temp_variable = { pop_satisfaction_army_change = 0 }
 			society_pop_satisfaction_change = yes
-			custom_effect_tooltip = tooltip_white_line
-
-			set_temp_variable = { coop_production_points_change = 1 }
-			FCF_coop_production_points_change = yes
 
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = decisions_will_be_different_due_to_landscape
@@ -1074,6 +1099,7 @@ focus_tree = {
 				limit = { FCF_coop_union = yes }
 				unlock_decision_tooltip = FCF_politics_coop_mutual
 			}
+			custom_effect_tooltip = unlock_in_politics
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1091,6 +1117,10 @@ focus_tree = {
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 		}
 		completion_reward = {
+			set_temp_variable = { coop_consumption_points_change = 1 }
+			FCF_coop_consumption_points_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = effect_society
 			set_temp_variable = { pop_satisfaction_workers_change = 0 }
 			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
@@ -1101,10 +1131,6 @@ focus_tree = {
 			society_pop_satisfaction_change = yes
 			custom_effect_tooltip = tooltip_white_line
 
-			set_temp_variable = { coop_consumption_points_change = 1 }
-			FCF_coop_consumption_points_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = decisions_will_be_different_due_to_landscape
 			if = {
 				limit = { has_country_flag = PSF_in_gov }
@@ -1114,6 +1140,7 @@ focus_tree = {
 				limit = { FCF_coop_union = yes }
 				unlock_decision_tooltip = FCF_politics_coop_raw
 			}
+			custom_effect_tooltip = unlock_in_politics
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1132,8 +1159,15 @@ focus_tree = {
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 		}
 		completion_reward = {
-			hidden_effect = { country_event = fcf_economy_events.198 }
+			custom_effect_tooltip = FCF_coop_settle_triangular_debts_brief
+			custom_effect_tooltip = tooltip_white_line
+
+			if = {
+				limit = { has_active_mission = FCF_politics_coop_crisis_mission NOR = { has_country_flag = coop_crisis_resolved } FCF_coop_crisis_failed = no }
+				add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 21 }
+			}
 			hidden_effect = {
+				country_event = fcf_economy_events.198
 				country_event = { id = fcf_economy_events.199 days = 7 }
 				country_event = { id = fcf_economy_events.200 days = 14 }
 				country_event = { id = fcf_economy_events.201 days = 21 }
@@ -1159,6 +1193,10 @@ focus_tree = {
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 		}
 		completion_reward = {
+			set_temp_variable = { coop_finance_points_change = 1 }
+			FCF_coop_finance_points_change = yes
+
+			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = effect_society
 			set_temp_variable = { pop_satisfaction_workers_change = 0 }
 			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
@@ -1167,10 +1205,6 @@ focus_tree = {
 			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0.5 }
 			set_temp_variable = { pop_satisfaction_army_change = 0 }
 			society_pop_satisfaction_change = yes
-			custom_effect_tooltip = tooltip_white_line
-
-			set_temp_variable = { coop_finance_points_change = 1 }
-			FCF_coop_finance_points_change = yes
 
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = decisions_will_be_different_due_to_landscape
@@ -1182,6 +1216,7 @@ focus_tree = {
 				limit = { FCF_coop_union = yes }
 				unlock_decision_tooltip = FCF_politics_coop_guarantee
 			}
+			custom_effect_tooltip = unlock_in_politics
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1217,22 +1252,22 @@ focus_tree = {
 		}
 		mutually_exclusive = { focus = FCF_take_the_lead focus = FCF_break_out_of_the_cocoon }
 		available = {
-			NOT = { has_country_flag = voting_for_bill }
+			custom_trigger_tooltip = { tooltip = FCF_coop_vote_free_tt NOT = { has_country_flag = voting_for_bill } }
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 			if = {
 				limit = { has_country_flag = coop_crisis_resolved }
-				custom_trigger_tooltip = { tooltip = FCF_coop_gate_28_7
-					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 27 }
-					NOT = { check_variable = { FCF_coop_production_points < 7 } }
-					NOT = { check_variable = { FCF_coop_consumption_points < 7 } }
-					NOT = { check_variable = { FCF_coop_finance_points < 7 } } }
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_34_9
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 33 }
+					NOT = { check_variable = { FCF_coop_production_points < 9 } }
+					NOT = { check_variable = { FCF_coop_consumption_points < 9 } }
+					NOT = { check_variable = { FCF_coop_finance_points < 9 } } }
 			}
 			else = {
-				custom_trigger_tooltip = { tooltip = FCF_coop_gate_32_8
-					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 31 }
-					NOT = { check_variable = { FCF_coop_production_points < 8 } }
-					NOT = { check_variable = { FCF_coop_consumption_points < 8 } }
-					NOT = { check_variable = { FCF_coop_finance_points < 8 } } }
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_38_10
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 37 }
+					NOT = { check_variable = { FCF_coop_production_points < 10 } }
+					NOT = { check_variable = { FCF_coop_consumption_points < 10 } }
+					NOT = { check_variable = { FCF_coop_finance_points < 10 } } }
 			}
 		}
 		cancel_if_invalid = no
@@ -1288,25 +1323,25 @@ focus_tree = {
 		}
 		mutually_exclusive = { focus = FCF_the_troika focus = FCF_break_out_of_the_cocoon }
 		available = {
-			NOT = { has_country_flag = voting_for_bill }
+			custom_trigger_tooltip = { tooltip = FCF_coop_vote_free_tt NOT = { has_country_flag = voting_for_bill } }
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
 			if = {
 				limit = { has_country_flag = coop_crisis_resolved }
-				custom_trigger_tooltip = { tooltip = FCF_coop_gate_28_13
-					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 27 }
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_34_16
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 33 }
 					OR = {
-						AND = { FCF_coop_leads_P = yes NOT = { check_variable = { FCF_coop_production_points < 13 } } }
-						AND = { FCF_coop_leads_C = yes NOT = { check_variable = { FCF_coop_consumption_points < 13 } } }
-						AND = { FCF_coop_leads_F = yes NOT = { check_variable = { FCF_coop_finance_points < 13 } } } }
+						AND = { FCF_coop_leads_P = yes NOT = { check_variable = { FCF_coop_production_points < 16 } } }
+						AND = { FCF_coop_leads_C = yes NOT = { check_variable = { FCF_coop_consumption_points < 16 } } }
+						AND = { FCF_coop_leads_F = yes NOT = { check_variable = { FCF_coop_finance_points < 16 } } } }
 				}
 			}
 			else = {
-				custom_trigger_tooltip = { tooltip = FCF_coop_gate_32_15
-					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 31 }
+				custom_trigger_tooltip = { tooltip = FCF_coop_gate_38_18
+					check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 37 }
 					OR = {
-						AND = { FCF_coop_leads_P = yes NOT = { check_variable = { FCF_coop_production_points < 15 } } }
-						AND = { FCF_coop_leads_C = yes NOT = { check_variable = { FCF_coop_consumption_points < 15 } } }
-						AND = { FCF_coop_leads_F = yes NOT = { check_variable = { FCF_coop_finance_points < 15 } } } }
+						AND = { FCF_coop_leads_P = yes NOT = { check_variable = { FCF_coop_production_points < 18 } } }
+						AND = { FCF_coop_leads_C = yes NOT = { check_variable = { FCF_coop_consumption_points < 18 } } }
+						AND = { FCF_coop_leads_F = yes NOT = { check_variable = { FCF_coop_finance_points < 18 } } } }
 				}
 			}
 		}
@@ -1364,10 +1399,10 @@ focus_tree = {
 		prerequisite = { focus = FCF_settle_triangular_debts }
 		mutually_exclusive = { focus = FCF_the_troika focus = FCF_take_the_lead }
 		available = {
-			NOT = { has_country_flag = voting_for_bill }
+			custom_trigger_tooltip = { tooltip = FCF_coop_vote_free_tt NOT = { has_country_flag = voting_for_bill } }
 			custom_trigger_tooltip = { tooltip = FCF_coop_crisis_initialized_tt has_country_flag = coop_crisis_initialized }
-			custom_trigger_tooltip = { tooltip = FCF_coop_gate_30_0
-				check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 29 }
+			custom_trigger_tooltip = { tooltip = FCF_coop_gate_36_0
+				check_expr = { value = FCF_coop_production_points add = FCF_coop_consumption_points add = FCF_coop_finance_points greater_than = 35 }
 			}
 		}
 		cancel_if_invalid = no
@@ -2907,6 +2942,8 @@ focus_tree = {
 
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = decisions_will_be_different_due_to_landscape
+		
+			custom_effect_tooltip = unlock_in_politics
 		}
 		ai_will_do = { factor = 1 }
 	}
