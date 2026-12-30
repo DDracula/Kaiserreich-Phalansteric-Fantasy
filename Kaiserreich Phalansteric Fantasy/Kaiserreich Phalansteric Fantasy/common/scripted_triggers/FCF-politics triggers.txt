@@ -697,54 +697,15 @@ FCF_coop_leads_F = {
 	check_expr = { value = FCF_coop_finance_points subtract = FCF_coop_consumption_points greater_than = 2 }
 }
 
-FCF_coop_exhibit_wood = {
-	has_country_flag = coop_wood NOR = { has_country_flag = coop_wood_due has_country_flag = coop_scrap }
-	OR = {
-		NOT = { has_country_flag = coop_bank_crisis_triggered }
-		has_country_flag = coop_cash
-		has_country_flag = coop_direct
-		has_country_flag = coop_restore_ok
-	}
-}
 
-FCF_coop_exhibit_parts = {
-	OR = { has_country_flag = coop_parts has_country_flag = coop_test has_country_flag = coop_trial } NOT = { has_country_flag = coop_retire }
-	OR = {
-		NOT = { has_country_flag = coop_bank_crisis_triggered }
-		has_country_flag = coop_cash
-		has_country_flag = coop_direct
-		has_country_flag = coop_restore_ok
-	}
-}
 
-FCF_coop_exhibit_sale = {
-	OR = { has_country_flag = coop_by_size has_country_flag = coop_shoe_verified } OR = { has_country_flag = coop_batch has_country_flag = coop_orders has_country_flag = coop_size_transfer }
-	OR = {
-		NOT = { has_country_flag = coop_bank_crisis_triggered }
-		has_country_flag = coop_cash
-		has_country_flag = coop_direct
-		has_country_flag = coop_restore_ok
-	}
-}
 
-FCF_coop_exhibit_machine = {
-	OR = { has_country_flag = coop_glass_jobs has_country_flag = coop_shift has_country_flag = coop_machine } NOR = { has_country_flag = coop_halt has_country_flag = coop_glass_transfer }
-	OR = {
-		NOT = { has_country_flag = coop_bank_crisis_triggered }
-		has_country_flag = coop_cash
-		has_country_flag = coop_direct
-		has_country_flag = coop_restore_ok
-	}
-}
 
-FCF_coop_exhibit_available = {
-	OR = {
-		FCF_coop_exhibit_wood = yes
-		FCF_coop_exhibit_parts = yes
-		FCF_coop_exhibit_sale = yes
-		FCF_coop_exhibit_machine = yes
-	}
-}
+
+
+
+
+
 
 FCF_coop_can_loan = {
 	OR = {
@@ -821,5 +782,444 @@ FCF_coop_can_settle = {
 			OR = { has_country_flag = coop_records has_country_flag = coop_finance_investigated has_country_flag = coop_review
 			}
 		}
+	}
+}
+FCF_coop_need_relief = {
+	OR = { FCF_coop_help_wage = yes FCF_coop_help_input = yes FCF_coop_help_trial = yes }
+}
+
+FCF_coop_need_supply = {
+	OR = { FCF_coop_help_stock = yes FCF_coop_help_shelf = yes FCF_coop_help_surplus = yes }
+}
+
+FCF_coop_need_reschedule = {
+	OR = { FCF_coop_help_term = yes FCF_coop_help_securities = yes FCF_coop_help_guarantee = yes }
+}
+
+FCF_coop_need_cashout = {
+	OR = { FCF_coop_help_deposit = yes FCF_coop_help_credit = yes FCF_coop_help_payroll = yes }
+}
+FCF_coop_fund_uncommitted = {
+	has_country_flag = CGT_investment_fund
+	NOR = { has_country_flag = coop_fund_frozen has_country_flag = coop_reserve_retained has_country_flag = coop_fund_advanced has_country_flag = coop_fund_deal has_country_flag = coop_fund_for_mutual has_country_flag = coop_fund_for_guarantee has_country_flag = coop_fund_for_credit }
+}
+
+FCF_coop_can_match_term = {
+	OR = { NOT = { has_country_flag = coop_freeze } has_country_flag = coop_handover }
+	OR = { OR = { AND = { has_country_flag = coop_term has_country_flag = coop_memo } FCF_coop_live_guarantee = yes } FCF_coop_fund_uncommitted = yes }
+}
+FCF_coop_bank_signatory = {
+	OR = { NOR = { has_country_flag = coop_levi_out has_country_flag = coop_postpone } has_country_flag = coop_handover }
+}
+
+FCF_coop_spendable_cash = {
+	has_country_flag = coop_cash NOR = { has_country_flag = coop_district_spent has_country_flag = coop_audit_cash_used has_country_flag = coop_cash_committed has_country_flag = coop_bank_crisis_triggered }
+}
+
+FCF_coop_district_loan = {
+	has_country_flag = coop_district NOR = { has_country_flag = coop_district_spent has_country_flag = coop_cash_committed has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_savings_separate }
+}
+
+FCF_coop_compact_terms = {
+	custom_trigger_tooltip = { tooltip = FCF_coop_approval FCF_coop_accept_3 = yes }
+	FCF_coop_bank_signatory = yes
+	has_country_flag = coop_access
+	OR = { has_country_flag = coop_purchase_done has_country_flag = coop_buyout has_country_flag = coop_rule }
+	NOR = { has_country_flag = coop_institutional_agreement has_country_flag = coop_limited_aid has_country_flag = coop_decline has_country_flag = coop_breach }
+}
+
+FCF_coop_delivery_channel = {
+	OR = { FCF_coop_demand_proven = yes OR = { has_country_flag = coop_network_ok has_country_flag = coop_purchase_done } }
+	OR = { NOT = { has_country_flag = coop_bank_crisis_triggered } OR = { has_country_flag = coop_direct has_country_flag = coop_settle_ok has_country_flag = coop_purchase_cleared has_country_flag = coop_station_release } }
+}
+
+FCF_coop_offer_a = {
+	FCF_coop_compact_terms = yes FCF_coop_spendable_cash = yes
+}
+
+FCF_coop_offer_b = {
+	FCF_coop_compact_terms = yes FCF_coop_spendable_cash = no FCF_coop_district_loan = yes
+}
+
+FCF_coop_offer_c = {
+	FCF_coop_compact_terms = yes has_country_flag = coop_buyout NOR = { has_country_flag = coop_stock_settled }
+}
+
+FCF_coop_offer_d = {
+	custom_trigger_tooltip = { tooltip = FCF_coop_approval FCF_coop_accept_2 = yes }
+	NOR = { has_country_flag = coop_institutional_agreement has_country_flag = coop_limited_aid has_country_flag = coop_decline has_country_flag = coop_breach }
+	OR = { FCF_coop_spendable_cash = yes FCF_coop_district_loan = yes }
+}
+
+FCF_coop_delivery_pending = {
+	OR = { has_country_flag = coop_compact has_country_flag = coop_limited_aid } NOR = { has_country_flag = coop_supply has_country_flag = coop_breach }
+}
+
+FCF_coop_local_purchase = {
+	has_country_flag = coop_district NOR = { has_country_flag = coop_compact has_country_flag = coop_limited_aid has_country_flag = coop_purchase_done has_country_flag = coop_regional }
+}
+
+FCF_coop_local_review = {
+	has_country_flag = coop_access NOR = { has_country_flag = coop_compact has_country_flag = coop_limited_aid has_country_flag = coop_oversight }
+}
+
+FCF_coop_contract_followup = {
+	NOR = { has_country_flag = coop_decline }
+	OR = {
+		AND = { has_country_flag = coop_defer OR = { FCF_coop_offer_a = yes FCF_coop_offer_b = yes FCF_coop_offer_c = yes FCF_coop_offer_d = yes } }
+		AND = { FCF_coop_delivery_pending = yes OR = { has_country_flag = coop_compact FCF_coop_delivery_channel = yes } }
+		FCF_coop_local_purchase = yes
+		FCF_coop_local_review = yes
+	}
+}
+
+FCF_coop_savings_open = {
+	OR = { has_country_flag = coop_restore_ok has_country_flag = coop_savings_separate has_country_flag = coop_savings_reopened }
+}
+
+FCF_coop_counter_cash = {
+	OR = { OR = { has_country_flag = coop_cashout_ok has_country_flag = coop_liquidity_secured } AND = { has_country_flag = coop_cash NOR = { has_country_flag = coop_cash_committed has_country_flag = coop_audit_cash_used has_country_flag = coop_district_spent } } }
+}
+
+FCF_coop_counter_settlement = {
+	OR = { has_country_flag = coop_direct has_country_flag = coop_settle_ok }
+}
+
+FCF_coop_counter_savings = {
+	FCF_coop_savings_open = no FCF_coop_counter_cash = yes
+}
+
+FCF_coop_counter_wages = {
+	NOR = { has_country_flag = coop_frozen_payroll_paid has_country_flag = coop_voucher } OR = { FCF_coop_counter_cash = yes has_country_flag = coop_settle_ok }
+}
+
+FCF_coop_counter_goods = {
+	NOR = { has_country_flag = coop_purchase_cleared has_country_flag = coop_priority_paid has_country_flag = coop_station_release } OR = { FCF_coop_counter_cash = yes FCF_coop_counter_settlement = yes }
+}
+
+FCF_coop_can_reopen = {
+	NOR = { has_country_flag = coop_first_month }
+	OR = { FCF_coop_counter_savings = yes FCF_coop_counter_wages = yes FCF_coop_counter_goods = yes }
+	OR = {
+		AND = { FCF_coop_counter_cash = yes OR = { OR = { has_country_flag = coop_assets_ok has_country_flag = coop_handover has_country_flag = coop_restore_ok } FCF_coop_counter_settlement = yes } }
+		AND = { FCF_coop_counter_settlement = yes OR = { has_country_flag = coop_assets_ok has_country_flag = coop_handover has_country_flag = coop_restore_ok } }
+	}
+}
+
+FCF_coop_credit_authority = {
+	OR = { FCF_coop_bank_signatory = yes OR = { has_country_flag = coop_reorg_ok has_country_flag = coop_assets_ok } }
+}
+FCF_coop_mutual_backed = {
+	has_country_flag = coop_mutual_resource NOT = { AND = { has_country_flag = coop_fund_for_mutual has_country_flag = coop_fund_frozen } }
+}
+
+FCF_coop_guarantee_backed = {
+	has_country_flag = coop_guarantee_resource NOT = { AND = { has_country_flag = coop_fund_for_guarantee has_country_flag = coop_fund_frozen } }
+}
+
+FCF_coop_joint_financing = {
+	has_country_flag = CGT_investment_fund
+	NOR = { has_country_flag = coop_fund_frozen has_country_flag = coop_fund_deal has_country_flag = coop_fund_for_mutual has_country_flag = coop_reserve_retained has_country_flag = coop_fund_advanced has_country_flag = coop_open_guarantee has_country_flag = coop_buyer_only }
+	has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok has_country_flag = coop_matched
+	OR = { has_country_flag = coop_fund_for_credit has_country_flag = coop_fund_for_guarantee }
+}
+
+FCF_coop_firm_order = {
+	OR = { has_country_flag = coop_orders has_country_flag = coop_shoe_order has_country_flag = coop_purchase_batch has_country_flag = coop_purchase_done has_country_flag = coop_subcontract }
+}
+
+FCF_coop_demand_proven = {
+	OR = { FCF_coop_firm_order = yes OR = { has_country_flag = coop_sale has_country_flag = coop_size_transfer has_country_flag = coop_network_delivered } }
+}
+
+FCF_coop_live_guarantee = {
+	has_country_flag = coop_guarantee_signed FCF_coop_guarantee_backed = yes NOR = { has_country_flag = coop_open_guarantee has_country_flag = coop_buyer_only }
+}
+
+FCF_coop_production_delivery = {
+	OR = { OR = { has_country_flag = coop_equipment_shared has_country_flag = coop_raw_dispatched has_country_flag = coop_raw_used has_country_flag = coop_placement_paid } AND = { has_country_flag = coop_transfer OR = { has_country_flag = coop_reorg_ok has_country_flag = coop_reorg_partial } } AND = { has_country_flag = coop_mutual_ok OR = { has_country_flag = coop_glass_transfer has_country_flag = coop_forced_aid } } }
+}
+
+FCF_coop_goods_delivery = {
+	OR = { has_country_flag = coop_shop_delivery has_country_flag = coop_supply has_country_flag = coop_network_delivered has_country_flag = coop_size_transfer }
+}
+
+FCF_coop_credit_delivery = {
+	OR = { OR = { has_country_flag = coop_credit_reopened has_country_flag = coop_restore_ok } AND = { has_country_flag = coop_guarantee_ok FCF_coop_live_guarantee = yes } AND = { has_country_flag = coop_loan_ok OR = { has_country_flag = coop_paid has_country_flag = coop_license_income } } }
+}
+
+FCF_coop_troika_delivery = {
+	FCF_coop_production_delivery = yes
+	FCF_coop_goods_delivery = yes
+	FCF_coop_credit_delivery = yes
+}
+FCF_coop_trial_due = {
+	has_country_flag = coop_auto_due NOR = { has_country_flag = coop_auto_loss has_country_flag = coop_auto_renew has_country_flag = coop_trial_term_handled has_country_flag = coop_trial_closed has_country_flag = coop_tract_paid has_country_flag = coop_license_income has_country_flag = coop_collection_trial }
+}
+
+FCF_coop_works_due = {
+	has_country_flag = coop_wood_due NOR = { has_country_flag = coop_paid has_country_flag = coop_wood_loss has_country_flag = coop_wood_renew has_country_flag = coop_loan_ok has_country_flag = coop_collection_wood }
+}
+
+FCF_coop_glass_balance = {
+	has_country_flag = coop_glass_due NOR = { has_country_flag = coop_glass_loss has_country_flag = coop_glass_renew has_country_flag = coop_collection_glass }
+}
+
+FCF_coop_unpaid_payroll = {
+	has_country_flag = coop_wage_claim NOR = { has_country_flag = coop_payroll_advanced has_country_flag = coop_wage_help }
+}
+
+FCF_coop_missing_inputs = {
+	FCF_coop_firm_order = yes OR = { has_country_flag = coop_input_shortage has_country_flag = coop_raw_assumed has_country_flag = coop_stock_reserved } NOR = { has_country_flag = coop_shift has_country_flag = coop_halt has_country_flag = coop_raw_used has_country_flag = coop_input_help }
+}
+
+FCF_coop_trial_request = {
+	FCF_coop_trial_due = yes OR = { has_country_flag = coop_mutual_ok has_country_flag = coop_aid has_country_flag = coop_trial has_country_flag = coop_carry } OR = { NOR = { has_country_flag = coop_roll } has_country_flag = coop_pool_extension } NOR = { has_country_flag = coop_trial_help }
+}
+
+FCF_coop_stock_unsold = {
+	OR = { has_country_flag = coop_stock has_country_flag = coop_buyout has_country_flag = coop_batch } NOR = { has_country_flag = coop_sale has_country_flag = coop_stock_settled has_country_flag = coop_shop_delivery has_country_flag = coop_size_transfer has_country_flag = coop_stock_help }
+}
+
+FCF_coop_shelf_shortage = {
+	OR = { has_country_flag = coop_breach has_country_flag = coop_stock has_country_flag = coop_batch has_country_flag = coop_rural has_country_flag = coop_by_size has_country_flag = coop_favored } NOR = { has_country_flag = coop_shop_delivery has_country_flag = coop_supply has_country_flag = coop_network_delivered has_country_flag = coop_shelf_help }
+}
+
+FCF_coop_surplus_claim = {
+	has_country_flag = coop_member_funds_used NOR = { has_country_flag = coop_surplus_returned has_country_flag = coop_surplus_rebated has_country_flag = coop_surplus_help }
+}
+
+FCF_coop_securities_gap = {
+	OR = { has_country_flag = coop_wait has_country_flag = coop_limited has_country_flag = coop_security_checked } NOR = { has_country_flag = coop_sold has_country_flag = coop_written has_country_flag = coop_assets_ok has_country_flag = coop_securities_help }
+}
+
+FCF_coop_cross_gap = {
+	has_country_flag = coop_guarantee_due NOR = { has_country_flag = coop_honored has_country_flag = coop_writeoff has_country_flag = coop_guarantee_help } OR = { NOT = { has_country_flag = coop_guarantee_priority } has_country_flag = coop_open_guarantee }
+}
+
+FCF_coop_deposit_claim = {
+	FCF_coop_savings_open = no NOR = { has_country_flag = coop_savings_advanced has_country_flag = coop_deposit_help }
+}
+
+FCF_coop_frozen_wages = {
+	has_country_flag = coop_payroll_booked NOR = { has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_transfer has_country_flag = coop_frozen_payroll_paid has_country_flag = coop_voucher has_country_flag = coop_payroll_help }
+}
+
+FCF_coop_refused_credit = {
+	FCF_coop_firm_order = yes NOR = { has_country_flag = coop_station_arrival has_country_flag = coop_shop_delivery has_country_flag = coop_network_delivered has_country_flag = coop_supply has_country_flag = coop_credit_help } NOR = { has_country_flag = coop_station_release has_country_flag = coop_purchase_cleared has_country_flag = coop_priority_paid has_country_flag = coop_purchase_guaranteed has_country_flag = coop_cash_receipt }
+}
+
+FCF_coop_pool_case_1 = {
+	NOR = { has_country_flag = coop_bank_crisis_triggered } FCF_coop_unpaid_payroll = yes
+}
+
+FCF_coop_pool_case_2 = {
+	FCF_coop_missing_inputs = yes
+}
+
+FCF_coop_pool_case_3 = {
+	FCF_coop_trial_request = yes
+}
+
+FCF_coop_pool_case_4 = {
+	OR = { AND = { has_country_flag = coop_mutual_ok has_country_flag = coop_forced_aid } AND = { has_country_flag = coop_guarantee_ok has_country_flag = coop_shared OR = { has_country_flag = coop_guarantee_due has_country_flag = coop_breach } } AND = { has_country_flag = coop_guarantee_partial has_country_flag = coop_open_guarantee has_country_flag = coop_guarantee_due } } NOR = { has_country_flag = coop_share_paid has_country_flag = coop_share_cut }
+}
+
+FCF_coop_pool_case_5 = {
+	OR = { has_country_flag = coop_parts has_country_flag = coop_test has_country_flag = coop_trial has_country_flag = coop_license_contract } OR = { AND = { NOR = { has_country_flag = coop_retire } } AND = { has_country_flag = coop_parts } } NOR = { has_country_flag = coop_trial_closed has_country_flag = coop_tract_paid has_country_flag = coop_tract_shared has_country_flag = coop_tract_tools }
+}
+
+FCF_coop_pool_case_6 = {
+	FCF_coop_stock_unsold = yes
+}
+
+FCF_coop_pool_case_7 = {
+	FCF_coop_shelf_shortage = yes
+}
+
+FCF_coop_pool_case_8 = {
+	OR = { has_country_flag = coop_compact has_country_flag = coop_rule has_country_flag = coop_override } OR = { AND = { NOR = { has_country_flag = coop_local has_country_flag = coop_local_exit } } AND = { OR = { has_country_flag = coop_hold_batch has_country_flag = coop_override has_country_flag = coop_limited_batch } } } OR = { has_country_flag = coop_district has_country_flag = coop_regional has_country_flag = coop_local has_country_flag = coop_override }
+}
+
+FCF_coop_pool_case_9 = {
+	FCF_coop_surplus_claim = yes
+}
+
+FCF_coop_pool_case_10 = {
+	has_country_flag = coop_sale NOR = { has_country_flag = coop_stock_offset }
+}
+
+FCF_coop_pool_case_11 = {
+	OR = { AND = { FCF_coop_works_due = yes } AND = { FCF_coop_glass_balance = yes } AND = { FCF_coop_trial_due = yes OR = { NOR = { has_country_flag = coop_roll } has_country_flag = coop_pool_extension } } } NOR = { has_country_flag = coop_term_help }
+}
+
+FCF_coop_pool_case_12 = {
+	NOR = { has_country_flag = coop_bank_crisis_triggered } NOR = { has_country_flag = coop_grace has_country_flag = coop_deposits_retained has_country_flag = coop_liquidity_secured has_country_flag = coop_reserve_retained has_country_flag = coop_small_deposits_protected }
+}
+
+FCF_coop_pool_case_13 = {
+	NOR = { has_country_flag = coop_grace } FCF_coop_securities_gap = yes
+}
+
+FCF_coop_pool_case_14 = {
+	NOR = { has_country_flag = coop_grace } FCF_coop_cross_gap = yes
+}
+
+FCF_coop_pool_case_15 = {
+	OR = { has_country_flag = coop_test has_country_flag = coop_tract_shared } NOR = { has_country_flag = coop_license_income has_country_flag = coop_license_contract has_country_flag = coop_trial_closed }
+}
+
+FCF_coop_pool_case_16 = {
+	NOR = { has_country_flag = coop_bank_crisis_triggered } NOR = { has_country_flag = coop_deposits_retained has_country_flag = coop_grace has_country_flag = coop_reserve_retained has_country_flag = coop_ignored_warning has_country_flag = coop_concealed } OR = { has_country_flag = coop_depositor_pledge has_country_flag = coop_small_deposits_protected has_country_flag = coop_liquidity_secured has_country_flag = coop_savings_separate }
+}
+
+FCF_coop_pool_case_17 = {
+	FCF_coop_connected = yes OR = { AND = { has_country_flag = coop_breach } AND = { NOR = { has_country_flag = coop_compact } OR = { has_country_flag = coop_override has_country_flag = coop_decline has_country_flag = coop_forced_aid has_country_flag = coop_postpone has_country_flag = coop_favored } NOT = { check_variable = { FCF_coop_poisson = FCF_coop_north } } } }
+}
+
+FCF_coop_pool_case_18 = {
+	FCF_coop_connected = yes NOR = { has_country_flag = coop_published } OR = { has_country_flag = coop_concealed has_country_flag = coop_personal has_country_flag = coop_replaced_terms } OR = { has_country_flag = coop_limited has_country_flag = coop_concealed has_country_flag = coop_records has_country_flag = coop_ledger has_country_flag = coop_old_copy }
+}
+
+FCF_coop_pool_case_19 = {
+	FCF_coop_connected = yes OR = { AND = { has_country_flag = coop_personal NOR = { has_country_flag = coop_independent } } AND = { OR = { has_country_flag = coop_district has_country_flag = coop_purchase } NOR = { has_country_flag = coop_access has_country_flag = coop_regional_review } OR = { has_country_flag = coop_postpone has_country_flag = coop_limited has_country_flag = coop_override } } }
+}
+
+FCF_coop_pool_case_20 = {
+	FCF_coop_connected = yes OR = { FCF_coop_fund_uncommitted = yes FCF_coop_spendable_cash = yes has_country_flag = coop_district_authorized }
+}
+
+FCF_coop_pool_case_21 = {
+	has_country_flag = coop_bank_crisis_triggered FCF_coop_savings_open = no NOR = { has_country_flag = coop_deposit_help }
+}
+
+FCF_coop_pool_case_22 = {
+	has_country_flag = coop_bank_crisis_triggered FCF_coop_refused_credit = yes
+}
+
+FCF_coop_pool_case_23 = {
+	has_country_flag = coop_bank_crisis_triggered OR = { AND = { has_country_flag = coop_personal has_country_flag = coop_review } AND = { has_country_flag = coop_joint has_country_flag = coop_limited } AND = { has_country_flag = coop_concealed OR = { has_country_flag = coop_ledger has_country_flag = coop_records } } } NOR = { has_country_flag = coop_published has_country_flag = coop_review_requested }
+}
+
+FCF_coop_pool_case_24 = {
+	has_country_flag = coop_bank_crisis_triggered FCF_coop_can_reopen = yes
+}
+
+FCF_coop_pool_case_25 = {
+	has_country_flag = coop_bank_crisis_triggered FCF_coop_frozen_wages = yes
+}
+
+FCF_coop_pool_case_26 = {
+	has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_equipment_ordered NOR = { has_country_flag = coop_machine has_country_flag = coop_halt has_country_flag = coop_equipment_paid has_country_flag = coop_equipment_deferred has_country_flag = coop_equipment_cancelled }
+}
+
+FCF_coop_pool_case_27 = {
+	has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_station_arrival NOR = { has_country_flag = coop_station_release has_country_flag = coop_purchase_cleared has_country_flag = coop_priority_paid has_country_flag = coop_purchase_guaranteed has_country_flag = coop_cash_receipt } NOR = { has_country_flag = coop_shop_delivery has_country_flag = coop_network_delivered has_country_flag = coop_supply has_country_flag = coop_credit_help }
+}
+
+FCF_coop_pool_case_28 = {
+	has_country_flag = coop_bank_crisis_triggered OR = { AND = { OR = { has_country_flag = coop_direct has_country_flag = coop_direct_payment } } AND = { NOR = { has_country_flag = coop_first_month } OR = { has_country_flag = coop_delayed has_country_flag = coop_stock_due } NOR = { has_country_flag = coop_station_release has_country_flag = coop_purchase_cleared has_country_flag = coop_priority_paid has_country_flag = coop_purchase_guaranteed has_country_flag = coop_cash_receipt } } AND = { has_country_flag = coop_voucher } } NOR = { has_country_flag = coop_voucher_redeemed }
+}
+
+FCF_coop_pool_case_29 = {
+	has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_fund_deposited has_country_flag = coop_fund_frozen NOR = { has_country_flag = coop_frozen_members_paid }
+}
+
+FCF_coop_pool_case_30 = {
+	has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_queued_creditors OR = { has_country_flag = coop_favored has_country_flag = coop_priority_paid } NOR = { has_country_flag = coop_queue_recalled has_country_flag = coop_queue_confirmed has_country_flag = coop_queue_disclosed }
+}
+
+FCF_coop_pool_case_31 = {
+	has_country_flag = coop_bank_crisis_triggered has_country_flag = coop_withdrawal_request FCF_coop_savings_open = no NOR = { has_country_flag = coop_exit_accepted has_country_flag = coop_deposit_help }
+}
+
+FCF_coop_pool_case_32 = {
+	has_country_flag = coop_bank_crisis_triggered NOR = { has_country_flag = coop_first_month } OR = { has_country_flag = coop_direct has_country_flag = coop_direct_payment }
+}
+
+FCF_coop_called_loan = {
+	OR = { AND = { has_country_flag = coop_call_wood FCF_coop_works_due = yes } AND = { has_country_flag = coop_call_glass FCF_coop_glass_balance = yes } AND = { has_country_flag = coop_call_trial FCF_coop_trial_due = yes OR = { NOR = { has_country_flag = coop_roll } has_country_flag = coop_pool_extension } } }
+}
+
+FCF_coop_help_wage = {
+	has_country_flag = coop_draw1 FCF_coop_unpaid_payroll = yes
+}
+
+FCF_coop_help_input = {
+	has_country_flag = coop_draw2 FCF_coop_missing_inputs = yes
+}
+
+FCF_coop_help_trial = {
+	has_country_flag = coop_draw3 OR = { AND = { FCF_coop_trial_request = yes } AND = { has_country_flag = coop_trial_closed NOR = { has_country_flag = coop_transfer has_country_flag = coop_glass_transfer has_country_flag = coop_placement_paid has_country_flag = coop_trial_help } } }
+}
+
+FCF_coop_pending_relief = {
+	OR = { AND = { has_country_flag = coop_help_wage_active FCF_coop_help_wage = yes } AND = { has_country_flag = coop_help_input_active FCF_coop_help_input = yes } AND = { has_country_flag = coop_help_trial_active FCF_coop_help_trial = yes } }
+}
+
+FCF_coop_help_stock = {
+	has_country_flag = coop_draw6 FCF_coop_stock_unsold = yes
+}
+
+FCF_coop_help_shelf = {
+	has_country_flag = coop_draw7 FCF_coop_shelf_shortage = yes
+}
+
+FCF_coop_help_surplus = {
+	has_country_flag = coop_draw9 FCF_coop_surplus_claim = yes
+}
+
+FCF_coop_pending_supply = {
+	OR = { AND = { has_country_flag = coop_help_stock_active FCF_coop_help_stock = yes } AND = { has_country_flag = coop_help_shelf_active FCF_coop_help_shelf = yes } AND = { has_country_flag = coop_help_surplus_active FCF_coop_help_surplus = yes } }
+}
+
+FCF_coop_help_term = {
+	has_country_flag = coop_draw11 OR = { AND = { FCF_coop_called_loan = yes } AND = { has_country_flag = coop_collection_called OR = { AND = { has_country_flag = coop_call_wood has_country_flag = coop_wood_due NOR = { has_country_flag = coop_paid has_country_flag = coop_wood_loss has_country_flag = coop_wood_renew has_country_flag = coop_loan_ok } } AND = { has_country_flag = coop_call_glass has_country_flag = coop_glass_due NOR = { has_country_flag = coop_glass_loss has_country_flag = coop_glass_renew } } AND = { has_country_flag = coop_call_trial has_country_flag = coop_auto_due NOR = { has_country_flag = coop_auto_loss has_country_flag = coop_auto_renew has_country_flag = coop_tract_paid has_country_flag = coop_license_income } } } } } NOR = { has_country_flag = coop_term_help }
+}
+
+FCF_coop_help_securities = {
+	has_country_flag = coop_draw13 FCF_coop_securities_gap = yes
+}
+
+FCF_coop_help_guarantee = {
+	has_country_flag = coop_draw14 FCF_coop_cross_gap = yes
+}
+
+FCF_coop_pending_reschedule = {
+	OR = { AND = { has_country_flag = coop_help_term_active FCF_coop_help_term = yes } AND = { has_country_flag = coop_help_securities_active FCF_coop_help_securities = yes } AND = { has_country_flag = coop_help_guarantee_active FCF_coop_help_guarantee = yes } }
+}
+
+FCF_coop_help_deposit = {
+	has_country_flag = coop_draw21 FCF_coop_deposit_claim = yes
+}
+
+FCF_coop_help_credit = {
+	has_country_flag = coop_draw22 OR = { AND = { FCF_coop_refused_credit = yes } AND = { has_country_flag = coop_purchase_guaranteed NOR = { has_country_flag = coop_purchase_cleared has_country_flag = coop_station_release has_country_flag = coop_priority_paid has_country_flag = coop_credit_help } } }
+}
+
+FCF_coop_help_payroll = {
+	has_country_flag = coop_draw25 FCF_coop_frozen_wages = yes
+}
+
+FCF_coop_pending_cashout = {
+	OR = { AND = { has_country_flag = coop_help_deposit_active FCF_coop_help_deposit = yes } AND = { has_country_flag = coop_help_credit_active FCF_coop_help_credit = yes } AND = { has_country_flag = coop_help_payroll_active FCF_coop_help_payroll = yes } }
+}
+
+FCF_coop_pool_running = {
+	has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
+}
+FCF_coop_voucher_cash = {
+	OR = { has_country_flag = coop_liquidity_secured AND = { has_country_flag = coop_cash has_country_flag = coop_settle_ok NOR = { has_country_flag = coop_cash_committed has_country_flag = coop_district_spent has_country_flag = coop_audit_cash_used } } }
+}
+
+FCF_coop_audit_open = {
+	OR = { has_country_flag = coop_wood_due has_country_flag = coop_stock_due has_country_flag = coop_guarantee_due has_country_flag = coop_honored has_country_flag = coop_auto_due has_country_flag = coop_glass_due has_country_flag = coop_recourse_due has_country_flag = coop_assume_purchase has_country_flag = coop_assume_wages }
+}
+
+FCF_coop_crisis_failed = {
+	OR = {
+		has_country_flag = coop_scandal
+		NOT = { check_variable = { FCF_coop_crisis_severity < 100 } }
+		AND = { has_active_mission = FCF_politics_coop_crisis_mission check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission < 1 } }
 	}
 }

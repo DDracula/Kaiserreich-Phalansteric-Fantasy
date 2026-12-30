@@ -2108,6 +2108,7 @@ FCF_politics_category = {
 			if = {
 				limit = { has_country_flag = coop_crisis_initialized }
 				OR = {
+					has_country_flag = coop_crisis_resolved
 					has_completed_focus = FCF_take_the_lead
 					has_completed_focus = FCF_the_troika
 					custom_trigger_tooltip = {
@@ -2347,14 +2348,7 @@ FCF_politics_category = {
 				limit = { FCF_coop_can_loan = yes }
 				set_country_flag = coop_loan_ok
 				if = { limit = { has_country_flag = coop_paid }
-					if = {
-						limit = { has_country_flag = coop_wood_due }
-						if = {
-							limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-							subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_wood_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-						}
-						clr_country_flag = coop_wood_due
-					}
+					FCF_coop_clear_wood_due = yes
 					set_temp_variable = { coop_production_points_change = 1 }
 					FCF_coop_production_points_change = yes
 					set_temp_variable = { coop_finance_points_change = 1 }
@@ -2374,17 +2368,11 @@ FCF_politics_category = {
 				else = {
 					if = {
 						limit = { has_country_flag = coop_term }
-						if = {
-							limit = { has_country_flag = coop_wood_due }
-							if = {
-								limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-								subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_wood_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-							}
-							clr_country_flag = coop_wood_due
-						}
+						FCF_coop_clear_wood_due = yes
 						set_country_flag = coop_wood_due
 						set_variable = {
-							FCF_coop_wood_due = 2 }if = {
+							FCF_coop_wood_due = 2 }
+						if = {
 							limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
 							}
 							add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 15 }
@@ -2414,14 +2402,7 @@ FCF_politics_category = {
 					else = {
 						if = {
 							limit = { has_country_flag = coop_mutual_ok }
-							if = {
-								limit = { has_country_flag = coop_wood_due }
-								if = {
-									limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-									subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_wood_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-								}
-								clr_country_flag = coop_wood_due
-							}
+							FCF_coop_clear_wood_due = yes
 							set_country_flag = coop_wood_due
 							set_variable = { FCF_coop_wood_due = 5 }
 							if = {
@@ -2447,17 +2428,11 @@ FCF_politics_category = {
 							}
 						}
 						else = {
-							if = {
-								limit = { has_country_flag = coop_wood_due }
-								if = {
-									limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-									subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_wood_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-								}
-								clr_country_flag = coop_wood_due
-							}
+							FCF_coop_clear_wood_due = yes
 							set_country_flag = coop_wood_due
 							set_variable = {
-								FCF_coop_wood_due = 4 }if = {
+								FCF_coop_wood_due = 4 }
+						if = {
 								limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
 								}
 								add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 15 }
@@ -2583,7 +2558,7 @@ FCF_politics_category = {
 				}
 				else = {
 					if = {
-						limit = { OR = { has_country_flag = coop_orders has_country_flag = coop_sale has_country_flag = coop_plan_ok } }
+						limit = { FCF_coop_demand_proven = yes }
 						set_temp_variable = { coop_production_points_change = 2 }
 						FCF_coop_production_points_change = yes
 						if = {
@@ -2622,6 +2597,7 @@ FCF_politics_category = {
 							}
 						}
 						else = {
+							set_country_flag = coop_equipment_shared
 							set_temp_variable = { coop_production_points_change = 2 }
 							FCF_coop_production_points_change = yes
 							if = {
@@ -2713,7 +2689,8 @@ FCF_politics_category = {
 				limit = { FCF_coop_can_network = yes }
 				set_country_flag = coop_network_ok
 				if = {
-					limit = { OR = { has_country_flag = coop_orders has_country_flag = coop_sale has_country_flag = coop_plan_ok } }
+					limit = { FCF_coop_demand_proven = yes }
+					set_country_flag = coop_network_delivered
 					if = {
 						limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
 						}
@@ -2736,14 +2713,7 @@ FCF_politics_category = {
 				else = {
 					if = {
 						limit = { has_country_flag = coop_buyout }
-						if = {
-							limit = { has_country_flag = coop_stock_due }
-							if = {
-								limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-								subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_stock_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-							}
-							clr_country_flag = coop_stock_due
-						}
+						FCF_coop_clear_stock_due = yes
 						set_country_flag = coop_stock_due
 						set_variable = { FCF_coop_stock_due = 4 }
 						if = {
@@ -2767,14 +2737,7 @@ FCF_politics_category = {
 						}
 					}
 					else = {
-						if = {
-							limit = { has_country_flag = coop_stock_due }
-							if = {
-								limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-								subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_stock_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-							}
-							clr_country_flag = coop_stock_due
-						}
+						FCF_coop_clear_stock_due = yes
 						set_country_flag = coop_stock_due
 						set_variable = { FCF_coop_stock_due = 3 }
 						if = {
@@ -2896,14 +2859,7 @@ FCF_politics_category = {
 				limit = { FCF_coop_can_settle = yes }
 				set_country_flag = coop_settle_ok
 				if = { limit = { has_country_flag = coop_sale }
-					if = {
-						limit = { has_country_flag = coop_stock_due }
-						if = {
-							limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-							subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_stock_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-						}
-						clr_country_flag = coop_stock_due
-					}
+					FCF_coop_clear_stock_due = yes
 					set_temp_variable = { coop_consumption_points_change = 2 }
 					FCF_coop_consumption_points_change = yes
 					set_temp_variable = { coop_finance_points_change = 1 }
@@ -2923,14 +2879,7 @@ FCF_politics_category = {
 				else = {
 					if = {
 						limit = { has_country_flag = coop_delayed }
-						if = {
-							limit = { has_country_flag = coop_stock_due }
-							if = {
-								limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-								subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_stock_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-							}
-							clr_country_flag = coop_stock_due
-						}
+						FCF_coop_clear_stock_due = yes
 						set_country_flag = coop_stock_due
 						set_variable = { FCF_coop_stock_due = 4 }
 						if = {
@@ -2958,14 +2907,7 @@ FCF_politics_category = {
 					else = {
 						if = {
 							limit = { has_country_flag = coop_advance }
-							if = {
-								limit = { has_country_flag = coop_stock_due }
-								if = {
-									limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-									subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_stock_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-								}
-								clr_country_flag = coop_stock_due
-							}
+							FCF_coop_clear_stock_due = yes
 							set_country_flag = coop_stock_due
 							set_variable = { FCF_coop_stock_due = 5 }
 							if = {
@@ -3121,7 +3063,7 @@ FCF_politics_category = {
 			clr_country_flag = coop_production_busy
 			clr_country_flag = coop_reorg_active
 			if = {
-				limit = { NOT = { check_variable = { FCF_coop_production_success < 5 } } }
+				limit = { NOT = { check_variable = { FCF_coop_production_success < 5 } } OR = { has_country_flag = coop_expert has_country_flag = coop_democracy has_country_flag = coop_mixed } }
 				custom_effect_tooltip = FCF_coop_full
 				set_country_flag = coop_reorg_ok
 				if = {
@@ -3202,6 +3144,7 @@ FCF_politics_category = {
 				if = {
 					limit = { NOT = { check_variable = { FCF_coop_production_success < 3 } } }
 					custom_effect_tooltip = FCF_coop_partial
+				if = { limit = { NOT = { check_variable = { FCF_coop_production_success < 5 } } NOT = { OR = { has_country_flag = coop_expert has_country_flag = coop_democracy has_country_flag = coop_mixed } } } custom_effect_tooltip = FCF_coop_reorg_no_authority }
 					set_country_flag = coop_reorg_partial
 					if = {
 						limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
@@ -3335,7 +3278,12 @@ FCF_politics_category = {
 			clr_country_flag = coop_finance_busy
 			clr_country_flag = coop_mutual_active
 			if = {
-				limit = { AND = { has_country_flag = coop_mutual_signed has_country_flag = coop_mutual_resource } }
+				limit = { has_country_flag = coop_fund_for_mutual NOR = { has_country_flag = coop_mutual_signed has_country_flag = coop_mutual_once } }
+				clr_country_flag = coop_fund_for_mutual
+				clr_country_flag = coop_mutual_resource
+			}
+			if = {
+				limit = { AND = { has_country_flag = coop_mutual_signed has_country_flag = coop_mutual_resource NOT = { AND = { has_country_flag = coop_fund_for_mutual has_country_flag = coop_fund_frozen } } } }
 				custom_effect_tooltip = FCF_coop_full
 				set_country_flag = coop_mutual_ok
 				if = {
@@ -3343,7 +3291,7 @@ FCF_politics_category = {
 					}
 					add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 15 }
 				}
-				set_country_flag = coop_wages
+				if = { limit = { has_country_flag = coop_forced_aid } set_country_flag = coop_wages }
 
 				custom_effect_tooltip = tooltip_white_line
 				custom_effect_tooltip = effect_society
@@ -3391,7 +3339,7 @@ FCF_politics_category = {
 			}
 			else = {
 				if = {
-					limit = { OR = { has_country_flag = coop_mutual_signed has_country_flag = coop_mutual_resource has_country_flag = coop_mutual_once } }
+					limit = { has_country_flag = coop_mutual_once }
 					custom_effect_tooltip = FCF_coop_partial
 					set_country_flag = coop_mutual_partial
 					if = {
@@ -3529,7 +3477,7 @@ FCF_politics_category = {
 			clr_country_flag = coop_consumption_busy
 			clr_country_flag = coop_plan_active
 			if = {
-				limit = { NOT = { check_variable = { FCF_coop_consumption_success < 5 } } }
+				limit = { NOT = { check_variable = { FCF_coop_consumption_success < 5 } } has_country_flag = coop_contract NOR = { has_country_flag = coop_limited_batch } }
 				custom_effect_tooltip = FCF_coop_full
 				set_country_flag = coop_plan_ok
 				if = {
@@ -3547,7 +3495,7 @@ FCF_politics_category = {
 				custom_effect_tooltip = tooltip_white_line
 				custom_effect_tooltip = effect_economy
 				if = {
-					limit = { has_country_flag = coop_contract }
+					limit = { has_country_flag = coop_contract NOR = { has_country_flag = coop_limited_batch } }
 					set_temp_variable = { economy_reform_dominance_change = 0 }
 					set_temp_variable = { economy_reform_structure_change = 0 }
 					set_temp_variable = { economy_reform_management_change = 0 }
@@ -3599,6 +3547,7 @@ FCF_politics_category = {
 				if = {
 					limit = { NOT = { check_variable = { FCF_coop_consumption_success < 3 } } }
 					custom_effect_tooltip = FCF_coop_partial
+				if = { limit = { NOT = { check_variable = { FCF_coop_consumption_success < 5 } } OR = { NOT = { has_country_flag = coop_contract } has_country_flag = coop_limited_batch } } custom_effect_tooltip = FCF_coop_plan_no_authority }
 					set_country_flag = coop_plan_partial
 					if = {
 						limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
@@ -3734,7 +3683,7 @@ FCF_politics_category = {
 			clr_country_flag = coop_consumption_busy
 			clr_country_flag = coop_raw_active
 			if = {
-				limit = { AND = { has_country_flag = coop_raw_signed has_country_flag = coop_raw_resource } }
+				limit = { AND = { has_country_flag = coop_raw_signed has_country_flag = coop_raw_resource has_country_flag = coop_raw_dispatched } }
 				custom_effect_tooltip = FCF_coop_full
 				set_country_flag = coop_raw_ok
 				if = {
@@ -3802,7 +3751,7 @@ FCF_politics_category = {
 			}
 			else = {
 				if = {
-					limit = { OR = { has_country_flag = coop_raw_signed has_country_flag = coop_raw_resource has_country_flag = coop_raw_once } }
+					limit = { has_country_flag = coop_raw_once }
 					custom_effect_tooltip = FCF_coop_partial
 					set_country_flag = coop_raw_partial
 					if = {
@@ -3936,10 +3885,12 @@ FCF_politics_category = {
 		remove_effect = {
 			clr_country_flag = coop_finance_busy
 			clr_country_flag = coop_credit_active
+			if = { limit = { has_country_flag = coop_fund_for_credit NOT = { has_country_flag = coop_credit_signed } } clr_country_flag = coop_fund_for_credit clr_country_flag = coop_matched }
 			if = {
-				limit = { NOT = { check_variable = { FCF_coop_finance_success < 5 } } }
+				limit = { NOT = { check_variable = { FCF_coop_finance_success < 5 } } has_country_flag = coop_credit_signed NOT = { AND = { has_country_flag = coop_fund_for_credit has_country_flag = coop_fund_frozen } } }
 				custom_effect_tooltip = FCF_coop_full
 				set_country_flag = coop_credit_ok
+				if = { limit = { has_country_flag = coop_verified has_country_flag = coop_matched NOT = { AND = { has_country_flag = coop_fund_for_credit has_country_flag = coop_fund_frozen } } } set_country_flag = coop_credit_reopened }
 				if = {
 					limit = { has_country_flag = coop_verified }
 					custom_effect_tooltip = effect_society
@@ -3959,6 +3910,7 @@ FCF_politics_category = {
 				if = {
 					limit = {
 						has_country_flag = coop_bank_crisis_triggered
+						has_country_flag = coop_credit_reopened
 						NOT = { has_country_flag = coop_restore_ok }
 						NOT = { has_country_flag = coop_assets_ok }
 					}
@@ -3980,16 +3932,7 @@ FCF_politics_category = {
 					add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 10 }
 				}
 				if = {
-					limit = {
-						AND = {
-							AND = {
-								has_country_flag = CGT_investment_fund NOT = { has_country_flag = coop_fund_frozen }
-							}
-							NOT = { has_country_flag = coop_fund_deal }
-							AND = { has_country_flag = coop_guarantee_signed has_country_flag = coop_credit_signed
-							}
-						}
-					}
+					limit = { FCF_coop_joint_financing = yes }
 					set_country_flag = coop_fund_deal
 					if = {
 						limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
@@ -4020,6 +3963,7 @@ FCF_politics_category = {
 				if = {
 					limit = { NOT = { check_variable = { FCF_coop_finance_success < 3 } } }
 					custom_effect_tooltip = FCF_coop_partial
+				if = { limit = { NOT = { check_variable = { FCF_coop_finance_success < 5 } } OR = { NOT = { has_country_flag = coop_credit_signed } AND = { has_country_flag = coop_fund_for_credit has_country_flag = coop_fund_frozen } } } custom_effect_tooltip = FCF_coop_credit_no_authority }
 					set_country_flag = coop_credit_partial
 					if = {
 						limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
@@ -4153,7 +4097,12 @@ FCF_politics_category = {
 			clr_country_flag = coop_finance_busy
 			clr_country_flag = coop_guarantee_active
 			if = {
-				limit = { AND = { has_country_flag = coop_guarantee_signed has_country_flag = coop_guarantee_resource } }
+				limit = { has_country_flag = coop_fund_for_guarantee NOR = { has_country_flag = coop_guarantee_signed } }
+				clr_country_flag = coop_fund_for_guarantee
+				clr_country_flag = coop_guarantee_resource
+			}
+			if = {
+				limit = { AND = { has_country_flag = coop_guarantee_signed has_country_flag = coop_guarantee_resource NOT = { AND = { has_country_flag = coop_fund_for_guarantee has_country_flag = coop_fund_frozen } } } }
 				custom_effect_tooltip = FCF_coop_full
 				set_country_flag = coop_guarantee_ok
 				if = {
@@ -4179,6 +4128,7 @@ FCF_politics_category = {
 				set_temp_variable = { economy_agriculture_chemical_change = 0 }
 				set_temp_variable = { economy_agriculture_chain_change = 0 }
 				set_temp_variable = { economy_society_equality_change = 0 }
+				if = { limit = { has_country_flag = coop_shared NOR = { has_country_flag = coop_buyer_only } } set_temp_variable = { economy_society_equality_change = 1 } }
 				set_temp_variable = { economy_society_integration_change = 1 }
 				set_temp_variable = { economy_society_innovation_change = 0 }
 				economy_indicators_change = yes
@@ -4188,16 +4138,7 @@ FCF_politics_category = {
 					add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 15 }
 				}
 				if = {
-					limit = {
-						AND = {
-							AND = {
-								has_country_flag = CGT_investment_fund NOT = { has_country_flag = coop_fund_frozen }
-							}
-							NOT = { has_country_flag = coop_fund_deal }
-							AND = { has_country_flag = coop_guarantee_signed has_country_flag = coop_credit_signed
-							}
-						}
-					}
+					limit = { FCF_coop_joint_financing = yes }
 					set_country_flag = coop_fund_deal
 					if = {
 						limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
@@ -4228,8 +4169,7 @@ FCF_politics_category = {
 			}
 			else = {
 				if = {
-					limit = { OR = { has_country_flag = coop_guarantee_signed has_country_flag = coop_guarantee_resource has_country_flag = coop_guarantee_once }
-					}
+					limit = { has_country_flag = coop_guarantee_once }
 					custom_effect_tooltip = FCF_coop_partial
 					set_country_flag = coop_guarantee_partial
 					if = {
@@ -4503,13 +4443,7 @@ FCF_politics_category = {
 			clr_country_flag = coop_finance_busy
 
 			set_country_flag = coop_assets_ok
-			if = { limit = { has_country_flag = coop_guarantee_due }
-				if = {
-					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-					subtract_from_variable = { FCF_coop_deferred_crisis = FCF_coop_guarantee_due } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
-				}
-				clr_country_flag = coop_guarantee_due
-			}
+			custom_effect_tooltip = FCF_coop_assets_scope
 
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = effect_society
@@ -4572,6 +4506,7 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
+			FCF_coop_need_relief = yes
 			has_country_flag = coop_crisis_initialized
 			has_country_flag = coop_relief_open
 			has_country_flag = coop_crisis_initialized
@@ -4582,6 +4517,7 @@ FCF_politics_category = {
 		custom_cost_trigger = { NOT = { check_variable = { economy_power < 15 } } }
 		custom_cost_text = cost_ep_15
 		available = {
+			FCF_coop_need_relief = yes
 			FCF_coop_production_available = yes
 			custom_trigger_tooltip = {
 				tooltip = {
@@ -4607,7 +4543,14 @@ FCF_politics_category = {
 		}
 		days_remove = 14
 		complete_effect = {
+			hidden_effect = {
+				if = { limit = { FCF_coop_help_wage = yes } set_country_flag = coop_help_wage_active }
+				if = { limit = { FCF_coop_help_input = yes } set_country_flag = coop_help_input_active }
+				if = { limit = { FCF_coop_help_trial = yes } set_country_flag = coop_help_trial_active }
+			}
+			if = { limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission < 14 } } custom_effect_tooltip = FCF_coop_late_help_tt }
 			custom_effect_tooltip = FCF_coop_project_end
+			custom_effect_tooltip = FCF_coop_help_scope_tt
 			set_country_flag = coop_production_busy
 
 			custom_effect_tooltip = FCF_coop_occupy_production_tt
@@ -4629,36 +4572,41 @@ FCF_politics_category = {
 		remove_effect = {
 			clr_country_flag = coop_production_busy
 
-			set_country_flag = coop_relief_ok
-			if = { limit = { NOT = { has_country_flag = coop_mutual_ok } }
-				if = {
-					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-					hidden_effect = {
-						add_to_variable = { FCF_coop_deferred_crisis = 2 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+			if = {
+				limit = { FCF_coop_pending_relief = yes }
+				hidden_effect = {
+					if = { limit = { has_country_flag = coop_help_wage_active FCF_coop_help_wage = yes } set_country_flag = coop_wage_help set_country_flag = coop_payroll_advanced set_country_flag = coop_wages }
+					if = { limit = { has_country_flag = coop_help_input_active FCF_coop_help_input = yes } set_country_flag = coop_input_help set_country_flag = coop_raw_used }
+					if = { limit = { has_country_flag = coop_help_trial_active FCF_coop_help_trial = yes } set_country_flag = coop_trial_help }
+				}
+				set_country_flag = coop_relief_ok
+				if = { limit = { NOT = { AND = { has_country_flag = coop_mutual_ok FCF_coop_mutual_backed = yes has_country_flag = coop_wage_help NOR = { has_country_flag = coop_input_help has_country_flag = coop_trial_help } } } }
+					if = {
+						limit = { has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission }
+						hidden_effect = {
+							add_to_variable = { FCF_coop_deferred_crisis = 2 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+						}
 					}
 				}
-			}
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_satisfaction_workers_change = 1 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-			if = {
-				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-				set_temp_variable = { coop_crisis_severity_change = -6 }
-				FCF_coop_crisis_severity_change = yes
-			}
-			else = {
+	
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 1 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
 				if = {
-					limit = { has_country_flag = coop_scandal }
-					add_to_variable = { FCF_coop_crisis_severity = -6 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+					limit = { has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission }
+					set_temp_variable = { coop_crisis_severity_change = -6 }
+					FCF_coop_crisis_severity_change = yes
 				}
+				
 			}
+			else = { custom_effect_tooltip = FCF_coop_help_closed_tt }
+			hidden_effect = { clr_country_flag = coop_help_wage_active clr_country_flag = coop_help_input_active clr_country_flag = coop_help_trial_active }
 		}
 		ai_will_do = { base = 5 }
 	}
@@ -4667,6 +4615,7 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
+			FCF_coop_need_supply = yes
 			has_country_flag = coop_crisis_initialized
 			has_country_flag = coop_supply_open
 			has_country_flag = coop_crisis_initialized
@@ -4676,6 +4625,7 @@ FCF_politics_category = {
 		fire_only_once = yes
 		cost = 15
 		available = {
+			FCF_coop_need_supply = yes
 			FCF_coop_consumption_available = yes
 			has_country_flag = coop_crisis_initialized NOT = { check_variable = { FCF_coop_consumption_points < 2 } }
 			if = {
@@ -4685,7 +4635,14 @@ FCF_politics_category = {
 		}
 		days_remove = 14
 		complete_effect = {
+			hidden_effect = {
+				if = { limit = { FCF_coop_help_stock = yes } set_country_flag = coop_help_stock_active }
+				if = { limit = { FCF_coop_help_shelf = yes } set_country_flag = coop_help_shelf_active }
+				if = { limit = { FCF_coop_help_surplus = yes } set_country_flag = coop_help_surplus_active }
+			}
+			if = { limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission < 14 } } custom_effect_tooltip = FCF_coop_late_help_tt }
 			custom_effect_tooltip = FCF_coop_project_end
+			custom_effect_tooltip = FCF_coop_help_scope_tt
 			set_country_flag = coop_consumption_busy
 
 			custom_effect_tooltip = FCF_coop_occupy_consumption_tt
@@ -4704,43 +4661,48 @@ FCF_politics_category = {
 		remove_effect = {
 			clr_country_flag = coop_consumption_busy
 
-			set_country_flag = coop_supply_ok
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_satisfaction_workers_change = 1 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 0 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_economy
-			set_temp_variable = { economy_power_change_input = 0 }
-			set_temp_variable = { economy_values_change = 1 }
-			set_temp_variable = { economy_industry_basic_change = 0 }
-			set_temp_variable = { economy_industry_process_change = 0 }
-			set_temp_variable = { economy_industry_arms_change = 0 }
-			set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-			set_temp_variable = { economy_agriculture_chemical_change = 0 }
-			set_temp_variable = { economy_agriculture_chain_change = 0 }
-			set_temp_variable = { economy_society_equality_change = 0 }
-			set_temp_variable = { economy_society_integration_change = 0 }
-			set_temp_variable = { economy_society_innovation_change = 0 }
-			economy_indicators_change = yes
 			if = {
-				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-				set_temp_variable = { coop_crisis_severity_change = -6 }
-				FCF_coop_crisis_severity_change = yes
-			}
-			else = {
-				if = {
-					limit = { has_country_flag = coop_scandal }
-					add_to_variable = { FCF_coop_crisis_severity = -6 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+				limit = { FCF_coop_pending_supply = yes }
+				hidden_effect = {
+					if = { limit = { has_country_flag = coop_help_stock_active FCF_coop_help_stock = yes } set_country_flag = coop_stock_help set_country_flag = coop_shop_delivery set_country_flag = coop_shipped }
+					if = { limit = { has_country_flag = coop_help_shelf_active FCF_coop_help_shelf = yes } set_country_flag = coop_shelf_help set_country_flag = coop_shop_delivery set_country_flag = coop_shipped }
+					if = { limit = { has_country_flag = coop_help_surplus_active FCF_coop_help_surplus = yes } set_country_flag = coop_surplus_help }
 				}
+				set_country_flag = coop_supply_ok
+	
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 1 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
+	
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_economy
+				set_temp_variable = { economy_power_change_input = 0 }
+				set_temp_variable = { economy_values_change = 1 }
+				set_temp_variable = { economy_industry_basic_change = 0 }
+				set_temp_variable = { economy_industry_process_change = 0 }
+				set_temp_variable = { economy_industry_arms_change = 0 }
+				set_temp_variable = { economy_agriculture_mechanized_change = 0 }
+				set_temp_variable = { economy_agriculture_chemical_change = 0 }
+				set_temp_variable = { economy_agriculture_chain_change = 0 }
+				set_temp_variable = { economy_society_equality_change = 0 }
+				set_temp_variable = { economy_society_integration_change = 0 }
+				set_temp_variable = { economy_society_innovation_change = 0 }
+				economy_indicators_change = yes
+				if = {
+					limit = { has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission }
+					set_temp_variable = { coop_crisis_severity_change = -6 }
+					FCF_coop_crisis_severity_change = yes
+				}
+				
 			}
+			else = { custom_effect_tooltip = FCF_coop_help_closed_tt }
+			hidden_effect = { clr_country_flag = coop_help_stock_active clr_country_flag = coop_help_shelf_active clr_country_flag = coop_help_surplus_active }
 		}
 		ai_will_do = { base = 5 }
 	}
@@ -4749,6 +4711,7 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
+			FCF_coop_need_reschedule = yes
 			has_country_flag = coop_crisis_initialized
 			has_country_flag = coop_reschedule_open
 			has_country_flag = coop_crisis_initialized
@@ -4758,6 +4721,7 @@ FCF_politics_category = {
 		fire_only_once = yes
 		cost = 15
 		available = {
+			FCF_coop_need_reschedule = yes
 			FCF_coop_finance_available = yes
 			has_country_flag = coop_crisis_initialized NOT = { check_variable = { FCF_coop_finance_points < 2 } }
 			if = {
@@ -4767,7 +4731,14 @@ FCF_politics_category = {
 		}
 		days_remove = 14
 		complete_effect = {
+			hidden_effect = {
+				if = { limit = { FCF_coop_help_term = yes } set_country_flag = coop_help_term_active }
+				if = { limit = { FCF_coop_help_securities = yes } set_country_flag = coop_help_securities_active }
+				if = { limit = { FCF_coop_help_guarantee = yes } set_country_flag = coop_help_guarantee_active }
+			}
+			if = { limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission < 14 } } custom_effect_tooltip = FCF_coop_late_help_tt }
 			custom_effect_tooltip = FCF_coop_project_end
+			custom_effect_tooltip = FCF_coop_help_scope_tt
 			set_country_flag = coop_finance_busy
 
 			custom_effect_tooltip = FCF_coop_occupy_finance_tt
@@ -4786,32 +4757,37 @@ FCF_politics_category = {
 		remove_effect = {
 			clr_country_flag = coop_finance_busy
 
-			set_country_flag = coop_reschedule_ok
 			if = {
-				limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
+				limit = { FCF_coop_pending_reschedule = yes }
+				hidden_effect = {
+					if = { limit = { has_country_flag = coop_help_term_active FCF_coop_help_term = yes } set_country_flag = coop_term_help }
+					if = { limit = { has_country_flag = coop_help_securities_active FCF_coop_help_securities = yes } set_country_flag = coop_securities_help }
+					if = { limit = { has_country_flag = coop_help_guarantee_active FCF_coop_help_guarantee = yes } set_country_flag = coop_guarantee_help }
 				}
-				add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 10 }
-			}
-			if = {
-				limit = { NOT = { has_country_flag = coop_term } }
+				set_country_flag = coop_reschedule_ok
 				if = {
-					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-					hidden_effect = {
-						add_to_variable = { FCF_coop_deferred_crisis = 4 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+					limit = { has_country_flag = coop_crisis_initialized NOT = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission
+					}
+					add_days_mission_timeout = { mission = FCF_politics_coop_crisis_mission days = 10 }
+				}
+				if = {
+					limit = { NOT = { AND = { has_country_flag = coop_matched has_country_flag = coop_term_help NOR = { has_country_flag = coop_guarantee_help has_country_flag = coop_securities_help } } } }
+					if = {
+						limit = { has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission }
+						hidden_effect = {
+							add_to_variable = { FCF_coop_deferred_crisis = 4 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+						}
 					}
 				}
-			}
-			if = {
-				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-				set_temp_variable = { coop_crisis_severity_change = -5 }
-				FCF_coop_crisis_severity_change = yes
-			}
-			else = {
 				if = {
-					limit = { has_country_flag = coop_scandal }
-					add_to_variable = { FCF_coop_crisis_severity = -5 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+					limit = { has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission }
+					set_temp_variable = { coop_crisis_severity_change = -5 }
+					FCF_coop_crisis_severity_change = yes
 				}
+				
 			}
+			else = { custom_effect_tooltip = FCF_coop_help_closed_tt }
+			hidden_effect = { clr_country_flag = coop_help_term_active clr_country_flag = coop_help_securities_active clr_country_flag = coop_help_guarantee_active }
 		}
 		ai_will_do = { base = 5 }
 	}
@@ -4820,6 +4796,7 @@ FCF_politics_category = {
 		icon = ger_mefo_bills
 		allowed = { tag = FRA }
 		visible = {
+			FCF_coop_need_cashout = yes
 			has_country_flag = coop_crisis_initialized
 			has_country_flag = coop_cashout_open
 			has_country_flag = coop_crisis_initialized
@@ -4830,6 +4807,7 @@ FCF_politics_category = {
 		custom_cost_trigger = { NOT = { check_variable = { economy_power < 20 } } }
 		custom_cost_text = cost_ep_20
 		available = {
+			FCF_coop_need_cashout = yes
 			FCF_coop_finance_available = yes
 			custom_trigger_tooltip = {
 				tooltip = {
@@ -4864,7 +4842,14 @@ FCF_politics_category = {
 		}
 		days_remove = 21
 		complete_effect = {
+			hidden_effect = {
+				if = { limit = { FCF_coop_help_deposit = yes } set_country_flag = coop_help_deposit_active }
+				if = { limit = { FCF_coop_help_credit = yes } set_country_flag = coop_help_credit_active }
+				if = { limit = { FCF_coop_help_payroll = yes } set_country_flag = coop_help_payroll_active }
+			}
+			if = { limit = { check_variable = { days_mission_timeout@FCF_politics_coop_crisis_mission < 21 } } custom_effect_tooltip = FCF_coop_late_help_tt }
 			custom_effect_tooltip = FCF_coop_project_end
+			custom_effect_tooltip = FCF_coop_help_scope_tt
 			set_country_flag = coop_finance_busy
 
 			custom_effect_tooltip = FCF_coop_occupy_finance_tt
@@ -4888,36 +4873,41 @@ FCF_politics_category = {
 		remove_effect = {
 			clr_country_flag = coop_finance_busy
 
-			set_country_flag = coop_cashout_ok
-			if = { limit = { NOT = { has_country_flag = coop_liquidity_secured } }
-				if = {
-					limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-					hidden_effect = {
-						add_to_variable = { FCF_coop_deferred_crisis = 3 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+			if = {
+				limit = { FCF_coop_pending_cashout = yes }
+				hidden_effect = {
+					if = { limit = { has_country_flag = coop_help_deposit_active FCF_coop_help_deposit = yes } set_country_flag = coop_deposit_help set_country_flag = coop_savings_advanced }
+					if = { limit = { has_country_flag = coop_help_credit_active FCF_coop_help_credit = yes } set_country_flag = coop_credit_help set_country_flag = coop_purchase_cleared }
+					if = { limit = { has_country_flag = coop_help_payroll_active FCF_coop_help_payroll = yes } set_country_flag = coop_payroll_help set_country_flag = coop_frozen_payroll_paid set_country_flag = coop_wages }
+				}
+				set_country_flag = coop_cashout_ok
+				if = { limit = { NOT = { has_country_flag = coop_liquidity_secured } }
+					if = {
+						limit = { has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission }
+						hidden_effect = {
+							add_to_variable = { FCF_coop_deferred_crisis = 3 } clamp_variable = { var = FCF_coop_deferred_crisis min = 0 }
+						}
 					}
 				}
-			}
-
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = effect_society
-			set_temp_variable = { pop_satisfaction_workers_change = 1 }
-			set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-			set_temp_variable = { pop_satisfaction_merchants_change = 1 }
-			set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-			set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
-			set_temp_variable = { pop_satisfaction_army_change = 0 }
-			society_pop_satisfaction_change = yes
-			if = {
-				limit = { NOT = { has_country_flag = coop_crisis_resolved } }
-				set_temp_variable = { coop_crisis_severity_change = -8 }
-				FCF_coop_crisis_severity_change = yes
-			}
-			else = {
+	
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = effect_society
+				set_temp_variable = { pop_satisfaction_workers_change = 1 }
+				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
+				set_temp_variable = { pop_satisfaction_merchants_change = 1 }
+				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
+				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
+				set_temp_variable = { pop_satisfaction_army_change = 0 }
+				society_pop_satisfaction_change = yes
 				if = {
-					limit = { has_country_flag = coop_scandal }
-					add_to_variable = { FCF_coop_crisis_severity = -8 } clamp_variable = { var = FCF_coop_crisis_severity min = 0 }
+					limit = { has_country_flag = coop_crisis_initialized NOR = { has_country_flag = coop_crisis_resolved } has_active_mission = FCF_politics_coop_crisis_mission }
+					set_temp_variable = { coop_crisis_severity_change = -8 }
+					FCF_coop_crisis_severity_change = yes
 				}
+				
 			}
+			else = { custom_effect_tooltip = FCF_coop_help_closed_tt }
+			hidden_effect = { clr_country_flag = coop_help_deposit_active clr_country_flag = coop_help_credit_active clr_country_flag = coop_help_payroll_active }
 		}
 		ai_will_do = { base = 5 }
 	}
@@ -4931,119 +4921,126 @@ FCF_politics_category = {
 		available = { always = no }
 		is_good = yes
 		fire_only_once = yes
-		days_mission_timeout = 333
+		days_mission_timeout = 328
 
 		timeout_effect = {
+			hidden_effect = {
+				set_variable = { FCF_coop_expo_result = FCF_coop_crisis_severity }
+				if = {
+					limit = { has_country_flag = coop_crisis_resolved }
+					set_variable = { FCF_coop_expo_result = FCF_coop_loss }
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = coop_crisis_initialized } }
+					set_variable = { FCF_coop_expo_result = 65 }
+				}
+			}
+			custom_effect_tooltip = effect_politics
 			if = {
-				limit = { has_country_flag = coop_expo_wood }
-				custom_effect_tooltip = effect_society
-				set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
-				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
-				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
-				set_temp_variable = { pop_satisfaction_army_change = 0 }
-				if = {
-					limit = { OR = { has_country_flag = coop_paid has_country_flag = coop_work_ok } }
-					set_temp_variable = { pop_satisfaction_scholars_change = 0.5 }
-				}
-				society_pop_satisfaction_change = yes
+				limit = { NOT = { check_variable = { FCF_coop_expo_result < 100 } } }
+				add_stability = -0.01
+				add_political_power = -15
 			}
 			else_if = {
-				limit = { has_country_flag = coop_expo_parts }
-				custom_effect_tooltip = effect_society
-				set_temp_variable = { pop_satisfaction_workers_change = 0 }
-				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
-				set_temp_variable = { pop_satisfaction_scholars_change = 0.5 }
-				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
-				set_temp_variable = { pop_satisfaction_army_change = 0 }
-				society_pop_satisfaction_change = yes
-				if = {
-					limit = {
-						NOT = { has_country_flag = coop_sample_rewarded }
-						OR = { has_country_flag = coop_license has_country_flag = coop_patent }
-					}
-					custom_effect_tooltip = effect_economy
-					set_temp_variable = { economy_power_change_input = 0 }
-					set_temp_variable = { economy_values_change = 0 }
-					set_temp_variable = { economy_industry_basic_change = 0 }
-					set_temp_variable = { economy_industry_process_change = 0 }
-					set_temp_variable = { economy_industry_arms_change = 0 }
-					set_temp_variable = { economy_agriculture_mechanized_change = 0 }
-					set_temp_variable = { economy_agriculture_chemical_change = 0 }
-					set_temp_variable = { economy_agriculture_chain_change = 0 }
-					set_temp_variable = { economy_society_equality_change = 0 }
-					set_temp_variable = { economy_society_integration_change = 0 }
-					set_temp_variable = { economy_society_innovation_change = 1 }
-					economy_indicators_change = yes
-				}
+				limit = { NOT = { check_variable = { FCF_coop_expo_result < 61 } } }
+				add_stability = -0.005
 			}
 			else_if = {
-				limit = { has_country_flag = coop_expo_sale }
-				custom_effect_tooltip = effect_society
-				set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
-				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
-				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
-				set_temp_variable = { pop_satisfaction_army_change = 0 }
-				if = {
-					limit = { OR = { has_country_flag = coop_plan_ok has_country_flag = coop_network_ok } }
-					set_temp_variable = { pop_satisfaction_merchants_change = 0.5 }
-				}
-				society_pop_satisfaction_change = yes
-			}
-			else_if = {
-				limit = { has_country_flag = coop_expo_machine }
-				custom_effect_tooltip = effect_society
-				set_temp_variable = { pop_satisfaction_workers_change = 0.5 }
-				set_temp_variable = { pop_satisfaction_peasants_change = 0 }
-				set_temp_variable = { pop_satisfaction_merchants_change = 0 }
-				set_temp_variable = { pop_satisfaction_scholars_change = 0 }
-				set_temp_variable = { pop_satisfaction_bureaucrats_change = 0 }
-				set_temp_variable = { pop_satisfaction_army_change = 0 }
-				if = {
-					limit = { OR = { has_country_flag = coop_shift has_country_flag = coop_mutual_ok } }
-					set_temp_variable = { pop_satisfaction_peasants_change = 0.5 }
-				}
-				society_pop_satisfaction_change = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						AND = { has_country_flag = coop_work_ok has_country_flag = coop_shipped }
-						AND = { has_country_flag = coop_work_ok has_country_flag = coop_credit_ok }
-						AND = { has_country_flag = coop_shipped has_country_flag = coop_credit_ok }
-					}
-				}
-				custom_effect_tooltip = effect_politics
+				limit = { NOT = { check_variable = { FCF_coop_expo_result < 46 } } }
 				add_political_power = 5
 			}
-		}
-	}
-
-	FCF_politics_coop_exhibit = {
-		icon = ger_mefo_bills
-		allowed = { tag = FRA }
-		visible = {
-			has_active_mission = FCF_politics_coop_expo
-			date > 1937.5.31
-			date < 1937.11.2
-			FCF_coop_exhibit_available = yes
-		}
-		cost = 5
-		fire_only_once = yes
-		days_remove = 28
-
-		remove_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_active_mission = FCF_politics_coop_expo FCF_coop_exhibit_available = yes }
-					country_event = fcf_economy_events.272
-				}
-				else = { add_political_power = 5 }
+			else_if = {
+				limit = { NOT = { check_variable = { FCF_coop_expo_result < 31 } } }
+				add_stability = 0.005
+				add_political_power = 15
 			}
+			else_if = {
+				limit = { NOT = { check_variable = { FCF_coop_expo_result < 16 } } }
+				add_stability = 0.01
+				add_political_power = 25
+			}
+			else = {
+				add_stability = 0.02
+				add_political_power = 40
+			}
+			hidden_effect = {
+				if = { limit = { has_country_flag = coop_bank_crisis_triggered } set_country_flag = coop_expo_stopped if = { limit = { FCF_coop_savings_open = yes } set_country_flag = coop_expo_reopened } }
+			}
+			if = {
+				limit = { NOT = { check_variable = { FCF_coop_production_points < 9 } } }
+				set_country_flag = coop_expo_production9
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { FCF_coop_production_points < 6 } } }
+				set_country_flag = coop_expo_production6
+			}
+			else_if = {
+				limit = { OR = { NOT = { check_variable = { FCF_coop_production_points < 3 } } OR = { has_country_flag = coop_reorg_ok has_country_flag = coop_mutual_ok has_country_flag = coop_work_ok has_country_flag = coop_raw_ok } } }
+				set_country_flag = coop_expo_production3
+			}
+			else = {
+				set_country_flag = coop_expo_production0
+			}
+			if = {
+				limit = { NOT = { check_variable = { FCF_coop_consumption_points < 9 } } }
+				set_country_flag = coop_expo_consumption9
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { FCF_coop_consumption_points < 6 } } }
+				set_country_flag = coop_expo_consumption6
+			}
+			else_if = {
+				limit = { OR = { NOT = { check_variable = { FCF_coop_consumption_points < 3 } } OR = { has_country_flag = coop_network_ok has_country_flag = coop_plan_ok has_country_flag = coop_settle_ok } } }
+				set_country_flag = coop_expo_consumption3
+			}
+			else = {
+				set_country_flag = coop_expo_consumption0
+			}
+			if = {
+				limit = { NOT = { check_variable = { FCF_coop_finance_points < 9 } } }
+				set_country_flag = coop_expo_finance9
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { FCF_coop_finance_points < 6 } } }
+				set_country_flag = coop_expo_finance6
+			}
+			else_if = {
+				limit = { OR = { NOT = { check_variable = { FCF_coop_finance_points < 3 } } OR = { has_country_flag = coop_credit_ok has_country_flag = coop_guarantee_ok has_country_flag = coop_restore_ok has_country_flag = coop_assets_ok } } }
+				set_country_flag = coop_expo_finance3
+			}
+			else = {
+				set_country_flag = coop_expo_finance0
+			}
+			if = {
+				limit = { OR = { has_country_flag = coop_wood has_country_flag = coop_wood_priority has_country_flag = coop_wood_due has_country_flag = coop_paid has_country_flag = coop_wood_bridge has_country_flag = coop_wood_overdraft } }
+				set_country_flag = coop_expo_case_wood
+				if = { limit = { OR = { has_country_flag = coop_wood_bridge has_country_flag = coop_wood_overdraft } } set_country_flag = coop_expo_wood_advance }
+				if = { limit = { OR = { has_country_flag = coop_paid } } set_country_flag = coop_expo_case_wood_ok }
+			}
+			if = {
+				limit = { OR = { has_country_flag = coop_parts has_country_flag = coop_trial has_country_flag = coop_test has_country_flag = coop_license has_country_flag = coop_patent has_country_flag = coop_tech_archive has_country_flag = coop_tract_paid has_country_flag = coop_tract_shared has_country_flag = coop_tract_tools } }
+				set_country_flag = coop_expo_case_parts
+				if = { limit = { has_country_flag = coop_trial } set_country_flag = coop_expo_parts_trial }
+				if = { limit = { OR = { has_country_flag = coop_test has_country_flag = coop_license_contract has_country_flag = coop_tract_shared } } set_country_flag = coop_expo_parts_adopt }
+				if = { limit = { OR = { has_country_flag = coop_license_income has_country_flag = coop_tract_paid } } set_country_flag = coop_expo_case_parts_ok }
+			}
+			if = {
+				limit = { OR = { has_country_flag = coop_rural has_country_flag = coop_stock has_country_flag = coop_batch has_country_flag = coop_shoe_order has_country_flag = coop_shoe_verified has_country_flag = coop_size_transfer has_country_flag = coop_buyout has_country_flag = coop_returns_checked has_country_flag = coop_stock_reconciled has_country_flag = coop_trial_sale } }
+				set_country_flag = coop_expo_case_sale
+				if = { limit = { OR = { has_country_flag = coop_size_transfer has_country_flag = coop_returns_checked } } set_country_flag = coop_expo_sale_sizes }
+				if = { limit = { has_country_flag = coop_stock_settled NOR = { has_country_flag = coop_sale } } set_country_flag = coop_expo_sale_clear }
+				if = { limit = { OR = { has_country_flag = coop_sale } } set_country_flag = coop_expo_case_sale_ok }
+			}
+			if = {
+				limit = { OR = { has_country_flag = coop_glass_jobs has_country_flag = coop_shift has_country_flag = coop_machine has_country_flag = coop_halt has_country_flag = coop_glass_transfer has_country_flag = coop_relit has_country_flag = coop_glass_wage_paid has_country_flag = coop_glass_aid } }
+				set_country_flag = coop_expo_case_machine
+				if = { limit = { has_country_flag = coop_machine } set_country_flag = coop_expo_machine_modern }
+				if = { limit = { has_country_flag = coop_halt NOR = { has_country_flag = coop_relit } } set_country_flag = coop_expo_machine_stopped }
+				if = { limit = { AND = { OR = { has_country_flag = coop_shift has_country_flag = coop_glass_transfer } OR = { NOT = { has_country_flag = coop_halt } has_country_flag = coop_relit } } } set_country_flag = coop_expo_case_machine_ok }
+			}
+			country_event = fcf_economy_events.272
 		}
 	}
+
+
 }
